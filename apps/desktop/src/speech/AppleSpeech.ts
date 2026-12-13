@@ -22,11 +22,7 @@ export const layer = Layer.succeed(
   AppleSpeech,
   AppleSpeech.of({
     supportedLocales: Effect.succeed([]),
-    prepare: Effect.fnUntraced(function* () {
-      return unavailable;
-    }),
-    transcribe: Effect.fnUntraced(function* () {
-      return unavailable;
-    }),
+    prepare: () => Effect.succeed(unavailable),
+    transcribe: () => Effect.succeed(unavailable),
   }),
 );

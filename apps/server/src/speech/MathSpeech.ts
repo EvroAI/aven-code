@@ -21,8 +21,6 @@ export class MathSpeech extends Context.Service<
 export const layer = Layer.succeed(
   MathSpeech,
   MathSpeech.of({
-    speak: Effect.fnUntraced(function* (formulas) {
-      return formulas.map(() => null);
-    }),
+    speak: (formulas) => Effect.succeed(formulas.map(() => null)),
   }),
 );
