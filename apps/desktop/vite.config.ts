@@ -26,6 +26,24 @@ const publicConfigDefine = {
     repoEnv.T3CODE_CLERK_PUBLISHABLE_KEY?.trim() ?? "",
   ),
 };
+const isMacHost = NodeOS.platform() === "darwin";
+const packDefine = {
+  ...publicConfigDefine,
+  ...(isMacHost ? { "process.platform": JSON.stringify("darwin") } : {}),
+};
+const packCommonOptions = {
+  format: "cjs" as const,
+  outDir: "dist-electron",
+  dts: false,
+  sourcemap: false,
+  minify: true,
+  outExtensions: () => ({ js: ".cjs" }),
+};
+const packOutputOptions = {
+  // ASCII ensures V8 stores module source as 1-byte Latin-1 instead of 2-byte UTF-16.
+  charset: "ascii" as const,
+  keepNames: true,
+};
 
 const PAGE_WORLD_MODULE = /[\\/]src[\\/]preview[\\/]PageWorld\.ts$/;
 
@@ -53,8 +71,9 @@ export default defineConfig({
   run: {
     tasks: {
       build: {
-        command:
-          "node scripts/build-browser-secret.mjs && node scripts/build-apple-speech.mjs && node scripts/build-preview-annotation-css.mjs && vp pack",
+        command: isMacHost
+          ? "node scripts/build-preview-annotation-css.mjs && vp pack"
+          : "node scripts/build-browser-secret.mjs && node scripts/build-apple-speech.mjs && node scripts/build-preview-annotation-css.mjs && vp pack",
         dependsOn: ["t3#build"],
         cache: false,
       },
@@ -89,12 +108,8 @@ export default defineConfig({
   },
   pack: [
     {
-      format: "cjs",
-      outDir: "dist-electron",
-      dts: false,
-      sourcemap: true,
-      outExtensions: () => ({ js: ".cjs" }),
-      define: publicConfigDefine,
+      ...packCommonOptions,
+      define: packDefine,
       // Main only uses a small set of schemas; avoid pulling unused client/RPC re-exports at boot.
       inputOptions: {
         treeshake: {
@@ -107,7 +122,8 @@ export default defineConfig({
           ],
         },
       },
-      outputOptions: { codeSplitting: false },
+      // Allow dynamic chunks for lazy-loaded modules (i18n catalogs, PasskeyBackendMac/tldts, LinuxColorScheme).
+      outputOptions: packOutputOptions,
       entry: ["src/main.ts"],
       clean: true,
       deps: {
@@ -118,19 +134,18 @@ export default defineConfig({
       ...(shouldLaunchElectronAfterPack ? { onSuccess: devElectronCommand } : {}),
     },
     {
-      format: "cjs",
-      outDir: "dist-electron",
-      dts: false,
-      sourcemap: true,
-      outExtensions: () => ({ js: ".cjs" }),
-      define: publicConfigDefine,
-      entry: [
-        "src/backend/DesktopBackendRecoveryWorker.ts",
-        "src/electron/WindowsForegroundFocusWorker.ts",
-        "src/snapShot/GlobalShiftShortcutWorker.ts",
-        "src/snapShot/RegionSnapShotWorker.ts",
-        "src/snapShot/SnapShotAccessibilityWorker.ts",
-      ],
+      ...packCommonOptions,
+      define: packDefine,
+      outputOptions: packOutputOptions,
+      entry: isMacHost
+        ? ["src/backend/DesktopBackendRecoveryWorker.ts", "src/snapShot/SnapShotAccessibilityWorker.ts"]
+        : [
+            "src/backend/DesktopBackendRecoveryWorker.ts",
+            "src/electron/WindowsForegroundFocusWorker.ts",
+            "src/snapShot/GlobalShiftShortcutWorker.ts",
+            "src/snapShot/RegionSnapShotWorker.ts",
+            "src/snapShot/SnapShotAccessibilityWorker.ts",
+          ],
       clean: false,
       deps: {
         alwaysBundle: (id) => !id.startsWith("node:") && !isMainProcessExternal(id),
@@ -140,11 +155,8 @@ export default defineConfig({
     },
     {
       // boot.cjs requires the other two at runtime, so all three stay separate files.
-      format: "cjs",
-      outDir: "dist-electron",
-      dts: false,
-      sourcemap: true,
-      outExtensions: () => ({ js: ".cjs" }),
+      ...packCommonOptions,
+      outputOptions: packOutputOptions,
       entry: ["src/boot.ts", "src/compileCache.ts", "src/serverCompileCache.ts"],
       clean: false,
       deps: {
@@ -152,12 +164,9 @@ export default defineConfig({
       },
     },
     {
-      format: "cjs",
-      outDir: "dist-electron",
-      dts: false,
-      sourcemap: true,
-      outExtensions: () => ({ js: ".cjs" }),
-      define: publicConfigDefine,
+      ...packCommonOptions,
+      define: packDefine,
+      outputOptions: packOutputOptions,
       entry: ["src/preload.ts"],
       deps: {
         // Sandboxed preloads cannot resolve imports inside ASAR; bundle Clerk's bridge.
@@ -165,11 +174,8 @@ export default defineConfig({
       },
     },
     {
-      format: "cjs",
-      outDir: "dist-electron",
-      dts: false,
-      sourcemap: true,
-      outExtensions: () => ({ js: ".cjs" }),
+      ...packCommonOptions,
+      outputOptions: packOutputOptions,
       entry: ["src/preview-pick-preload.ts"],
       plugins: [pageWorldFunction()],
       deps: {
@@ -177,20 +183,14 @@ export default defineConfig({
       },
     },
     {
-      format: "cjs",
-      outDir: "dist-electron",
-      dts: false,
-      sourcemap: true,
-      outExtensions: () => ({ js: ".cjs" }),
+      ...packCommonOptions,
+      outputOptions: packOutputOptions,
       entry: ["src/preview-pip-preload.ts"],
     },
     {
       // Sandboxed preloads must be self-contained, without shared runtime chunks.
-      format: "cjs",
-      outDir: "dist-electron",
-      dts: false,
-      sourcemap: true,
-      outExtensions: () => ({ js: ".cjs" }),
+      ...packCommonOptions,
+      outputOptions: packOutputOptions,
       entry: ["src/mac-permission-preload.ts"],
     },
   ],

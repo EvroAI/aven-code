@@ -65,11 +65,17 @@ export async function refreshUsageLimits<A>(
   };
   limitsRefreshes.set(environmentId, entry);
   try {
-    return await entry.done;
-  } finally {
-    if (limitsRefreshes.get(environmentId) === entry) limitsRefreshes.delete(environmentId);
+    const result = await entry.done;
     // @effect-diagnostics-next-line globalDate:off
     limitsRefreshAfter.set(environmentId, Date.now() + 5 * 60_000);
+    return result;
+  } catch (error) {
+    // Retry failed refreshes after 15s instead of locking out for 5 minutes.
+    // @effect-diagnostics-next-line globalDate:off
+    limitsRefreshAfter.set(environmentId, Date.now() + 15_000);
+    throw error;
+  } finally {
+    if (limitsRefreshes.get(environmentId) === entry) limitsRefreshes.delete(environmentId);
   }
 }
 

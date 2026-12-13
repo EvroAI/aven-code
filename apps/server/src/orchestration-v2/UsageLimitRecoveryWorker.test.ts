@@ -1,5 +1,12 @@
 import { assert, describe, it } from "@effect/vitest";
-import { RunId, ThreadId, type OrchestrationV2DomainEvent } from "@t3tools/contracts";
+import {
+  ProviderDriverKind,
+  ProviderInstanceId,
+  RunId,
+  ThreadId,
+  type OrchestrationV2DomainEvent,
+  type ServerProvider,
+} from "@t3tools/contracts";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -14,7 +21,10 @@ import * as Orchestrator from "./Orchestrator.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ThreadManagement from "./ThreadManagementService.ts";
 import * as UsageLimitRecoveryWorker from "./UsageLimitRecoveryWorker.ts";
-import { limitRecoveryCommand } from "./UsageLimitRecoveryWorker.ts";
+import {
+  limitAccountFailoverCommand,
+  limitRecoveryCommand,
+} from "./UsageLimitRecoveryWorker.ts";
 
 it.effect("idle sweeps skip SQL until the next wake time or a relevant event", () =>
   Effect.gen(function* () {
@@ -103,5 +113,113 @@ describe("limitRecoveryCommand arming", () => {
     const thread = failedThread(6 * HOUR_MS, HOUR_MS);
     const arm = limitRecoveryCommand(thread, true, nowMs);
     assert.equal(arm?.type, "thread.metadata.update");
+  });
+});
+
+describe("limitAccountFailoverCommand", () => {
+  const antigravity = ProviderDriverKind.make("antigravity");
+  const primaryId = ProviderInstanceId.make("antigravity");
+  const backupId = ProviderInstanceId.make("antigravity_backup");
+  const makeAccount = (
+    instanceId: ProviderInstanceId,
+    usedPercent: number,
+  ): ServerProvider =>
+    ({
+      instanceId,
+      driver: antigravity,
+      enabled: true,
+      installed: true,
+      version: "1.0.0",
+      status: "ready",
+      auth: { status: "authenticated" },
+      checkedAt: "2026-10-19T12:00:00.000Z",
+      models: [
+        {
+          slug: "gemini-4-neon",
+          name: "Gemini 4 Neon",
+          isCustom: false,
+          isDefault: true,
+          capabilities: null,
+        },
+      ],
+      slashCommands: [],
+      skills: [],
+      usageLimits: {
+        checkedAt: "2026-10-19T12:00:00.000Z",
+        windows: [
+          {
+            id: "gemini-5h",
+            kind: "session",
+            label: "Gemini · 5h",
+            usedPercent,
+            resetsAt: "2026-10-19T17:00:00.000Z",
+          },
+        ],
+      },
+    }) as unknown as ServerProvider;
+
+  const settingsStub = {
+    projectSettingsOverrides: {},
+    providerInstances: {
+      [primaryId]: { driver: antigravity, enabled: true },
+      [backupId]: { driver: antigravity, enabled: true },
+    },
+    autoSwitchAccountOnLimit: true,
+  } as never;
+
+  it("switches to a healthy sibling Antigravity account and keeps the same model", () => {
+    const thread: ProjectionStore.ProjectionLimitRecoveryCandidate = {
+      ...failedThread(60_000, -HOUR_MS),
+      providerInstanceId: primaryId,
+      modelSelection: {
+        provider: antigravity,
+        instanceId: primaryId,
+        model: "gemini-4-neon",
+      },
+    };
+    const result = limitAccountFailoverCommand({
+      thread,
+      providers: [makeAccount(primaryId, 100), makeAccount(backupId, 12)],
+      settings: settingsStub,
+      excludedInstanceIds: new Set([primaryId]),
+      nowMs,
+    });
+    assert.isNotNull(result);
+    assert.equal(result!.targetInstanceId, backupId);
+    assert.equal(result!.command.type, "message.dispatch");
+    if (result!.command.type === "message.dispatch") {
+      assert.equal(result!.command.modelSelection?.instanceId, backupId);
+      assert.equal(result!.command.modelSelection?.model, "gemini-4-neon");
+    }
+  });
+
+  it("returns null when the sibling account is also exhausted or in cooldown", () => {
+    const thread: ProjectionStore.ProjectionLimitRecoveryCandidate = {
+      ...failedThread(60_000, -HOUR_MS),
+      providerInstanceId: primaryId,
+      modelSelection: {
+        provider: antigravity,
+        instanceId: primaryId,
+        model: "gemini-4-neon",
+      },
+    };
+    assert.isNull(
+      limitAccountFailoverCommand({
+        thread,
+        providers: [makeAccount(primaryId, 100), makeAccount(backupId, 100)],
+        settings: settingsStub,
+        excludedInstanceIds: new Set([primaryId]),
+        nowMs,
+      }),
+    );
+    assert.isNull(
+      limitAccountFailoverCommand({
+        thread,
+        providers: [makeAccount(primaryId, 100), makeAccount(backupId, 10)],
+        settings: settingsStub,
+        excludedInstanceIds: new Set([primaryId, backupId]),
+        nowMs,
+      }),
+    );
   });
 });

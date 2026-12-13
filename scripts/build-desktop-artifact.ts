@@ -63,7 +63,7 @@ import { Command, Flag } from "effect/cli";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 const LINUX_ICON_SIZES = [16, 22, 24, 32, 48, 64, 128, 256, 512] as const;
-const DESKTOP_APP_ID = "com.t3tools.t3code";
+const DESKTOP_APP_ID = "com.avencode.app";
 const APPLE_TEAM_ID_PATTERN = /^[A-Z0-9]{10}$/u;
 
 const BuildPlatform = Schema.Literals(["mac", "linux", "win"]);
@@ -985,6 +985,11 @@ interface StagePackageJson {
 export const STAGE_INSTALL_ARGS = ["install", "--prod"] as const;
 export const DESKTOP_ELECTRON_LANGUAGES = ["en-US"] as const;
 export const DESKTOP_FILE_EXCLUSIONS = [
+  // Never package repo patches or lockfiles into app.asar (~18 MB bloat).
+  "!patches",
+  "!patches/**/*",
+  "!pnpm-workspace.yaml",
+  "!pnpm-lock.yaml",
   // Cursor walks from argv[1] to platform assets; helpers and native addons need real paths outside ASAR.
   "!**/node_modules/@cursor/sdk-*/**/*",
   "!apps/desktop/prod-resources/cursor-sdk",
@@ -993,12 +998,27 @@ export const DESKTOP_FILE_EXCLUSIONS = [
   "!**/node_modules/@anthropic-ai/claude-agent-sdk-*/**/*",
   "!**/*.map",
   "!**/*.d.cts",
+  "!**/node_modules/**/*.d.ts",
+  "!**/node_modules/**/*.d.mts",
+  "!**/node_modules/**/README*",
+  "!**/node_modules/**/CHANGELOG*",
+  "!**/node_modules/**/*.md",
+  // Server only uses Playwright CDP/browser automation, never traceViewer/htmlReport Vite web bundles.
+  "!**/node_modules/playwright-core/lib/vite/**/*",
+  "!apps/desktop/resources/Assets.car",
   "!apps/desktop/resources/browser-secret",
   "!apps/desktop/resources/browser-secret/**/*",
   "!apps/desktop/prod-resources/browser-secret",
   "!apps/desktop/prod-resources/browser-secret/**/*",
   "!apps/desktop/prod-resources/apple-speech",
   "!apps/desktop/prod-resources/apple-speech/**/*",
+  "!apps/desktop/prod-resources/resource-monitor",
+  "!apps/desktop/prod-resources/resource-monitor/**/*",
+  "!apps/desktop/prod-resources/dmg",
+  "!apps/desktop/prod-resources/dmg/**/*",
+  "!apps/desktop/prod-resources/linux",
+  "!apps/desktop/prod-resources/linux/**/*",
+  "!apps/desktop/prod-resources/installer.nsh",
   "!apps/desktop/prod-resources/windows-server",
   "!apps/desktop/prod-resources/windows-server/**/*",
   "!apps/desktop/prod-resources/wsl-runtime.tar.gz",
@@ -1006,10 +1026,14 @@ export const DESKTOP_FILE_EXCLUSIONS = [
   "!apps/desktop/gnome-extension",
   "!apps/desktop/gnome-extension/**/*",
 ] as const;
-// Windows terminal helpers cannot run on macOS and slow signing and notarization.
+// Windows/Linux helpers cannot run on macOS and slow signing and notarization.
 export const MAC_FILE_EXCLUSIONS = [
-  "!**/node_modules/node-pty/prebuilds/win32-*/**/*",
+  "!**/node_modules/**/prebuilds/win32-*/**/*",
+  "!**/node_modules/**/prebuilds/linux-*/**/*",
   "!**/node_modules/node-pty/third_party/conpty/**/*",
+  "!apps/desktop/dist-electron/electron/WindowsForegroundFocusWorker.cjs",
+  "!apps/desktop/dist-electron/snapShot/GlobalShiftShortcutWorker.cjs",
+  "!apps/desktop/dist-electron/snapShot/RegionSnapShotWorker.cjs",
 ] as const;
 // Linux builds node-pty from source; its prebuilds target other platforms.
 export const LINUX_FILE_EXCLUSIONS = [
@@ -1095,10 +1119,6 @@ export const WSL_RUNTIME_EXTRA_RESOURCES = [
 ] as const;
 export const DESKTOP_EXTRA_RESOURCES = [
   {
-    from: "apps/desktop/prod-resources/cursor-sdk",
-    to: "node_modules/@cursor",
-  },
-  {
     from: "apps/desktop/prod-resources/resource-monitor",
     to: "resource-monitor",
   },
@@ -1127,9 +1147,7 @@ export const LINUX_REQUIRED_RESOURCE_EXECUTABLES = [
   "hyprland-capture/t3-hyprland-snap-shot",
   "browser-secret/t3-browser-secret",
 ] as const;
-export const MAC_APPLE_SPEECH_EXTRA_RESOURCES = [
-  { from: "apps/desktop/prod-resources/apple-speech", to: "apple-speech" },
-] as const;
+export const MAC_APPLE_SPEECH_EXTRA_RESOURCES = [] as const;
 
 export interface MacPasskeySigningConfiguration {
   readonly appId: string;
@@ -2399,10 +2417,20 @@ export const stageResourceMonitor = Effect.fn("stageResourceMonitor")(function* 
         "--target",
         rustTarget,
       ]);
+      const isAppleM4Target = rustTarget === "aarch64-apple-darwin";
       yield* runCommand(
         ChildProcess.make(spawnCommand.command, spawnCommand.args, {
           cwd: input.repoRoot,
           shell: spawnCommand.shell,
+          ...(isAppleM4Target
+            ? {
+                env: {
+                  ...process.env,
+                  RUSTFLAGS: `${process.env.RUSTFLAGS ?? ""} -C target-cpu=apple-m4`.trim(),
+                  CFLAGS: `${process.env.CFLAGS ?? ""} -mcpu=apple-m4 -O3`.trim(),
+                },
+              }
+            : {}),
         }),
         {
           label: `cargo build resource monitor (${rustTarget})`,
@@ -2571,6 +2599,52 @@ const stageMacIcons = Effect.fn("build-desktop-artifact.stageMacIcons")(function
   });
 
   yield* generateMacIconSet(sourcePng, iconIcnsPath, tmpRoot, path, verbose);
+
+  // Compile Apple Icon Composer `.icon` bundle into native macOS Liquid Glass `Assets.car`.
+  const repoRoot = yield* RepoRoot;
+  const iconComposerPath = path.join(repoRoot, BRAND_ASSET_PATHS.productionIconComposerProject);
+  if (yield* fs.exists(iconComposerPath)) {
+    const actoolOutDir = path.join(tmpRoot, "actool-out");
+    yield* fs.makeDirectory(actoolOutDir, { recursive: true });
+    const partialPlist = path.join(actoolOutDir, "partial.plist");
+    yield* runCommand(
+      ChildProcess.make(
+        "xcrun",
+        [
+          "actool",
+          iconComposerPath,
+          "--compile",
+          actoolOutDir,
+          "--output-format",
+          "human-readable-text",
+          "--notices",
+          "--warnings",
+          "--errors",
+          "--output-partial-info-plist",
+          partialPlist,
+          "--app-icon",
+          "AppIcon",
+          "--include-all-app-icons",
+          "--enable-on-demand-resources",
+          "NO",
+          "--development-region",
+          "en",
+          "--target-device",
+          "mac",
+          "--minimum-deployment-target",
+          "15.0",
+          "--platform",
+          "macosx",
+        ],
+        { cwd: repoRoot },
+      ),
+      { label: "actool Liquid Glass Assets.car", verbose },
+    );
+    const compiledCar = path.join(actoolOutDir, "Assets.car");
+    if (yield* fs.exists(compiledCar)) {
+      yield* fs.copyFile(compiledCar, path.join(stageResourcesDir, "Assets.car"));
+    }
+  }
 });
 
 export const stageDesktopDmgBackground = Effect.fn("stageDesktopDmgBackground")(function* (
@@ -2808,8 +2882,8 @@ export function resolvePackageManagerUserAgent(packageManager: string): string {
 
 export function resolveDesktopProductName(version: string): string {
   return resolveDesktopUpdateChannel(version) === "nightly"
-    ? "T3 Code (Nightly)"
-    : (desktopPackageJson.productName ?? "T3 Code");
+    ? "Aven Code (Nightly)"
+    : (desktopPackageJson.productName ?? "Aven Code");
 }
 
 export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
@@ -2832,12 +2906,14 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     afterPack: (yield* Path.Path).join(yield* RepoRoot, "scripts/prepare-server-compile-cache.cjs"),
     appId: DESKTOP_APP_ID,
     productName: resolveDesktopProductName(version),
-    artifactName: "T3-Code-${version}-${arch}.${ext}",
+    artifactName: "Aven-Code-${version}-${arch}.${ext}",
     electronLanguages: [...DESKTOP_ELECTRON_LANGUAGES],
     // runAsNode stays on: the app starts its server, helpers and the `t3` shim by running this
     // binary as Node, and that mode still accepts inspector flags.
     electronFuses: {
       enableNodeCliInspectArguments: false,
+      grantFileProtocolExtraPrivileges: false,
+      onlyLoadAppFromAsar: true,
       // Nothing signs an unsigned macOS build after the flip, which voids its ad hoc signature.
       resetAdHocDarwinSignature: platform === "mac" && !signed,
     },
@@ -2852,23 +2928,31 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     directories: {
       buildResources: "apps/desktop/resources",
     },
-    // Disable smart unpack so native packages' JS/metadata stay archived and avoid slowing NSIS with loose files.
+    // Disable smart unpack so native packages' JS/metadata stay archived inside ASAR.
     ...(platform === "win"
       ? { asar: { smartUnpack: false }, asarUnpack: [WINDOWS_NATIVE_ASAR_UNPACK_GLOB] }
-      : {
-          asarUnpack: [
-            "**/node_modules/@transcribe-cpp/**/*.{dylib,so,so.*}",
-            // Independent ZIP entries let the Mac updater reuse these assets across ASAR changes.
-            ...(platform === "mac"
-              ? ["apps/server/dist/client/assets/*.{otf,ttf,woff,woff2,glb}"]
-              : []),
-          ],
-        }),
+      : platform === "mac"
+        ? {
+            asar: { smartUnpack: false },
+            asarUnpack: [
+              "**/*.node",
+              "**/*.dylib",
+              "**/node_modules/node-pty/prebuilds/**/spawn-helper",
+            ],
+          }
+        : {
+            asarUnpack: ["**/node_modules/@transcribe-cpp/**/*.{dylib,so,so.*}"],
+          }),
     extraResources: [
       ...DESKTOP_EXTRA_RESOURCES,
       ...(platform === "linux" ? LINUX_CAPTURE_EXTRA_RESOURCES : []),
       ...(platform === "linux" ? LINUX_BROWSER_SECRET_EXTRA_RESOURCES : []),
-      ...(platform === "mac" ? MAC_APPLE_SPEECH_EXTRA_RESOURCES : []),
+      ...(platform === "mac"
+        ? [
+            ...MAC_APPLE_SPEECH_EXTRA_RESOURCES,
+            { from: "apps/desktop/resources/Assets.car", to: "Assets.car" },
+          ]
+        : []),
       ...(platform === "win" ? WINDOWS_SERVER_EXTRA_RESOURCES : []),
       ...(platform === "win" && wslRuntimeBundled ? WSL_RUNTIME_EXTRA_RESOURCES : []),
     ],
@@ -2894,10 +2978,12 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     const path = yield* Path.Path;
     const repoRoot = yield* RepoRoot;
     buildConfig.mac = {
-      target: target === "dmg" ? [target, "zip"] : [target],
+      target: [target],
       icon: "icon.icns",
       category: "public.app-category.developer-tools",
       extendInfo: {
+        // Enables native macOS 26/27 Liquid Glass icon rendering from Contents/Resources/Assets.car.
+        CFBundleIconName: "AppIcon",
         // macOS 26 offers Messages/Mail codes in every text field unless opted out.
         NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac: true,
         NSLocalNetworkUsageDescription:
@@ -2931,8 +3017,8 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       },
       protocols: [
         {
-          name: "T3 Code",
-          schemes: ["t3code", "t3code-dev"],
+          name: "Aven Code",
+          schemes: ["avencode", "avencode-dev"],
         },
         {
           name: "Web site URL",
@@ -2984,8 +3070,8 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       maintainer: "T3 Tools <hello@t3.codes>",
       protocols: [
         {
-          name: "T3 Code",
-          schemes: ["t3code", "t3code-dev"],
+          name: "Aven Code",
+          schemes: ["avencode", "avencode-dev"],
         },
       ],
       desktop: {
@@ -4014,13 +4100,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
     arch: options.arch,
     verbose: options.verbose,
   });
-  yield* stageAppleSpeech({
-    repoRoot,
-    stageResourcesDir,
-    platform: options.platform,
-    arch: options.arch,
-    verbose: options.verbose,
-  });
+  // Local speech is stripped in this Apple M4 build; skip compiling t3-apple-speech.
 
   yield* assertPlatformBuildResources(
     options.platform,
@@ -4159,6 +4239,10 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
     }),
     { label: "vp install --prod", verbose: options.verbose },
   );
+  // Remove staging-only patches & workspace manifests so they can never bloat app.asar.
+  yield* fs.remove(path.join(stageAppDir, "patches"), { recursive: true, force: true }).pipe(Effect.ignore);
+  yield* fs.remove(path.join(stageAppDir, "pnpm-workspace.yaml"), { force: true }).pipe(Effect.ignore);
+  yield* fs.remove(path.join(stageAppDir, "pnpm-lock.yaml"), { force: true }).pipe(Effect.ignore);
   yield* stageClerkPasskeyNativeBinaries(stageAppDir, options.platform, options.arch);
   yield* stageKeyringNativeBinaries(stageAppDir, options.platform, options.arch);
 
@@ -4306,7 +4390,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
   const copiedArtifacts = yield* copyDesktopBuildArtifacts(
     stageDistDir,
     options.outputDir,
-    options.target === "dir",
+    options.target === "dir" || options.platform === "mac",
   );
 
   if (copiedArtifacts.length === 0) {

@@ -148,7 +148,6 @@ export const make = Effect.fn("desktop.telemetryPublisher.make")(function* () {
   const powerMonitor = yield* ElectronPowerMonitor.ElectronPowerMonitor;
   const rendererHistory = yield* DesktopRendererHistory.DesktopRendererHistory;
   const shellEnvironment = yield* DesktopShellEnvironment.DesktopShellEnvironment;
-  yield* electronApp.whenReady;
 
   const initialPowerState: PowerState = {
     idle: "unknown",
@@ -156,9 +155,9 @@ export const make = Effect.fn("desktop.telemetryPublisher.make")(function* () {
     lockedEventPending: false,
     suspended: false,
     suspendedEventPending: false,
-    onBattery: booleanState(yield* powerMonitor.isOnBatteryPower),
+    onBattery: "unknown",
     onBatteryEventPending: false,
-    thermalState: yield* powerMonitor.getCurrentThermalState,
+    thermalState: "unknown",
     speedLimitPercent: Option.none(),
   };
   const powerState = yield* Ref.make(initialPowerState);
@@ -181,25 +180,45 @@ export const make = Effect.fn("desktop.telemetryPublisher.make")(function* () {
   const offer = (event: PowerEvent): void => {
     Queue.offerUnsafe(powerEvents, event);
   };
-  yield* Effect.all(
-    [
-      powerMonitor.onSimpleEvent("lock-screen", () => offer({ type: "locked", value: true })),
-      powerMonitor.onSimpleEvent("unlock-screen", () => offer({ type: "locked", value: false })),
-      powerMonitor.onSimpleEvent("suspend", () => offer({ type: "suspended", value: true })),
-      powerMonitor.onSimpleEvent("resume", () => offer({ type: "suspended", value: false })),
-      powerMonitor.onSimpleEvent("on-battery", () => offer({ type: "onBattery", value: true })),
-      powerMonitor.onSimpleEvent("on-ac", () => offer({ type: "onBattery", value: false })),
-      powerMonitor.onThermalStateChange((value) => offer({ type: "thermal", value })),
-      powerMonitor.onSpeedLimitChange((value) => offer({ type: "speedLimit", value })),
-    ],
-    { concurrency: "unbounded" },
-  );
-  yield* Effect.forever(
-    Queue.take(powerEvents).pipe(
-      Effect.flatMap((event) => Ref.update(powerState, (state) => updatePowerState(state, event))),
-      Effect.andThen(Queue.offer(sampleTriggers, undefined)),
-    ),
-  ).pipe(Effect.forkScoped);
+  yield* Effect.gen(function* () {
+    yield* electronApp.whenReady;
+    const [onBattery, thermalState] = yield* Effect.all(
+      [powerMonitor.isOnBatteryPower, powerMonitor.getCurrentThermalState],
+      { concurrency: "unbounded" },
+    );
+    yield* Ref.update(powerState, (state) => ({
+      ...state,
+      onBattery: booleanState(onBattery),
+      thermalState,
+    }));
+    yield* Effect.all(
+      [
+        powerMonitor.onSimpleEvent("lock-screen", () => offer({ type: "locked", value: true })),
+        powerMonitor.onSimpleEvent("unlock-screen", () => offer({ type: "locked", value: false })),
+        powerMonitor.onSimpleEvent("suspend", () => offer({ type: "suspended", value: true })),
+        powerMonitor.onSimpleEvent("resume", () => offer({ type: "suspended", value: false })),
+        powerMonitor.onSimpleEvent("on-battery", () => offer({ type: "onBattery", value: true })),
+        powerMonitor.onSimpleEvent("on-ac", () => offer({ type: "onBattery", value: false })),
+        powerMonitor.onThermalStateChange((value) => offer({ type: "thermal", value })),
+        powerMonitor.onSpeedLimitChange((value) => offer({ type: "speedLimit", value })),
+      ],
+      { concurrency: "unbounded" },
+    );
+    return yield* Effect.forever(
+      Queue.take(powerEvents).pipe(
+        Effect.flatMap((event) =>
+          Ref.update(powerState, (state) => updatePowerState(state, event)),
+        ),
+        Effect.andThen(
+          Ref.get(diagnosticsDemandSources).pipe(
+            Effect.flatMap((sources) =>
+              sources.size > 0 ? Queue.offer(sampleTriggers, undefined).pipe(Effect.asVoid) : Effect.void,
+            ),
+          ),
+        ),
+      ),
+    );
+  }).pipe(Effect.forkScoped);
 
   const sampleOnce =
     /* Periodic telemetry sampling should not generate its own tracing traffic. */
@@ -302,20 +321,35 @@ export const make = Effect.fn("desktop.telemetryPublisher.make")(function* () {
       ),
     );
 
+  // Sample Electron metrics only while Diagnostics actively requests them; zero polling at idle.
   yield* Effect.gen(function* () {
-    yield* sampleOnce(false);
+    yield* electronApp.whenReady;
     while (true) {
-      const [currentPower, demand, intervals] = yield* Effect.all([
+      const demand = yield* Ref.get(diagnosticsDemandSources).pipe(
+        Effect.map((sources) => sources.size > 0),
+      );
+      if (!demand) {
+        yield* Queue.take(sampleTriggers);
+        continue;
+      }
+      const [currentPower, intervals] = yield* Effect.all([
         Ref.get(powerState),
-        Ref.get(diagnosticsDemandSources).pipe(Effect.map((sources) => sources.size > 0)),
         Ref.get(hostPowerIntervals),
       ]);
+      yield* sampleOnce(false);
       // @effect-diagnostics-next-line raceFirstWithSleepToTimeout:off - races a trigger queue against the interval; both arms are real outcomes, not a timeout
       const allowSuspendRecovery = yield* Effect.raceFirst(
         Queue.take(sampleTriggers).pipe(Effect.as(false)),
-        Effect.sleep(sampleInterval(currentPower, demand, intervals)).pipe(Effect.as(true)),
+        Effect.sleep(sampleInterval(currentPower, true, intervals)).pipe(Effect.as(true)),
       );
-      yield* sampleOnce(allowSuspendRecovery);
+      if (allowSuspendRecovery) {
+        const stillDemanded = yield* Ref.get(diagnosticsDemandSources).pipe(
+          Effect.map((sources) => sources.size > 0),
+        );
+        if (stillDemanded) {
+          yield* sampleOnce(true);
+        }
+      }
     }
   }).pipe(Effect.forkScoped);
 

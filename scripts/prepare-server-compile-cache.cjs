@@ -68,5 +68,12 @@ module.exports = async ({ appOutDir, electronPlatformName, arch, packager }) => 
   }
   if (result.status !== 0)
     throw new Error(`Server compile cache generation failed: ${result.error || result.stderr}`);
+  // Strip ~19 MB LICENSES.chromium.html & LICENSE.electron.txt in personal local Apple M4 build.
+  for (const licenseFile of ["LICENSES.chromium.html", "LICENSE.electron.txt"]) {
+    const candidate = path.join(resources, licenseFile);
+    if (fs.existsSync(candidate)) fs.rmSync(candidate, { force: true });
+    const appRootCandidate = path.join(appOutDir, `${product}.app`, "Contents", licenseFile);
+    if (fs.existsSync(appRootCandidate)) fs.rmSync(appRootCandidate, { force: true });
+  }
   console.log("[server-compile-cache] Prepared server bytecode with packaged Electron");
 };

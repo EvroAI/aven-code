@@ -12,7 +12,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { withNewFilesFolded } from "./lib/diffCollapse";
-import { resolveStorage } from "./lib/storage";
+import { createDebouncedStateStorage } from "./lib/storage";
 
 export interface ToolCallDiffTarget {
   readonly threadId: ThreadId;
@@ -232,7 +232,7 @@ export const useDiffPanelStore = create<DiffPanelStoreState>()(
       name: "t3code:diff-panel-state:v1",
       version: 2,
       storage: createJSONStorage(() =>
-        resolveStorage(typeof window !== "undefined" ? window.localStorage : undefined),
+        createDebouncedStateStorage(typeof window !== "undefined" ? window.localStorage : undefined),
       ),
       partialize: (state) => ({
         byThreadKey: state.byThreadKey,

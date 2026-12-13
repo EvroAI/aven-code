@@ -101,16 +101,11 @@ const resolveDesktopBackendPort = Effect.fn("resolveDesktopBackendPort")(functio
 
   const net = yield* NetService.NetService;
   for (let port = DEFAULT_DESKTOP_BACKEND_PORT; port <= MAX_TCP_PORT; port += 1) {
-    let availableOnEveryHost = true;
-
-    for (const host of DESKTOP_BACKEND_PORT_PROBE_HOSTS) {
-      if (!(yield* net.canListenOnHost(port, host))) {
-        availableOnEveryHost = false;
-        break;
-      }
-    }
-
-    if (availableOnEveryHost) {
+    const results = yield* Effect.all(
+      DESKTOP_BACKEND_PORT_PROBE_HOSTS.map((host) => net.canListenOnHost(port, host)),
+      { concurrency: DESKTOP_BACKEND_PORT_PROBE_HOSTS.length },
+    );
+    if (results.every(Boolean)) {
       return {
         port,
         selectedByScan: true,

@@ -1,4 +1,3 @@
-import { loadHeicDecoder } from "../../lib/heicDecoder";
 import { PreviewError, previewFailure } from "./previewFailure";
 
 const MAX_PIXELS = 32_000_000;
@@ -156,10 +155,13 @@ async function validateTiffStrips(bytes: ArrayBuffer, image: import("tiff").Tiff
   }
 }
 
-async function decode(bytes: ArrayBuffer, heif: boolean) {
+async function decode(bytes: ArrayBuffer, heif: boolean, heicDecoderUrl?: string) {
   if (heif) {
     validateHeif(bytes);
-    const { heicTo } = await loadHeicDecoder();
+    if (!heicDecoderUrl) throw new PreviewError({ code: "image-decoding-unavailable" });
+    const { heicTo } = (await import(
+      /* @vite-ignore */ heicDecoderUrl
+    )) as typeof import("heic-to/csp");
     const bitmap = await heicTo({ blob: new Blob([bytes]), type: "bitmap" });
     try {
       const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
@@ -216,8 +218,10 @@ async function decode(bytes: ArrayBuffer, heif: boolean) {
   return await canvas.convertToBlob({ type: "image/png" });
 }
 
-self.addEventListener("message", (event: MessageEvent<{ bytes: ArrayBuffer; heif: boolean }>) => {
-  void decode(event.data.bytes, event.data.heif).then(
+self.addEventListener(
+  "message",
+  (event: MessageEvent<{ bytes: ArrayBuffer; heif: boolean; heicDecoderUrl?: string }>) => {
+    void decode(event.data.bytes, event.data.heif, event.data.heicDecoderUrl).then(
     (blob) => self.postMessage({ blob }, { transfer: [] }),
     (cause: unknown) =>
       self.postMessage({ failure: previewFailure(cause, "image-decode-failed") }, { transfer: [] }),

@@ -16,7 +16,7 @@ const HISTORY_RETENTION_MS: u64 = 60 * 60_000;
 const MAX_HISTORY_SNAPSHOTS: usize = 3_600;
 const INPUT_QUEUE_CAPACITY: usize = 64;
 const MAX_HISTORY_RETAINED_ENTRIES: usize = 20_000;
-const MAX_HISTORY_RETAINED_BYTES: usize = 64 * 1024 * 1024;
+const MAX_HISTORY_RETAINED_BYTES: usize = 8 * 1024 * 1024;
 const MAX_PROCESS_NAME_BYTES: usize = 1_024;
 const MAX_PROCESS_STATUS_BYTES: usize = 256;
 const HISTORY_CHUNK_SNAPSHOTS: usize = 32;
@@ -210,11 +210,11 @@ mod mac_process_identities {
     #[derive(Serialize)]
     #[serde(rename_all = "camelCase")]
     pub struct Identity {
-        pid: i32,
-        ppid: i32,
+        pub(super) pid: i32,
+        pub(super) ppid: i32,
         pgid: i32,
         start_time_micros: i64,
-        name: String,
+        pub(super) name: String,
     }
 
     unsafe extern "C" {
@@ -660,7 +660,22 @@ impl Collector {
         processes
     }
 
-    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
+    #[cfg(target_os = "macos")]
+    fn process_table(&self) -> Vec<ProcessTableEntry> {
+        let mut processes = mac_process_identities::read()
+            .into_iter()
+            .filter(|identity| identity.pid > 0)
+            .map(|identity| ProcessTableEntry {
+                pid: identity.pid as u32,
+                ppid: identity.ppid.max(0) as u32,
+                name: truncate_utf8(identity.name, MAX_PROCESS_NAME_BYTES),
+            })
+            .collect::<Vec<_>>();
+        processes.sort_by_key(|process| process.pid);
+        processes
+    }
+
+    #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "macos")))]
     fn process_table(&self) -> Vec<ProcessTableEntry> {
         // A separate System preserves snapshot CPU baselines.
         let mut process_table_system = System::new();

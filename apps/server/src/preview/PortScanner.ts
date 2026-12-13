@@ -19,6 +19,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as PlatformError from "effect/PlatformError";
+import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
 import * as Scope from "effect/Scope";
@@ -1120,11 +1121,21 @@ export const make = Effect.gen(function* PortDiscoveryMake() {
   const pollIfRetained = Ref.get(stateRef).pipe(
     Effect.flatMap((state) => (state.retainCount > 0 ? pollTick() : Effect.void)),
   );
-  const scheduledPoll = backgroundPolicy.shouldRunOpportunisticWork.pipe(
-    Effect.flatMap((foreground) => (foreground ? pollIfRetained : Effect.void)),
-  );
+  const pollWakeup = yield* Queue.sliding<void>(1);
+  // Park the port-scanner loop completely when no Preview panel retains it (zero 3s idle wakeups).
   yield* Effect.forkScoped(
-    scheduledPoll.pipe(Effect.repeat(Schedule.spaced(POLL_INTERVAL)), withoutParentSpan),
+    Effect.forever(
+      Ref.get(stateRef).pipe(
+        Effect.flatMap((state) =>
+          state.retainCount === 0
+            ? Queue.take(pollWakeup)
+            : backgroundPolicy.shouldRunOpportunisticWork.pipe(
+                Effect.flatMap((foreground) => (foreground ? pollTick() : Effect.void)),
+                Effect.andThen(Effect.sleep(POLL_INTERVAL)),
+              ),
+        ),
+      ),
+    ).pipe(withoutParentSpan),
   );
 
   const acquireRetention = Effect.fn("PortDiscovery.retain")(function* () {
@@ -1134,6 +1145,7 @@ export const make = Effect.gen(function* PortDiscoveryMake() {
     ]);
     if (wasIdle) {
       yield* pollTick();
+      yield* Queue.offer(pollWakeup, undefined);
     }
   });
 

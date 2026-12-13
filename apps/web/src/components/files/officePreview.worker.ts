@@ -1,4 +1,16 @@
-import { toTsv } from "@betteroffice/xlsx/headless";
+// Escape cell text per TSV without pulling @betteroffice/xlsx/headless into this worker bundle.
+function toTsv(rows: ReadonlyArray<ReadonlyArray<{ readonly input: string }>>): string {
+  return rows
+    .map((row) =>
+      row
+        .map((cell) => {
+          const value = cell.input;
+          return /[\t\r\n"]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
+        })
+        .join("\t"),
+    )
+    .join("\n");
+}
 import { isCompoundOfficeFile } from "./officeEncryptedStreams";
 import { previewUnlock } from "./previewUnlock";
 import { boundedArchive, prepareOffice } from "./officeArchive";

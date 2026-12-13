@@ -12,7 +12,6 @@ import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
 import { m } from "../i18n/messages.ts";
 import { PASSKEY_CREATE_CHANNEL, PASSKEY_GET_CHANNEL } from "./GuestProtocol.ts";
 import type { PasskeyBackend, PasskeyCeremonyContext } from "./PasskeyBackend.ts";
-import { macPasskeyBackend } from "./PasskeyBackendMac.ts";
 import type { PasskeyCeremonyResult } from "./PasskeyBridge.ts";
 
 const PasskeyPackageMetadata = Schema.Struct({
@@ -111,9 +110,19 @@ const isTrustworthyOrigin = (origin: string) => {
   );
 };
 
+// Lazy-load PasskeyBackendMac (pulls ~1.2 MB tldts trie) only on an actual passkey ceremony.
+let cachedMacBackendPromise: Promise<PasskeyBackend> | undefined;
+const loadMacPasskeyBackend = (): Promise<PasskeyBackend> =>
+  (cachedMacBackendPromise ??= import("./PasskeyBackendMac.ts").then((m) => m.macPasskeyBackend));
+
+const lazyMacPasskeyBackend: PasskeyBackend = {
+  create: async (publicKey, context) => (await loadMacPasskeyBackend()).create(publicKey, context),
+  get: async (publicKey, context) => (await loadMacPasskeyBackend()).get(publicKey, context),
+};
+
 // Chromium already delegates to Windows Hello.
 const backendFor = (platform: NodeJS.Platform): PasskeyBackend | undefined =>
-  platform === "darwin" ? macPasskeyBackend : undefined;
+  platform === "darwin" ? lazyMacPasskeyBackend : undefined;
 
 const make = Effect.gen(function* () {
   const environment = yield* DesktopEnvironment.DesktopEnvironment;

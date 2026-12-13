@@ -1,8 +1,12 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-import "@fontsource-variable/inter";
 import "./index.css";
+
+// macOS renders native San Francisco (-apple-system) by default; only load Inter Variable off macOS.
+if (typeof navigator === "undefined" || !/Mac/i.test(navigator.platform)) {
+  void import("@fontsource-variable/inter");
+}
 
 import { trackKeyboardLayout } from "./keyboardLayout";
 import { hasCloudPublicConfig } from "./cloud/publicConfig";

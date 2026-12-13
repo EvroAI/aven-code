@@ -573,8 +573,11 @@ const loadSecondaryConnectionRegistration = Effect.fn(
   };
 });
 
-// The bridge has no topology event. Cache registrations until bearer credentials near expiry.
-const PLATFORM_POLL_INTERVAL = "3 seconds";
+// On macOS desktop, local topology does not churn with WSL distros; slow polling drastically cuts sendSync stalls.
+const PLATFORM_POLL_INTERVAL =
+  typeof window !== "undefined" && window.desktopBridge?.getClientPlatform?.() === "darwin"
+    ? "30 seconds"
+    : "3 seconds";
 const SECONDARY_BEARER_REFRESH_SKEW_MS = 5_000;
 
 function secondaryBearerExpiresAtEpochMs(

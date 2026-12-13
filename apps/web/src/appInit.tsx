@@ -102,9 +102,13 @@ function startClientAppearance(): void {
     if (previous?.glassOpacity !== settings.glassOpacity) {
       root.style.setProperty("--glass-opacity", `${settings.glassOpacity}%`);
       if (settings.glassOpacity === 100) {
+        root.dataset.glass = "off";
         root.style.setProperty("--glass-blur", "0px");
+        root.style.setProperty("--glass-saturation", "1");
       } else {
+        delete root.dataset.glass;
         root.style.removeProperty("--glass-blur");
+        root.style.removeProperty("--glass-saturation");
       }
     }
     if (
@@ -225,7 +229,11 @@ function startDocumentTitle(router: AppRouter): void {
   subscribeClientSettings(write);
   onCurrentMessagesChange(write);
   router.subscribe("onResolved", updateOpenThread);
-  useComposerDraftStore.subscribe(updateOpenThread);
+  useComposerDraftStore.subscribe((state, prev) => {
+    if (state.draftThreadsByThreadKey !== prev.draftThreadsByThreadKey) {
+      updateOpenThread();
+    }
+  });
 }
 
 /**

@@ -14,6 +14,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
+import * as Semaphore from "effect/Semaphore";
 import type * as Scope from "effect/Scope";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
@@ -61,20 +62,35 @@ const UsageOutput = Schema.Struct({
 });
 const decodeUsageOutput = Schema.decodeUnknownOption(Schema.fromJsonString(UsageOutput));
 
+// Serialize agy usage invocations across multi-account Antigravity instances so two ~1 GB unpacks never contend.
+const antigravityUsageProbeLock = Semaphore.makeUnsafe(1);
+
 const WINDOWS: Record<
   string,
   { kind: ServerProviderUsageWindow["kind"]; label: string; mins: number }
 > = {
+  "1h": { kind: "session", label: "1-hour", mins: 60 },
   "5h": { kind: "session", label: "5-hour", mins: 5 * 60 },
+  "24h": { kind: "session", label: "24-hour", mins: 24 * 60 },
+  daily: { kind: "session", label: "Daily", mins: 24 * 60 },
   weekly: { kind: "weekly", label: "Weekly", mins: 7 * 24 * 60 },
+  monthly: { kind: "monthly", label: "Monthly", mins: 30 * 24 * 60 },
 };
+
+function extractJsonObject(raw: string): string {
+  const trimmed = raw.trim();
+  if (trimmed.startsWith("{")) return trimmed;
+  const firstBrace = trimmed.indexOf("{");
+  const lastBrace = trimmed.lastIndexOf("}");
+  return firstBrace >= 0 && lastBrace > firstBrace ? trimmed.slice(firstBrace, lastBrace + 1) : trimmed;
+}
 
 /** Maps `agy usage --json` output; groups such as Gemini and Claude/GPT are metered apart. */
 function antigravityUsageOutputToLimits(
   stdout: string,
   checkedAt: string,
 ): ServerProviderUsageLimits {
-  const decoded = decodeUsageOutput(stdout.trim());
+  const decoded = decodeUsageOutput(extractJsonObject(stdout));
   if (Option.isNone(decoded) || decoded.value.status !== "SUCCESS") {
     return makeUnavailableUsageLimits({
       checkedAt,
@@ -132,6 +148,7 @@ export const makeAntigravityUsageProbe = Effect.fn("makeAntigravityUsageProbe")(
     input.environment,
   );
   const tokenPath = path.join(input.profileDirectory, "antigravity-acp", "antigravity-oauth-token");
+  const fallbackTokenPath = path.join(input.profileDirectory, "antigravity-acp", "acp_token.json");
   const usageHome = path.join(input.profileDirectory, "usage-home");
   const usageTokenPath = path.join(
     usageHome,
@@ -146,7 +163,12 @@ export const makeAntigravityUsageProbe = Effect.fn("makeAntigravityUsageProbe")(
     if (input.authMethod !== "oauth-personal" && input.authMethod !== "oauth-business") {
       return makeUnavailableUsageLimits({ checkedAt, reason: "unsupported" });
     }
-    if (!(yield* fs.exists(tokenPath))) {
+    const resolvedTokenPath = (yield* fs.exists(tokenPath))
+      ? tokenPath
+      : (yield* fs.exists(fallbackTokenPath))
+        ? fallbackTokenPath
+        : undefined;
+    if (resolvedTokenPath === undefined) {
       yield* fs.remove(usageTokenPath, { force: true });
       return makeUnavailableUsageLimits({
         checkedAt,
@@ -167,7 +189,7 @@ export const makeAntigravityUsageProbe = Effect.fn("makeAntigravityUsageProbe")(
     }
     // Copy each time so the read follows the instance's current sign-in, not an older account.
     yield* fs.makeDirectory(path.dirname(usageTokenPath), { recursive: true, mode: 0o700 });
-    yield* fs.copyFile(tokenPath, usageTokenPath);
+    yield* fs.copyFile(resolvedTokenPath, usageTokenPath);
     yield* fs.chmod(usageTokenPath, 0o600);
     const env = antigravityUsageEnvironment(input.environment, usageHome, caBundlePath);
     const resolved = yield* resolveSpawnCommand(executable.executablePath, ["usage", "--json"], {
@@ -208,6 +230,7 @@ export const makeAntigravityUsageProbe = Effect.fn("makeAntigravityUsageProbe")(
     }
     return yield* Effect.logWarning("Antigravity usage read failed.", {
       exitCode: Number(exitCode),
+      stderr: stderr.text.trim().slice(0, 400),
     }).pipe(
       Effect.as(
         makeUnavailableUsageLimits({ checkedAt, reason: "probeFailed", message: FAILED_MESSAGE }),
@@ -216,16 +239,18 @@ export const makeAntigravityUsageProbe = Effect.fn("makeAntigravityUsageProbe")(
   });
 
   return {
-    probe: read.pipe(
-      Effect.scoped,
-      Effect.timeout("30 seconds"),
-      Effect.catch(() =>
-        Effect.map(DateTime.now, (now) =>
-          makeUnavailableUsageLimits({
-            checkedAt: DateTime.formatIso(now),
-            reason: "probeFailed",
-            message: FAILED_MESSAGE,
-          }),
+    probe: antigravityUsageProbeLock.withPermits(1)(
+      read.pipe(
+        Effect.scoped,
+        Effect.timeout("60 seconds"),
+        Effect.catch(() =>
+          Effect.map(DateTime.now, (now) =>
+            makeUnavailableUsageLimits({
+              checkedAt: DateTime.formatIso(now),
+              reason: "probeFailed",
+              message: FAILED_MESSAGE,
+            }),
+          ),
         ),
       ),
     ),

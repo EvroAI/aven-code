@@ -416,4 +416,14 @@ export const make = Effect.gen(function* () {
   return AnalyticsService.of({ record, flush, recordOwners });
 });
 
-export const layer = Layer.effect(AnalyticsService, make);
+// Analytics & PostHog ingest are stripped in this optimized Apple M4 build (zero network calls, zero timers).
+export const layer = Layer.succeed(
+  AnalyticsService,
+  AnalyticsService.of({
+    record: Effect.fnUntraced(function* () {
+      return false;
+    }),
+    flush: Effect.void,
+    recordOwners: Effect.fnUntraced(function* () {}),
+  }),
+);

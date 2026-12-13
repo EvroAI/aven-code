@@ -49,21 +49,19 @@ let mathLoad: Promise<MathResolver | null> | null = null;
 function loadMath(): Promise<MathResolver | null> {
   mathLoad ??= import("katex").then(
     ({ default: katex }) => {
+      const MAX_TYPESET_ENTRIES = 256;
       const typeset = new Map<string, ReturnType<MathResolver>>();
-      let probe: HTMLDivElement | null = null;
       // Pele calls this on every layout, including resizes.
       return (tex, size) => {
         const key = `${size}:${tex}`;
         if (typeset.has(key)) return typeset.get(key);
         let markup: ReturnType<MathResolver> = null;
+        const probe = document.createElement("div");
+        probe.style.cssText =
+          "position:absolute;left:-9999px;visibility:hidden;display:inline-block;white-space:nowrap";
+        probe.style.fontSize = `${size}px`;
+        document.body.append(probe);
         try {
-          if (!probe) {
-            probe = document.createElement("div");
-            probe.style.cssText =
-              "position:absolute;left:-9999px;visibility:hidden;display:inline-block;white-space:nowrap";
-            document.body.append(probe);
-          }
-          probe.style.fontSize = `${size}px`;
           probe.innerHTML = katex.renderToString(tex, {
             displayMode: true,
             output: "mathml",
@@ -83,6 +81,12 @@ function loadMath(): Promise<MathResolver | null> {
           }
         } catch {
           // Unsupported TeX stays readable as its source.
+        } finally {
+          probe.remove();
+        }
+        if (typeset.size >= MAX_TYPESET_ENTRIES) {
+          const oldest = typeset.keys().next().value;
+          if (oldest !== undefined) typeset.delete(oldest);
         }
         typeset.set(key, markup);
         return markup;

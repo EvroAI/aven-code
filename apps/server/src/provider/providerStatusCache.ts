@@ -86,6 +86,11 @@ export const hydrateCachedProvider = (input: {
     checkedAt: input.cachedProvider.checkedAt,
     slashCommands: input.cachedProvider.slashCommands,
     skills: input.cachedProvider.skills,
+    // Hydrate last known usageLimits immediately on restart while fresh probes run in the background.
+    ...(input.cachedProvider.usageLimits !== undefined &&
+    !input.cachedProvider.usageLimits.needsUsageAccess
+      ? { usageLimits: input.cachedProvider.usageLimits }
+      : {}),
   };
 
   return input.cachedProvider.message

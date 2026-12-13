@@ -78,6 +78,108 @@ export function exhaustedUsageWindow(
   }
 }
 
+function providerMinRemainingPercent(provider: ServerProvider, now: number): number | null {
+  const activeWindows = (provider.usageLimits?.windows ?? []).filter(
+    (window) =>
+      !window.resetsAt ||
+      !Number.isFinite(Date.parse(window.resetsAt)) ||
+      Date.parse(window.resetsAt) > now,
+  );
+  if (activeWindows.length === 0) return null;
+  let minLeft = 100;
+  for (const window of activeWindows) {
+    const left = Math.max(0, Math.min(100, Math.round(100 - (window.usedPercent ?? 0))));
+    if (left < minLeft) minLeft = left;
+  }
+  return minLeft;
+}
+
+function resolveSiblingModel(provider: ServerProvider, preferredModel: string): string {
+  const direct = provider.models.find(
+    (entry) => entry.slug === preferredModel || entry.aliases?.includes(preferredModel),
+  );
+  if (direct) return direct.slug;
+  return (
+    provider.models.find((entry) => entry.isDefault)?.slug ??
+    provider.models[0]?.slug ??
+    preferredModel
+  );
+}
+
+/**
+ * Finds the healthiest other connected account of the same provider driver (e.g. a 2nd Antigravity
+ * or Claude account) that is ready, authenticated, not exhausted for `model`, and allowed in the project.
+ */
+export function findHealthySiblingAccount(input: {
+  readonly currentInstanceId: ProviderInstanceId;
+  readonly model: string;
+  readonly providers: readonly ServerProvider[];
+  readonly now: number;
+  readonly settings?: ServerSettings;
+  readonly projectId?: ProjectId | null;
+  readonly excludedInstanceIds?: ReadonlySet<string>;
+}): {
+  readonly provider: ServerProvider;
+  readonly model: string;
+  readonly remainingPercent: number | null;
+} | null {
+  const current = input.providers.find((entry) => entry.instanceId === input.currentInstanceId);
+  if (!current) return null;
+
+  const candidates: Array<{
+    readonly provider: ServerProvider;
+    readonly model: string;
+    readonly remainingPercent: number | null;
+    readonly index: number;
+  }> = [];
+
+  for (const [index, entry] of input.providers.entries()) {
+    if (entry.instanceId === input.currentInstanceId) continue;
+    if (entry.driver !== current.driver) continue;
+    if (input.excludedInstanceIds?.has(entry.instanceId)) continue;
+    if (
+      !entry.enabled ||
+      !entry.installed ||
+      entry.auth.status === "unauthenticated" ||
+      !isProviderAvailable(entry)
+    ) {
+      continue;
+    }
+    if (
+      input.settings &&
+      !resolveProjectProviderInstanceEnabled(
+        input.settings,
+        input.projectId ?? null,
+        entry.instanceId,
+      )
+    ) {
+      continue;
+    }
+    const targetModel = resolveSiblingModel(entry, input.model);
+    if (exhaustedUsageWindow(entry, input.now, targetModel)) continue;
+    candidates.push({
+      provider: entry,
+      model: targetModel,
+      remainingPercent: providerMinRemainingPercent(entry, input.now),
+      index,
+    });
+  }
+
+  if (candidates.length === 0) return null;
+  candidates.sort((left, right) => {
+    const leftScore = left.remainingPercent ?? 50;
+    const rightScore = right.remainingPercent ?? 50;
+    if (rightScore !== leftScore) return rightScore - leftScore;
+    return left.index - right.index;
+  });
+  const best = candidates[0]!;
+  return {
+    provider: best.provider,
+    model: best.model,
+    remainingPercent: best.remainingPercent,
+  };
+}
+
 export function resolveNewThreadModelSelection(input: {
   readonly defaultSelection: ModelSelection | null;
   readonly explicitSelection?: ModelSelection | null;
@@ -89,32 +191,58 @@ export function resolveNewThreadModelSelection(input: {
 }) {
   const selection = input.explicitSelection ?? input.defaultSelection;
   const unchanged = { selection, fallback: null };
-  if (input.explicitSelection || !selection || !input.fallbackSelection) return unchanged;
+  if (input.explicitSelection || !selection) return unchanged;
   const provider = input.providers.find((entry) => entry.instanceId === selection.instanceId);
   const window = exhaustedUsageWindow(provider, input.now, selection.model);
-  const fallback = input.providers.find(
-    (entry) => entry.instanceId === input.fallbackSelection?.instanceId,
-  );
-  if (
-    !provider ||
-    !window ||
-    !fallback?.enabled ||
-    !fallback.installed ||
-    fallback.auth.status === "unauthenticated" ||
-    !isProviderAvailable(fallback) ||
-    exhaustedUsageWindow(fallback, input.now, input.fallbackSelection.model) ||
-    (input.settings &&
-      !resolveProjectProviderInstanceEnabled(
-        input.settings,
-        input.projectId ?? null,
-        fallback.instanceId,
-      ))
-  )
-    return unchanged;
-  return {
-    selection: input.fallbackSelection,
-    fallback: { provider, resetsAt: window.resetsAt ?? null },
-  };
+  if (!provider || !window) return unchanged;
+
+  if (input.fallbackSelection) {
+    const fallback = input.providers.find(
+      (entry) => entry.instanceId === input.fallbackSelection?.instanceId,
+    );
+    if (
+      fallback?.enabled &&
+      fallback.installed &&
+      fallback.auth.status !== "unauthenticated" &&
+      isProviderAvailable(fallback) &&
+      !exhaustedUsageWindow(fallback, input.now, input.fallbackSelection.model) &&
+      (!input.settings ||
+        resolveProjectProviderInstanceEnabled(
+          input.settings,
+          input.projectId ?? null,
+          fallback.instanceId,
+        ))
+    ) {
+      return {
+        selection: input.fallbackSelection,
+        fallback: { provider, resetsAt: window.resetsAt ?? null },
+      };
+    }
+  }
+
+  // If no explicit fallback is configured (or it is also exhausted), automatically use another healthy account of the same provider.
+  if (input.settings?.autoSwitchAccountOnLimit !== false) {
+    const sibling = findHealthySiblingAccount({
+      currentInstanceId: selection.instanceId,
+      model: selection.model,
+      providers: input.providers,
+      now: input.now,
+      ...(input.settings !== undefined ? { settings: input.settings } : {}),
+      ...(input.projectId !== undefined ? { projectId: input.projectId } : {}),
+    });
+    if (sibling) {
+      return {
+        selection: {
+          ...selection,
+          instanceId: sibling.provider.instanceId,
+          model: sibling.model,
+        },
+        fallback: { provider, resetsAt: window.resetsAt ?? null },
+      };
+    }
+  }
+
+  return unchanged;
 }
 
 export const CHATGPT_USAGE_URL = "https://chatgpt.com/#settings/Usage";

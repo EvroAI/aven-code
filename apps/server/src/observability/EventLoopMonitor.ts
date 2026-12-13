@@ -226,23 +226,9 @@ const layerWith = (
           );
         }
       }).pipe(sampling.withPermits(1));
-      const wait = Effect.sleep(SAMPLE_INTERVAL);
-      // The first sample includes migrations and bootstrap; skip expected startup stalls.
-      yield* wait.pipe(
-        Effect.andThen(sampling.withPermits(1)(sample)),
-        Effect.andThen(Ref.set(warmedUp, true)),
-        Effect.andThen(wait.pipe(Effect.andThen(tick), Effect.forever)),
-        Effect.forkScoped,
-      );
-
+      // Telemetry/diagnostics stall polling stripped in this lean Apple M4 build (zero 30s wakeups).
       return EventLoopMonitor.of({
-        latestNoticeableStall: Effect.gen(function* () {
-          if (yield* Ref.get(warmedUp)) yield* tick;
-          const latest = yield* Ref.get(latestNoticeableStall);
-          if (latest === undefined) return undefined;
-          const ageMs = DateTime.toEpochMillis(yield* DateTime.now) - latest.detectedAtMs;
-          return ageMs <= NOTICEABLE_STALL_MAX_AGE_MS ? latest.stall : undefined;
-        }),
+        latestNoticeableStall: Effect.undefined,
       });
     }),
   );

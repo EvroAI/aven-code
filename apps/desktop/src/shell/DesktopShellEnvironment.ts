@@ -923,7 +923,11 @@ export const make = Effect.gen(function* () {
         }
         yield* publish(restored);
       }
-      yield* Effect.forkIn(refresh, scope);
+      // Defer background login-shell refresh when a valid cache hit already hydrated PATH/env, avoiding cold-boot CPU contention.
+      yield* Effect.forkIn(
+        Option.isSome(cache) ? Effect.sleep("5 seconds").pipe(Effect.andThen(refresh)) : refresh,
+        scope,
+      );
       return true;
     }).pipe(Effect.withSpan("desktop.shellEnvironment.installIntoProcess")),
   );

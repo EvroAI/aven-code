@@ -440,6 +440,13 @@ const make = Effect.gen(function* () {
   });
 
   const reconcileShellsBase = Effect.gen(function* () {
+    // Fast-path for V2-only databases: skip heavy legacy JSON scans when no V1 threads exist.
+    const hasLegacyRows = yield* sql<{ readonly present: number }>`
+      SELECT 1 AS present FROM projection_threads LIMIT 1
+    `.pipe(NodeSqliteClient.readOnly, Effect.orElseSucceed(() => []));
+    if (hasLegacyRows.length === 0) {
+      return { importedThreadCount: 0, importedMessageCount: 0 };
+    }
     const now = yield* DateTime.now;
     const repairRows = yield* sql<LegacyRepairRow>`
       SELECT
@@ -773,6 +780,12 @@ const make = Effect.gen(function* () {
         );
 
   const importPendingTranscripts = Effect.gen(function* () {
+    const hasLegacyRows = yield* sql<{ readonly present: number }>`
+      SELECT 1 AS present FROM orchestration_v2_legacy_imports WHERE transcript_imported_at IS NULL LIMIT 1
+    `.pipe(NodeSqliteClient.readOnly, Effect.orElseSucceed(() => []));
+    if (hasLegacyRows.length === 0) {
+      return { importedThreadCount: 0, importedMessageCount: 0 };
+    }
     const rows = yield* sql<LegacyImportRow>`
       SELECT thread_id, transcript_imported_at
       FROM orchestration_v2_legacy_imports

@@ -543,7 +543,7 @@ const probeClaudeCapabilities = (
         // Only the rate limits are read, so skip the local transcript scan that fills
         // `behaviors`: with a few GB of transcripts it outlasts the deadline.
         // The effort caps are read in parallel under the same deadline; workspace probes skip both.
-        const usageCheckedAt = DateTime.formatIso(yield* DateTime.now);
+        const usageTimeoutMs = resolveProviderProbeTimeoutMs("claude", 15_000, environment);
         const { getSettings } = q as ClaudeSettingsQuery;
         const [usageResult, settingsResult] = yield* Effect.all(
           [
@@ -555,7 +555,7 @@ const probeClaudeCapabilities = (
                     }),
                   catch: (cause) =>
                     new ClaudeCapabilitiesProbeSdkError({ operation: "usage", cause }),
-                }).pipe(Effect.timeout(DEFAULT_TIMEOUT_MS), Effect.result)
+                }).pipe(Effect.timeout(usageTimeoutMs), Effect.result)
               : Effect.undefined,
             includeSettings && getSettings
               ? Effect.tryPromise({
@@ -567,6 +567,13 @@ const probeClaudeCapabilities = (
           ],
           { concurrency: "unbounded" },
         );
+        // Stamp checkedAt AFTER get_usage settles so concurrent stream events cannot supersede a fresh probe.
+        const usageCheckedAt = DateTime.formatIso(yield* DateTime.now);
+        if (usageResult && Result.isFailure(usageResult)) {
+          yield* Effect.logWarning("Claude get_usage probe failed.", {
+            error: String(usageResult.failure),
+          });
+        }
         const usage =
           usageResult && Result.isSuccess(usageResult)
             ? {

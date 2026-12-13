@@ -807,6 +807,9 @@ export class GhosttyTerminalSurface {
       this.linkRowStability = [];
       this.cancelRender();
       this.setSelectionAutoscroll(0);
+      // Release Retina GPU canvas backing store while hidden; fit() restores it on reveal.
+      this.canvas.width = 0;
+      this.canvas.height = 0;
       return;
     }
     this.fit();

@@ -274,22 +274,31 @@ export const make = Effect.fn("background.policy.make")(function* () {
   );
 
   yield* Effect.forever(
-    Effect.sleep("15 seconds").pipe(
-      Effect.andThen(
-        Effect.gen(function* () {
-          const now = yield* DateTime.now;
-          yield* Ref.update(leasesRef, (leases) => {
-            const next = new Map(leases);
-            for (const [key, lease] of next) {
-              if (!isLeaseActive(lease, now)) {
-                next.delete(key);
-              }
-            }
-            return next;
-          });
-        }),
-      ),
-    ),
+    Effect.gen(function* () {
+      const currentLeases = yield* Ref.get(leasesRef);
+      yield* Effect.sleep(currentLeases.size === 0 ? "60 seconds" : "15 seconds");
+      const leasesBeforePrune = yield* Ref.get(leasesRef);
+      if (leasesBeforePrune.size === 0) return;
+      const now = yield* DateTime.now;
+      yield* Ref.update(leasesRef, (leases) => {
+        if (leases.size === 0) return leases;
+        let expired = false;
+        for (const lease of leases.values()) {
+          if (!isLeaseActive(lease, now)) {
+            expired = true;
+            break;
+          }
+        }
+        if (!expired) return leases;
+        const next = new Map(leases);
+        for (const [key, lease] of next) {
+          if (!isLeaseActive(lease, now)) {
+            next.delete(key);
+          }
+        }
+        return next;
+      });
+    }),
   ).pipe(Effect.forkScoped);
 
   return BackgroundPolicy.of({

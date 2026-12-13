@@ -1,6 +1,7 @@
 import { msg } from "gt-react";
 
 import { m } from "~/i18n/messages";
+import { heicDecoderAssetUrl } from "~/lib/heicDecoder";
 
 import type { PreviewFailure } from "./previewFailure";
 import { previewFailureText } from "./previewFailureMessages";
@@ -43,7 +44,10 @@ export async function decodeImagePreview(
       ).then((bytes) => {
         if (controller.signal.aborted) return;
         timer ??= startTimeout();
-        worker.postMessage({ bytes, heif }, [bytes]);
+        worker.postMessage(
+          { bytes, heif, heicDecoderUrl: heif ? new URL(heicDecoderAssetUrl, window.location.href).href : undefined },
+          [bytes],
+        );
       }, reject);
     });
   } finally {

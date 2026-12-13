@@ -42,6 +42,43 @@ export function resolveStorage(storage: Partial<StateStorage> | null | undefined
   return isStateStorage(storage) ? storage : createMemoryStorage();
 }
 
+/** Debounces synchronous localStorage.setItem writes while keeping getItem synchronous for Zustand. */
+export function createDebouncedStateStorage(
+  baseStorage: Partial<StateStorage> | null | undefined,
+  debounceMs = 250,
+): StateStorage {
+  const resolved = resolveStorage(baseStorage);
+  const pending = new Map<string, string>();
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const flush = () => {
+    if (timer !== null) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    if (pending.size === 0) return;
+    for (const [key, value] of pending) {
+      resolved.setItem(key, value);
+    }
+    pending.clear();
+  };
+  if (typeof window !== "undefined") {
+    window.addEventListener("pagehide", flush);
+  }
+  return {
+    getItem: (name) => (pending.has(name) ? (pending.get(name) ?? null) : resolved.getItem(name)),
+    setItem: (name, value) => {
+      pending.set(name, value);
+      if (timer === null) {
+        timer = setTimeout(flush, debounceMs);
+      }
+    },
+    removeItem: (name) => {
+      pending.delete(name);
+      resolved.removeItem(name);
+    },
+  };
+}
+
 export function createDeferredStorage<TValue>(
   baseStorage: Partial<StateStorage> | null | undefined,
   serialize: (value: TValue) => string,

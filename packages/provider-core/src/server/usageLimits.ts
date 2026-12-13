@@ -81,8 +81,9 @@ export function applyUsageLimitsUpdate(input: {
   if (!changed && previous !== undefined) {
     return previous;
   }
+  // Live streamed windows are real quota data; clear stale probeFailed errors instead of poisoning them.
   const unavailable =
-    previous === undefined ? { reason: "probeFailed" as const } : previous.unavailable;
+    previous?.unavailable?.reason === "probeFailed" ? undefined : previous?.unavailable;
   return {
     ...makeUsageLimits({ checkedAt: input.checkedAt, windows: merged.values() }),
     ...(previous?.resetCredits !== undefined ? { resetCredits: previous.resetCredits } : {}),
@@ -128,7 +129,16 @@ export function resolveUsageLimitsAfterProbe(input: {
     !probed.needsUsageAccess &&
     Date.parse(published.checkedAt) > Date.parse(probed.checkedAt)
   ) {
-    return { ...probed, checkedAt: published.checkedAt, windows: published.windows };
+    // Merge by window id so a partial mid-probe stream event keeps all other freshly probed windows.
+    const merged = new Map(probed.windows.map((window) => [window.id, window] as const));
+    for (const window of published.windows) {
+      merged.set(window.id, window);
+    }
+    return {
+      ...probed,
+      checkedAt: published.checkedAt,
+      windows: sortWindows(merged.values()),
+    };
   }
   return probed;
 }

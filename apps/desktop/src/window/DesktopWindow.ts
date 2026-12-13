@@ -461,7 +461,6 @@ export const make = Effect.gen(function* () {
     DesktopWindowError
   > {
     if (yield* Ref.get(desktopState.quitting)) return Option.none();
-    yield* previewManager.getBrowserSession();
     const applicationUrl = getDesktopUrl(environment.isDevelopment);
     const iconPaths = yield* assets.iconPaths;
     const iconOption = getIconOption(iconPaths, environment.platform);
@@ -505,6 +504,8 @@ export const make = Effect.gen(function* () {
         preload: environment.preloadPath,
         // Hidden-renderer throttling stalls first paint; re-enable it after the first reveal.
         backgroundThrottling: false,
+        // Persist Chromium V8 bytecode cache on first load (paired with immutable Cache-Control on t3code://).
+        v8CacheOptions: "bypassHeatCheck",
         contextIsolation: true,
         nodeIntegration: false,
         sandbox: true,
@@ -642,6 +643,8 @@ export const make = Effect.gen(function* () {
         event.preventDefault();
         return;
       }
+      // Lazily initialize the preview partition only when a browser preview webview actually attaches.
+      runFork(previewManager.getBrowserSession().pipe(Effect.ignore));
       // The guest always runs the app's own preload, whatever the element asked for.
       webPreferences.preload = environment.previewPickPreloadPath;
       webPreferences.sandbox = true;

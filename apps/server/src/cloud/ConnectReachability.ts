@@ -480,9 +480,8 @@ const make = Effect.gen(function* () {
     if (result.status === "reachable") {
       yield* Ref.update(lastHealthyOrder, (healthy) => Math.max(healthy, order));
     }
-    // Without T3 Connect nothing measures reachability, so a running server counts. A machine
-    // that sleeps runs no check, and that leaves the gap.
-    if (result.status === "reachable" || result.cause === "not_linked") {
+    // Only persist reachability uptime when T3 Connect is actually linked and reachable.
+    if (result.status === "reachable") {
       yield* saveUptime(secrets);
     }
     const previous = yield* Ref.modify(latestRef, (current) =>

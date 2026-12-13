@@ -22,10 +22,7 @@ export type PromptImageCapabilities = {
 export const PromptImageCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -41,10 +38,7 @@ export type PromptAudioCapabilities = {
 export const PromptAudioCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -60,10 +54,7 @@ export type PromptEmbeddedContextCapabilities = {
 export const PromptEmbeddedContextCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -79,10 +70,7 @@ export type McpStdioCapabilities = {
 export const McpStdioCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -96,10 +84,7 @@ export type McpHttpCapabilities = { readonly _meta?: { readonly [x: string]: Sch
 export const McpHttpCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -113,10 +98,7 @@ export type McpAcpCapabilities = { readonly _meta?: { readonly [x: string]: Sche
 export const McpAcpCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -132,10 +114,7 @@ export type SessionDeleteCapabilities = {
 export const SessionDeleteCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -151,10 +130,7 @@ export type SessionAdditionalDirectoriesCapabilities = {
 export const SessionAdditionalDirectoriesCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -170,10 +146,7 @@ export type SessionForkCapabilities = {
 export const SessionForkCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -189,10 +162,7 @@ export type AgentAuthCapabilities = {
 export const AgentAuthCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -208,10 +178,7 @@ export type ProvidersCapabilities = {
 export const ProvidersCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -227,10 +194,7 @@ export type NesDocumentDidOpenCapabilities = {
 export const NesDocumentDidOpenCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -241,10 +205,8 @@ export const NesDocumentDidOpenCapabilities = Schema.Struct({
 
 export type TextDocumentSyncKind = "full" | "incremental";
 export const TextDocumentSyncKind = Schema.Union([
-  Schema.Literal("full").annotate({
-    description: "Client sends the entire file content on each change.",
-  }),
-  Schema.Literal("incremental").annotate({ description: "Client sends only the changed ranges." }),
+  Schema.Literal("full"),
+  Schema.Literal("incremental"),
 ]).annotate({
   description: "How the agent wants document changes delivered.",
   identifier: "TextDocumentSyncKind",
@@ -256,10 +218,7 @@ export type NesDocumentDidCloseCapabilities = {
 export const NesDocumentDidCloseCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -274,10 +233,7 @@ export type NesDocumentDidSaveCapabilities = {
 export const NesDocumentDidSaveCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -292,10 +248,7 @@ export type NesDocumentDidFocusCapabilities = {
 export const NesDocumentDidFocusCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -326,10 +279,7 @@ export const NesRecentFilesCapabilities = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -344,10 +294,7 @@ export type NesRelatedSnippetsCapabilities = {
 export const NesRelatedSnippetsCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -378,10 +325,7 @@ export const NesEditHistoryCapabilities = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -412,10 +356,7 @@ export const NesUserActionsCapabilities = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -430,10 +371,7 @@ export type NesOpenFilesCapabilities = {
 export const NesOpenFilesCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -448,10 +386,7 @@ export type NesDiagnosticsCapabilities = {
 export const NesDiagnosticsCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -462,15 +397,9 @@ export const NesDiagnosticsCapabilities = Schema.Struct({
 
 export type PositionEncodingKind = "utf-16" | "utf-32" | "utf-8";
 export const PositionEncodingKind = Schema.Union([
-  Schema.Literal("utf-16").annotate({
-    description: "Character offsets count UTF-16 code units. This is the default.",
-  }),
-  Schema.Literal("utf-32").annotate({
-    description: "Character offsets count Unicode code points.",
-  }),
-  Schema.Literal("utf-8").annotate({
-    description: "Character offsets count UTF-8 code units (bytes).",
-  }),
+  Schema.Literal("utf-16"),
+  Schema.Literal("utf-32"),
+  Schema.Literal("utf-8"),
 ]).annotate({
   description:
     "The encoding used for character offsets in positions.\n\nFollows the same conventions as LSP 3.17. The default is UTF-16.",
@@ -485,8 +414,8 @@ export const MessageId = Schema.String.annotate({
 
 export type Role = "assistant" | "user" | string;
 export const Role = Schema.Union([
-  Schema.Literal("assistant").annotate({ description: "The assistant side of a conversation." }),
-  Schema.Literal("user").annotate({ description: "The user side of a conversation." }),
+  Schema.Literal("assistant"),
+  Schema.Literal("user"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -505,8 +434,8 @@ export const MediaType = Schema.String.annotate({
 
 export type IconTheme = "light" | "dark" | string;
 export const IconTheme = Schema.Union([
-  Schema.Literal("light").annotate({ description: "Icon designed for light backgrounds." }),
-  Schema.Literal("dark").annotate({ description: "Icon designed for dark backgrounds." }),
+  Schema.Literal("light"),
+  Schema.Literal("dark"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -522,22 +451,11 @@ export type StopReason =
   | "cancelled"
   | string;
 export const StopReason = Schema.Union([
-  Schema.Literal("end_turn").annotate({ description: "The active work ended successfully." }),
-  Schema.Literal("max_tokens").annotate({
-    description: "The active work ended because the agent reached the maximum number of tokens.",
-  }),
-  Schema.Literal("max_turn_requests").annotate({
-    description:
-      "The active work ended because the agent reached the maximum number of\nallowed agent requests before returning idle.",
-  }),
-  Schema.Literal("refusal").annotate({
-    description:
-      "The active work ended because the agent refused to continue. The user\nprompt and everything that comes after it won't be included in the next\nprompt, so this should be reflected in the UI.",
-  }),
-  Schema.Literal("cancelled").annotate({
-    description:
-      "Active session work was cancelled by the client via `session/cancel`.\n\nAgents should report this stop reason on an idle `state_update` session update\nwhen cancellation succeeds, even if cancellation causes exceptions in\nunderlying operations.",
-  }),
+  Schema.Literal("end_turn"),
+  Schema.Literal("max_tokens"),
+  Schema.Literal("max_turn_requests"),
+  Schema.Literal("refusal"),
+  Schema.Literal("cancelled"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -615,10 +533,7 @@ export const Usage = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -636,10 +551,10 @@ export const ToolCallId = Schema.String.annotate({
 
 export type DiffFileType = "text" | "binary" | "directory" | "symlink" | string;
 export const DiffFileType = Schema.Union([
-  Schema.Literal("text").annotate({ description: "Text content." }),
-  Schema.Literal("binary").annotate({ description: "Binary or otherwise non-text content." }),
-  Schema.Literal("directory").annotate({ description: "Directory entry." }),
-  Schema.Literal("symlink").annotate({ description: "Symbolic link." }),
+  Schema.Literal("text"),
+  Schema.Literal("binary"),
+  Schema.Literal("directory"),
+  Schema.Literal("symlink"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -658,10 +573,7 @@ export const AbsolutePath = Schema.String.annotate({
 
 export type DiffPatchFormat = "git_patch" | string;
 export const DiffPatchFormat = Schema.Union([
-  Schema.Literal("git_patch").annotate({
-    description:
-      "One or more `diff --git` sections in Git's `--patch` (`-p`) text format.\n\nPaths MUST be absolute. Surrounding commit metadata and email envelopes\nMUST NOT be included.",
-  }),
+  Schema.Literal("git_patch"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -691,16 +603,16 @@ export type ToolKind =
   | "other"
   | string;
 export const ToolKind = Schema.Union([
-  Schema.Literal("read").annotate({ description: "Reading files or data." }),
-  Schema.Literal("edit").annotate({ description: "Modifying files or content." }),
-  Schema.Literal("delete").annotate({ description: "Removing files or data." }),
-  Schema.Literal("move").annotate({ description: "Moving or renaming files." }),
-  Schema.Literal("search").annotate({ description: "Searching for information." }),
-  Schema.Literal("execute").annotate({ description: "Running commands or code." }),
-  Schema.Literal("think").annotate({ description: "Internal reasoning or planning." }),
-  Schema.Literal("fetch").annotate({ description: "Retrieving external data." }),
-  Schema.Literal("switch_mode").annotate({ description: "Switching the current session mode." }),
-  Schema.Literal("other").annotate({ description: "Other tool types (default)." }),
+  Schema.Literal("read"),
+  Schema.Literal("edit"),
+  Schema.Literal("delete"),
+  Schema.Literal("move"),
+  Schema.Literal("search"),
+  Schema.Literal("execute"),
+  Schema.Literal("think"),
+  Schema.Literal("fetch"),
+  Schema.Literal("switch_mode"),
+  Schema.Literal("other"),
   Schema.String.annotate({
     title: "unknown",
     description:
@@ -720,16 +632,11 @@ export type ToolCallStatus =
   | "cancelled"
   | string;
 export const ToolCallStatus = Schema.Union([
-  Schema.Literal("pending").annotate({
-    description:
-      "The tool call hasn't started running yet because the input is either\nstreaming or we're awaiting approval.",
-  }),
-  Schema.Literal("in_progress").annotate({ description: "The tool call is currently running." }),
-  Schema.Literal("completed").annotate({ description: "The tool call completed successfully." }),
-  Schema.Literal("failed").annotate({ description: "The tool call failed with an error." }),
-  Schema.Literal("cancelled").annotate({
-    description: "The tool call was cancelled before it completed.",
-  }),
+  Schema.Literal("pending"),
+  Schema.Literal("in_progress"),
+  Schema.Literal("completed"),
+  Schema.Literal("failed"),
+  Schema.Literal("cancelled"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -752,10 +659,7 @@ export const TerminalOutput = Schema.Struct({
   }),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This metadata is scoped to the replacement snapshot. Omitted\nand `null` are equivalent and mean no snapshot metadata was provided.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -787,19 +691,13 @@ export const TerminalExitStatus = Schema.Struct({
   ),
   signal: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Signal that terminated the process, when known.\n\nAgents should use the conventional platform signal name. POSIX examples\ninclude `SIGTERM`, `SIGKILL`, and `SIGINT`. Other platforms may use a\nplatform-specific name. Omitted and `null` are equivalent.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This metadata is scoped to the exit information. Omitted\nand `null` are equivalent and mean no exit metadata was provided.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -817,15 +715,9 @@ export const PlanId = Schema.String.annotate({
 
 export type PlanEntryPriority = "high" | "medium" | "low" | string;
 export const PlanEntryPriority = Schema.Union([
-  Schema.Literal("high").annotate({
-    description: "High priority task - critical to the overall goal.",
-  }),
-  Schema.Literal("medium").annotate({
-    description: "Medium priority task - important but not critical.",
-  }),
-  Schema.Literal("low").annotate({
-    description: "Low priority task - nice to have but not essential.",
-  }),
+  Schema.Literal("high"),
+  Schema.Literal("medium"),
+  Schema.Literal("low"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -839,14 +731,10 @@ export const PlanEntryPriority = Schema.Union([
 
 export type PlanEntryStatus = "pending" | "in_progress" | "completed" | "cancelled" | string;
 export const PlanEntryStatus = Schema.Union([
-  Schema.Literal("pending").annotate({ description: "The task has not started yet." }),
-  Schema.Literal("in_progress").annotate({ description: "The task is currently being worked on." }),
-  Schema.Literal("completed").annotate({
-    description: "The task has been successfully completed.",
-  }),
-  Schema.Literal("cancelled").annotate({
-    description: "The task was cancelled before it completed.",
-  }),
+  Schema.Literal("pending"),
+  Schema.Literal("in_progress"),
+  Schema.Literal("completed"),
+  Schema.Literal("cancelled"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -868,27 +756,17 @@ export type AvailableCommandInput =
 export const AvailableCommandInput = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("text"),
-    hint: Schema.String.annotate({
-      description: "A hint to display when the input hasn't been provided yet",
-    }),
+    hint: Schema.String,
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description: "All text that was typed after the command name is provided as input.",
   }),
   Schema.StructWithRest(
     Schema.Struct({
-      type: Schema.String.annotate({
-        description:
-          "Custom or future command input type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(new RegExp("^(?!(?:\\x74ext)$)[\\s\\S]*$")).annotate({
           expected: "a string matching the RegExp ^(?!(?:\\x74ext)$)[\\s\\S]*$",
         }),
@@ -918,12 +796,10 @@ export type SessionConfigOptionCategory =
   | "thought_level"
   | string;
 export const SessionConfigOptionCategory = Schema.Union([
-  Schema.Literal("mode").annotate({ description: "Session mode selector." }),
-  Schema.Literal("model").annotate({ description: "Model selector." }),
-  Schema.Literal("model_config").annotate({
-    description: "Model-related configuration parameter.",
-  }),
-  Schema.Literal("thought_level").annotate({ description: "Thought/reasoning level selector." }),
+  Schema.Literal("mode"),
+  Schema.Literal("model"),
+  Schema.Literal("model_config"),
+  Schema.Literal("thought_level"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -966,10 +842,7 @@ export const Cost = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -984,14 +857,10 @@ export const CompactionId = Schema.String.annotate({
 
 export type CompactionStatus = "in_progress" | "completed" | "failed" | "cancelled" | string;
 export const CompactionStatus = Schema.Union([
-  Schema.Literal("in_progress").annotate({
-    description: "Compaction has started and has not finished.",
-  }),
-  Schema.Literal("completed").annotate({ description: "Compaction finished successfully." }),
-  Schema.Literal("failed").annotate({ description: "Compaction finished unsuccessfully." }),
-  Schema.Literal("cancelled").annotate({
-    description: "Compaction was cancelled before it finished.",
-  }),
+  Schema.Literal("in_progress"),
+  Schema.Literal("completed"),
+  Schema.Literal("failed"),
+  Schema.Literal("cancelled"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -1052,14 +921,10 @@ export type PermissionOptionKind =
   | "reject_always"
   | string;
 export const PermissionOptionKind = Schema.Union([
-  Schema.Literal("allow_once").annotate({ description: "Allow this operation only this time." }),
-  Schema.Literal("allow_always").annotate({
-    description: "Allow this operation and remember the choice.",
-  }),
-  Schema.Literal("reject_once").annotate({ description: "Reject this operation only this time." }),
-  Schema.Literal("reject_always").annotate({
-    description: "Reject this operation and remember the choice.",
-  }),
+  Schema.Literal("allow_once"),
+  Schema.Literal("allow_always"),
+  Schema.Literal("reject_once"),
+  Schema.Literal("reject_always"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -1073,7 +938,7 @@ export const PermissionOptionKind = Schema.Union([
 
 export type ElicitationSchemaType = "object";
 export const ElicitationSchemaType = Schema.Union([
-  Schema.Literal("object").annotate({ description: "Object schema type." }),
+  Schema.Literal("object"),
 ]).annotate({
   description: "Type discriminator for elicitation schemas.",
   identifier: "ElicitationSchemaType",
@@ -1081,10 +946,10 @@ export const ElicitationSchemaType = Schema.Union([
 
 export type StringFormat = "email" | "uri" | "date" | "date-time" | string;
 export const StringFormat = Schema.Union([
-  Schema.Literal("email").annotate({ description: "Email address format." }),
-  Schema.Literal("uri").annotate({ description: "URI format." }),
-  Schema.Literal("date").annotate({ description: "Date format (YYYY-MM-DD)." }),
-  Schema.Literal("date-time").annotate({ description: "Date-time format (RFC 3339)." }),
+  Schema.Literal("email"),
+  Schema.Literal("uri"),
+  Schema.Literal("date"),
+  Schema.Literal("date-time"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -1102,23 +967,17 @@ export type EnumOption = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const EnumOption = Schema.Struct({
-  const: Schema.String.annotate({ description: "The constant value for this option." }),
-  title: Schema.String.annotate({ description: "Human-readable title for this option." }),
+  const: Schema.String,
+  title: Schema.String,
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Human-readable description.\n\nOptional. Omitted and `null` are equivalent and mean no description is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1134,14 +993,11 @@ export type TitledMultiSelectItems = {
 };
 export const TitledMultiSelectItems = Schema.Struct({
   anyOf: Schema.Array(EnumOption)
-    .annotate({ description: "Titled enum options. Must contain at least one option." })
+    
     .check(Schema.isMinLength(1).annotate({ expected: "a value with a length of at least 1" })),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1189,16 +1045,10 @@ export type Implementation = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const Implementation = Schema.Struct({
-  name: Schema.String.annotate({
-    description:
-      "Intended for programmatic or logical use, but can be used as a display\nname fallback if title isn’t present.",
-  }),
+  name: Schema.String,
   title: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Intended for UI and end-user contexts — optimized to be human-readable\nand easily understood.\n\nIf not provided, the name should be used for display.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
@@ -1208,10 +1058,7 @@ export const Implementation = Schema.Struct({
   }),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1233,14 +1080,11 @@ export type EnvVariable = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const EnvVariable = Schema.Struct({
-  name: Schema.String.annotate({ description: "The name of the environment variable." }),
-  value: Schema.String.annotate({ description: "The value to set for the environment variable." }),
+  name: Schema.String,
+  value: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1253,10 +1097,7 @@ export type LoginAuthResponse = { readonly _meta?: { readonly [x: string]: Schem
 export const LoginAuthResponse = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1274,11 +1115,11 @@ export const ProviderId = Schema.String.annotate({
 
 export type LlmProtocol = "anthropic" | "openai" | "azure" | "vertex" | "bedrock" | string;
 export const LlmProtocol = Schema.Union([
-  Schema.Literal("anthropic").annotate({ description: "Anthropic API protocol." }),
-  Schema.Literal("openai").annotate({ description: "OpenAI API protocol." }),
-  Schema.Literal("azure").annotate({ description: "Azure OpenAI API protocol." }),
-  Schema.Literal("vertex").annotate({ description: "Google Vertex AI API protocol." }),
-  Schema.Literal("bedrock").annotate({ description: "AWS Bedrock API protocol." }),
+  Schema.Literal("anthropic"),
+  Schema.Literal("openai"),
+  Schema.Literal("azure"),
+  Schema.Literal("vertex"),
+  Schema.Literal("bedrock"),
   Schema.String.annotate({
     title: "other",
     description:
@@ -1294,10 +1135,7 @@ export type SetProviderResponse = { readonly _meta?: { readonly [x: string]: Sch
 export const SetProviderResponse = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1313,10 +1151,7 @@ export type DisableProviderResponse = {
 export const DisableProviderResponse = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1330,10 +1165,7 @@ export type LogoutAuthResponse = { readonly _meta?: { readonly [x: string]: Sche
 export const LogoutAuthResponse = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1354,10 +1186,7 @@ export type DeleteSessionResponse = {
 export const DeleteSessionResponse = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1372,10 +1201,7 @@ export type CloseSessionResponse = {
 export const CloseSessionResponse = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1388,10 +1214,7 @@ export type PromptResponse = { readonly _meta?: { readonly [x: string]: Schema.J
 export const PromptResponse = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1422,10 +1245,7 @@ export const Position = Schema.Struct({
     ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1439,10 +1259,7 @@ export type CloseNesResponse = { readonly _meta?: { readonly [x: string]: Schema
 export const CloseNesResponse = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1539,10 +1356,7 @@ export type TerminalAuthCapabilities = {
 export const TerminalAuthCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1558,10 +1372,7 @@ export type ElicitationFormCapabilities = {
 export const ElicitationFormCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1577,10 +1388,7 @@ export type ElicitationUrlCapabilities = {
 export const ElicitationUrlCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1594,10 +1402,7 @@ export type NesJumpCapabilities = { readonly _meta?: { readonly [x: string]: Sch
 export const NesJumpCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1612,10 +1417,7 @@ export type NesRenameCapabilities = {
 export const NesRenameCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1630,10 +1432,7 @@ export type NesSearchAndReplaceCapabilities = {
 export const NesSearchAndReplaceCapabilities = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1644,18 +1443,10 @@ export const NesSearchAndReplaceCapabilities = Schema.Struct({
 
 export type NesRejectReason = "rejected" | "ignored" | "replaced" | "cancelled" | string;
 export const NesRejectReason = Schema.Union([
-  Schema.Literal("rejected").annotate({
-    description: "The user explicitly dismissed the suggestion.",
-  }),
-  Schema.Literal("ignored").annotate({
-    description: "The suggestion was shown but the user continued editing without interacting.",
-  }),
-  Schema.Literal("replaced").annotate({
-    description: "The suggestion was superseded by a newer suggestion.",
-  }),
-  Schema.Literal("cancelled").annotate({
-    description: "The request was cancelled before the agent returned a response.",
-  }),
+  Schema.Literal("rejected"),
+  Schema.Literal("ignored"),
+  Schema.Literal("replaced"),
+  Schema.Literal("cancelled"),
   Schema.String.annotate({
     title: "Other",
     description:
@@ -1672,10 +1463,7 @@ export type ListProvidersRequest = {
 export const ListProvidersRequest = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1689,10 +1477,7 @@ export type LogoutAuthRequest = { readonly _meta?: { readonly [x: string]: Schem
 export const LogoutAuthRequest = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1708,14 +1493,11 @@ export type HttpHeader = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const HttpHeader = Schema.Struct({
-  name: Schema.String.annotate({ description: "The name of the HTTP header." }),
-  value: Schema.String.annotate({ description: "The value to set for the HTTP header." }),
+  name: Schema.String,
+  value: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1734,32 +1516,21 @@ export const ReplayFrom = Schema.Union([
     type: Schema.Literal("start"),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description: "Inclusive replay cursor requesting replay from the start of the conversation.",
   }),
   Schema.StructWithRest(
     Schema.Struct({
-      type: Schema.String.annotate({
-        description:
-          "Custom or future replay cursor type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(new RegExp("^(?!(?:\\x73tart)$)[\\s\\S]*$")).annotate({
           expected: "a string matching the RegExp ^(?!(?:\\x73tart)$)[\\s\\S]*$",
         }),
       ),
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
@@ -1783,13 +1554,10 @@ export type WorkspaceFolder = {
 };
 export const WorkspaceFolder = Schema.Struct({
   uri: Schema.String.annotate({ description: "The URI of the folder.", format: "uri" }),
-  name: Schema.String.annotate({ description: "The display name of the folder." }),
+  name: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1802,15 +1570,12 @@ export type NesRepository = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const NesRepository = Schema.Struct({
-  name: Schema.String.annotate({ description: "The repository name." }),
-  owner: Schema.String.annotate({ description: "The repository owner." }),
-  remoteUrl: Schema.String.annotate({ description: "The remote URL of the repository." }),
+  name: Schema.String,
+  owner: Schema.String,
+  remoteUrl: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1821,15 +1586,9 @@ export const NesRepository = Schema.Struct({
 
 export type NesTriggerKind = "automatic" | "diagnostic" | "manual" | string;
 export const NesTriggerKind = Schema.Union([
-  Schema.Literal("automatic").annotate({
-    description: "Triggered by user typing or cursor movement.",
-  }),
-  Schema.Literal("diagnostic").annotate({
-    description: "Triggered by a diagnostic appearing at or near the cursor.",
-  }),
-  Schema.Literal("manual").annotate({
-    description: "Triggered by an explicit user action (keyboard shortcut).",
-  }),
+  Schema.Literal("automatic"),
+  Schema.Literal("diagnostic"),
+  Schema.Literal("manual"),
   Schema.String.annotate({
     title: "Other",
     description:
@@ -1848,14 +1607,11 @@ export type NesRecentFile = {
 };
 export const NesRecentFile = Schema.Struct({
   uri: Schema.String.annotate({ description: "The URI of the file.", format: "uri" }),
-  languageId: Schema.String.annotate({ description: "The language identifier." }),
-  text: Schema.String.annotate({ description: "The full text content of the file." }),
+  languageId: Schema.String,
+  text: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1884,13 +1640,10 @@ export const NesExcerpt = Schema.Struct({
     .check(
       Schema.isGreaterThanOrEqualTo(0).annotate({ expected: "a value greater than or equal to 0" }),
     ),
-  text: Schema.String.annotate({ description: "The text content of the excerpt." }),
+  text: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1903,13 +1656,10 @@ export type NesEditHistoryEntry = {
 };
 export const NesEditHistoryEntry = Schema.Struct({
   uri: Schema.String.annotate({ description: "The URI of the edited file.", format: "uri" }),
-  diff: Schema.String.annotate({ description: "A diff representing the edit." }),
+  diff: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1917,10 +1667,10 @@ export const NesEditHistoryEntry = Schema.Struct({
 
 export type NesDiagnosticSeverity = "error" | "warning" | "information" | "hint" | string;
 export const NesDiagnosticSeverity = Schema.Union([
-  Schema.Literal("error").annotate({ description: "An error." }),
-  Schema.Literal("warning").annotate({ description: "A warning." }),
-  Schema.Literal("information").annotate({ description: "An informational message." }),
-  Schema.Literal("hint").annotate({ description: "A hint." }),
+  Schema.Literal("error"),
+  Schema.Literal("warning"),
+  Schema.Literal("information"),
+  Schema.Literal("hint"),
   Schema.String.annotate({
     title: "Other",
     description:
@@ -1963,10 +1713,7 @@ export type DisconnectMcpResponse = {
 export const DisconnectMcpResponse = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -1981,15 +1728,10 @@ export type StartNesResponse = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const StartNesResponse = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The session ID for the newly started NES session.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2000,15 +1742,10 @@ export type CancelSessionNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const CancelSessionNotification = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The ID of the session to cancel operations for.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2027,9 +1764,7 @@ export type DidOpenDocumentNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const DidOpenDocumentNotification = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The session ID for this notification.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   uri: Schema.String.annotate({ description: "The URI of the opened document.", format: "uri" }),
   languageId: Schema.String.annotate({
     description: 'The language identifier of the document (e.g., "rust", "python").',
@@ -2038,13 +1773,10 @@ export const DidOpenDocumentNotification = Schema.Struct({
     description: "The version number of the document.",
     format: "int64",
   }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  text: Schema.String.annotate({ description: "The full text content of the document." }),
+  text: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2059,16 +1791,11 @@ export type DidCloseDocumentNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const DidCloseDocumentNotification = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The session ID for this notification.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   uri: Schema.String.annotate({ description: "The URI of the closed document.", format: "uri" }),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2083,16 +1810,11 @@ export type DidSaveDocumentNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const DidSaveDocumentNotification = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The session ID for this notification.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   uri: Schema.String.annotate({ description: "The URI of the saved document.", format: "uri" }),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2106,15 +1828,10 @@ export type DeleteSessionRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const DeleteSessionRequest = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The ID of the session to delete.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2129,15 +1846,10 @@ export type CloseSessionRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const CloseSessionRequest = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The ID of the session to close.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2152,15 +1864,10 @@ export type CloseNesRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const CloseNesRequest = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The ID of the NES session to close.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2176,18 +1883,11 @@ export type AcceptNesNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const AcceptNesNotification = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The session ID for this notification.",
-  }),
-  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId).annotate({
-    description: "The ID of the accepted suggestion.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2204,29 +1904,17 @@ export type PromptCapabilities = {
 };
 export const PromptCapabilities = Schema.Struct({
   image: Schema.optionalKey(
-    Schema.Union([PromptImageCapabilities, Schema.Null]).annotate({
-      description:
-        "Agent supports [`ContentBlock::Image`].\n\nOptional. Omitted or `null` both mean the agent does not advertise support.\nSupplying `{}` means the agent supports image content in prompts.",
-    }),
+    Schema.Union([PromptImageCapabilities, Schema.Null]),
   ),
   audio: Schema.optionalKey(
-    Schema.Union([PromptAudioCapabilities, Schema.Null]).annotate({
-      description:
-        "Agent supports [`ContentBlock::Audio`].\n\nOptional. Omitted or `null` both mean the agent does not advertise support.\nSupplying `{}` means the agent supports audio content in prompts.",
-    }),
+    Schema.Union([PromptAudioCapabilities, Schema.Null]),
   ),
   embeddedContext: Schema.optionalKey(
-    Schema.Union([PromptEmbeddedContextCapabilities, Schema.Null]).annotate({
-      description:
-        "Agent supports embedded context in `session/prompt` requests.\n\nWhen enabled, the Client is allowed to include [`ContentBlock::Resource`]\nin prompt requests for pieces of context that are referenced in the message.\n\nOptional. Omitted or `null` both mean the agent does not advertise support.\nSupplying `{}` means the agent supports embedded context in prompts.",
-    }),
+    Schema.Union([PromptEmbeddedContextCapabilities, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2244,29 +1932,17 @@ export type McpCapabilities = {
 };
 export const McpCapabilities = Schema.Struct({
   stdio: Schema.optionalKey(
-    Schema.Union([McpStdioCapabilities, Schema.Null]).annotate({
-      description:
-        "Agent supports [`McpServer::Stdio`].\n\nOptional. Omitted or `null` both mean the agent does not advertise support.\nSupplying `{}` means the agent supports stdio MCP server transports.",
-    }),
+    Schema.Union([McpStdioCapabilities, Schema.Null]),
   ),
   http: Schema.optionalKey(
-    Schema.Union([McpHttpCapabilities, Schema.Null]).annotate({
-      description:
-        "Agent supports [`McpServer::Http`].\n\nOptional. Omitted or `null` both mean the agent does not advertise support.\nSupplying `{}` means the agent supports HTTP MCP server transports.",
-    }),
+    Schema.Union([McpHttpCapabilities, Schema.Null]),
   ),
   acp: Schema.optionalKey(
-    Schema.Union([McpAcpCapabilities, Schema.Null]).annotate({
-      description:
-        "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nAgent supports [`McpServer::Acp`].\n\nOptional. Omitted or `null` both mean the agent does not advertise support.\nSupplying `{}` means the agent supports ACP MCP server transports.",
-    }),
+    Schema.Union([McpAcpCapabilities, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2285,10 +1961,7 @@ export const NesDocumentDidChangeCapabilities = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2308,41 +1981,26 @@ export type NesContextCapabilities = {
 };
 export const NesContextCapabilities = Schema.Struct({
   recentFiles: Schema.optionalKey(
-    Schema.Union([NesRecentFilesCapabilities, Schema.Null]).annotate({
-      description: "Whether the agent wants recent files context.",
-    }),
+    Schema.Union([NesRecentFilesCapabilities, Schema.Null]),
   ),
   relatedSnippets: Schema.optionalKey(
-    Schema.Union([NesRelatedSnippetsCapabilities, Schema.Null]).annotate({
-      description: "Whether the agent wants related snippets context.",
-    }),
+    Schema.Union([NesRelatedSnippetsCapabilities, Schema.Null]),
   ),
   editHistory: Schema.optionalKey(
-    Schema.Union([NesEditHistoryCapabilities, Schema.Null]).annotate({
-      description: "Whether the agent wants edit history context.",
-    }),
+    Schema.Union([NesEditHistoryCapabilities, Schema.Null]),
   ),
   userActions: Schema.optionalKey(
-    Schema.Union([NesUserActionsCapabilities, Schema.Null]).annotate({
-      description: "Whether the agent wants user actions context.",
-    }),
+    Schema.Union([NesUserActionsCapabilities, Schema.Null]),
   ),
   openFiles: Schema.optionalKey(
-    Schema.Union([NesOpenFilesCapabilities, Schema.Null]).annotate({
-      description: "Whether the agent wants open files context.",
-    }),
+    Schema.Union([NesOpenFilesCapabilities, Schema.Null]),
   ),
   diagnostics: Schema.optionalKey(
-    Schema.Union([NesDiagnosticsCapabilities, Schema.Null]).annotate({
-      description: "Whether the agent wants diagnostics context.",
-    }),
+    Schema.Union([NesDiagnosticsCapabilities, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2360,9 +2018,7 @@ export type Annotations = {
 export const Annotations = Schema.Struct({
   audience: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(Role).annotate({
-        description: "Intended recipients for this content, such as the user or assistant.",
-      }),
+      Schema.Array(Role),
       Schema.Null,
     ]),
   ),
@@ -2396,10 +2052,7 @@ export const Annotations = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2416,22 +2069,17 @@ export type TextResourceContents = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const TextResourceContents = Schema.Struct({
-  text: Schema.String.annotate({ description: "Text payload carried by this content block." }),
+  text: Schema.String,
   uri: Schema.String.annotate({
     description: "URI associated with this resource or media payload.",
     format: "uri",
   }),
   mimeType: Schema.optionalKey(
-    Schema.Union([MediaType, Schema.Null]).annotate({
-      description: "MIME type describing the encoded media payload.",
-    }),
+    Schema.Union([MediaType, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2453,16 +2101,11 @@ export const BlobResourceContents = Schema.Struct({
     format: "uri",
   }),
   mimeType: Schema.optionalKey(
-    Schema.Union([MediaType, Schema.Null]).annotate({
-      description: "MIME type describing the encoded media payload.",
-    }),
+    Schema.Union([MediaType, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2480,9 +2123,7 @@ export const Icon = Schema.Struct({
     format: "uri",
   }),
   mimeType: Schema.optionalKey(
-    Schema.Union([MediaType, Schema.Null]).annotate({
-      description: "Optional MIME type override if the source MIME type is missing or generic.",
-    }),
+    Schema.Union([MediaType, Schema.Null]),
   ),
   sizes: Schema.optionalKey(
     Schema.Union([
@@ -2494,9 +2135,7 @@ export const Icon = Schema.Struct({
     ]),
   ),
   theme: Schema.optionalKey(
-    Schema.Union([IconTheme, Schema.Null]).annotate({
-      description: "Optional theme this icon is designed for.",
-    }),
+    Schema.Union([IconTheme, Schema.Null]),
   ),
 }).annotate({
   description: "An optionally-sized icon that can be displayed in a user interface.",
@@ -2550,166 +2189,101 @@ export type DiffChange =
 export const DiffChange = Schema.Union([
   Schema.Struct({
     fileType: Schema.optionalKey(
-      Schema.Union([DiffFileType, Schema.Null]).annotate({
-        description: "File content kind.\n\nOmitted or `null` means the content kind is unknown.",
-      }),
+      Schema.Union([DiffFileType, Schema.Null]),
     ),
     mimeType: Schema.optionalKey(
-      Schema.Union([MediaType, Schema.Null]).annotate({
-        description:
-          "MIME type of the file contents.\n\nOmitted or `null` means the MIME type is unknown.",
-      }),
+      Schema.Union([MediaType, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
     operation: Schema.Literal("add"),
-    path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-      description: "Absolute path for the operation.",
-    }),
-  }).annotate({ description: "Operation metadata for add, delete, and modify changes." }),
+    path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
+  }),
   Schema.Struct({
     fileType: Schema.optionalKey(
-      Schema.Union([DiffFileType, Schema.Null]).annotate({
-        description: "File content kind.\n\nOmitted or `null` means the content kind is unknown.",
-      }),
+      Schema.Union([DiffFileType, Schema.Null]),
     ),
     mimeType: Schema.optionalKey(
-      Schema.Union([MediaType, Schema.Null]).annotate({
-        description:
-          "MIME type of the file contents.\n\nOmitted or `null` means the MIME type is unknown.",
-      }),
+      Schema.Union([MediaType, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
     operation: Schema.Literal("delete"),
-    path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-      description: "Absolute path for the operation.",
-    }),
-  }).annotate({ description: "Operation metadata for add, delete, and modify changes." }),
+    path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
+  }),
   Schema.Struct({
     fileType: Schema.optionalKey(
-      Schema.Union([DiffFileType, Schema.Null]).annotate({
-        description: "File content kind.\n\nOmitted or `null` means the content kind is unknown.",
-      }),
+      Schema.Union([DiffFileType, Schema.Null]),
     ),
     mimeType: Schema.optionalKey(
-      Schema.Union([MediaType, Schema.Null]).annotate({
-        description:
-          "MIME type of the file contents.\n\nOmitted or `null` means the MIME type is unknown.",
-      }),
+      Schema.Union([MediaType, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
     operation: Schema.Literal("modify"),
-    path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-      description: "Absolute path for the operation.",
-    }),
-  }).annotate({ description: "Operation metadata for add, delete, and modify changes." }),
+    path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
+  }),
   Schema.Struct({
     fileType: Schema.optionalKey(
-      Schema.Union([DiffFileType, Schema.Null]).annotate({
-        description: "File content kind.\n\nOmitted or `null` means the content kind is unknown.",
-      }),
+      Schema.Union([DiffFileType, Schema.Null]),
     ),
     mimeType: Schema.optionalKey(
-      Schema.Union([MediaType, Schema.Null]).annotate({
-        description:
-          "MIME type of the file contents.\n\nOmitted or `null` means the MIME type is unknown.",
-      }),
+      Schema.Union([MediaType, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
     operation: Schema.Literal("move"),
-    oldPath: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-      description: "Absolute path before the operation.",
-    }),
-    path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-      description: "Absolute path after the operation.",
-    }),
-  }).annotate({ description: "Operation metadata for move and copy changes." }),
+    oldPath: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
+    path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
+  }),
   Schema.Struct({
     fileType: Schema.optionalKey(
-      Schema.Union([DiffFileType, Schema.Null]).annotate({
-        description: "File content kind.\n\nOmitted or `null` means the content kind is unknown.",
-      }),
+      Schema.Union([DiffFileType, Schema.Null]),
     ),
     mimeType: Schema.optionalKey(
-      Schema.Union([MediaType, Schema.Null]).annotate({
-        description:
-          "MIME type of the file contents.\n\nOmitted or `null` means the MIME type is unknown.",
-      }),
+      Schema.Union([MediaType, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
     operation: Schema.Literal("copy"),
-    oldPath: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-      description: "Absolute path before the operation.",
-    }),
-    path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-      description: "Absolute path after the operation.",
-    }),
-  }).annotate({ description: "Operation metadata for move and copy changes." }),
+    oldPath: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
+    path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
+  }),
   Schema.StructWithRest(
     Schema.Struct({
       fileType: Schema.optionalKey(
-        Schema.Union([DiffFileType, Schema.Null]).annotate({
-          description: "File content kind.\n\nOmitted or `null` means the content kind is unknown.",
-        }),
+        Schema.Union([DiffFileType, Schema.Null]),
       ),
       mimeType: Schema.optionalKey(
-        Schema.Union([MediaType, Schema.Null]).annotate({
-          description:
-            "MIME type of the file contents.\n\nOmitted or `null` means the MIME type is unknown.",
-        }),
+        Schema.Union([MediaType, Schema.Null]),
       ),
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
-      operation: Schema.String.annotate({
-        description:
-          "Custom or future file operation.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      operation: Schema.String.check(
         Schema.isPattern(
           new RegExp("^(?!(?:\\x61dd|\\x64elete|\\x6dodify|\\x6dove|\\x63opy)$)[\\s\\S]*$"),
         ).annotate({
@@ -2732,9 +2306,7 @@ export type ToolCallLocation = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ToolCallLocation = Schema.Struct({
-  path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-    description: "The absolute file path being accessed or modified.",
-  }),
+  path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
   line: Schema.optionalKey(
     Schema.Union([
       Schema.Number.annotate({
@@ -2752,10 +2324,7 @@ export const ToolCallLocation = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2774,21 +2343,14 @@ export type SessionInfo = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const SessionInfo = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "Unique identifier for the session",
-  }),
-  cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-    description: "The working directory for this session. Must be an absolute path.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+  cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
   additionalDirectories: Schema.optionalKey(
-    Schema.Array(AbsolutePath).annotate({
-      description:
-        "Additional workspace roots reported for this session. Each path must be absolute.\n\nWhen present, this is the complete ordered additional-root list reported\nby the Agent. Omitted and empty values are equivalent: the response\nreports no additional roots.",
-    }),
+    Schema.Array(AbsolutePath),
   ),
   title: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({ description: "Human-readable title for the session" }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
@@ -2803,10 +2365,7 @@ export const SessionInfo = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2817,10 +2376,8 @@ export const SessionInfo = Schema.Struct({
 
 export type DiffPatch = { readonly format: DiffPatchFormat; readonly text: string };
 export const DiffPatch = Schema.Struct({
-  format: Schema.suspend((): Schema.Codec<DiffPatchFormat> => DiffPatchFormat).annotate({
-    description: "Patch format. The only ACP-defined value is `git_patch`.",
-  }),
-  text: Schema.String.annotate({ description: "Patch text in the format named by `format`." }),
+  format: Schema.suspend((): Schema.Codec<DiffPatchFormat> => DiffPatchFormat),
+  text: Schema.String,
 }).annotate({ description: "Renderable patch text and its format.", identifier: "DiffPatch" });
 
 export type PlanEntry = {
@@ -2830,22 +2387,12 @@ export type PlanEntry = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const PlanEntry = Schema.Struct({
-  content: Schema.String.annotate({
-    description: "Human-readable description of what this task aims to accomplish.",
-  }),
-  priority: Schema.suspend((): Schema.Codec<PlanEntryPriority> => PlanEntryPriority).annotate({
-    description:
-      "The relative importance of this task.\nUsed to indicate which tasks are most critical to the overall goal.",
-  }),
-  status: Schema.suspend((): Schema.Codec<PlanEntryStatus> => PlanEntryStatus).annotate({
-    description: "Current execution status of this task.",
-  }),
+  content: Schema.String,
+  priority: Schema.suspend((): Schema.Codec<PlanEntryPriority> => PlanEntryPriority),
+  status: Schema.suspend((): Schema.Codec<PlanEntryStatus> => PlanEntryStatus),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2862,23 +2409,14 @@ export type AvailableCommand = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const AvailableCommand = Schema.Struct({
-  name: Schema.String.annotate({
-    description: "Command name (e.g., `create_plan`, `research_codebase`).",
-  }),
-  description: Schema.String.annotate({
-    description: "Human-readable description of what the command does.",
-  }),
+  name: Schema.String,
+  description: Schema.String,
   input: Schema.optionalKey(
-    Schema.Union([AvailableCommandInput, Schema.Null]).annotate({
-      description: "Input for the command if required",
-    }),
+    Schema.Union([AvailableCommandInput, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2891,22 +2429,17 @@ export type SessionConfigSelectOption = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const SessionConfigSelectOption = Schema.Struct({
-  value: Schema.suspend((): Schema.Codec<SessionConfigValueId> => SessionConfigValueId).annotate({
-    description: "Unique identifier for this option value.",
-  }),
-  name: Schema.String.annotate({ description: "Human-readable label for this option value." }),
+  value: Schema.suspend((): Schema.Codec<SessionConfigValueId> => SessionConfigValueId),
+  name: Schema.String,
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({ description: "Optional description for this option value." }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -2939,66 +2472,40 @@ export type SetSessionConfigOptionRequest =
     } & { readonly [x: string]: Schema.Json });
 export const SetSessionConfigOptionRequest = Schema.Union([
   Schema.Struct({
-    sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-      description: "The ID of the session to set the configuration option for.",
-    }),
-    configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId).annotate({
-      description: "The ID of the configuration option to set.",
-    }),
+    sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+    configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-    value: Schema.suspend((): Schema.Codec<SessionConfigValueId> => SessionConfigValueId).annotate({
-      description: "The value ID.",
-    }),
+    value: Schema.suspend((): Schema.Codec<SessionConfigValueId> => SessionConfigValueId),
     type: Schema.Literal("id"),
   }).annotate({ description: 'A [`SessionConfigValueId`] string value (`type: "id"`).' }),
   Schema.Struct({
-    sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-      description: "The ID of the session to set the configuration option for.",
-    }),
-    configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId).annotate({
-      description: "The ID of the configuration option to set.",
-    }),
+    sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+    configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-    value: Schema.Boolean.annotate({ description: "The boolean value." }),
+    value: Schema.Boolean,
     type: Schema.Literal("boolean"),
   }).annotate({ description: 'A boolean value (`type: "boolean"`).' }),
   Schema.StructWithRest(
     Schema.Struct({
-      sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-        description: "The ID of the session to set the configuration option for.",
-      }),
-      configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId).annotate({
-        description: "The ID of the configuration option to set.",
-      }),
+      sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+      configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId),
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
-      type: Schema.String.annotate({
-        description:
-          "Custom or future session configuration option value type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(new RegExp("^(?!(?:\\x69d|\\x62oolean)$)[\\s\\S]*$")).annotate({
           expected: "a string matching the RegExp ^(?!(?:\\x69d|\\x62oolean)$)[\\s\\S]*$",
         }),
@@ -3021,15 +2528,10 @@ export type CompleteElicitationNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const CompleteElicitationNotification = Schema.Struct({
-  elicitationId: Schema.suspend((): Schema.Codec<ElicitationId> => ElicitationId).annotate({
-    description: "The ID of the elicitation that completed.",
-  }),
+  elicitationId: Schema.suspend((): Schema.Codec<ElicitationId> => ElicitationId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3045,25 +2547,17 @@ export type MessageMcpNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const MessageMcpNotification = Schema.Struct({
-  connectionId: Schema.suspend((): Schema.Codec<McpConnectionId> => McpConnectionId).annotate({
-    description: "The MCP-over-ACP connection this message is sent on.",
-  }),
-  method: Schema.String.annotate({ description: "The inner MCP method name." }),
+  connectionId: Schema.suspend((): Schema.Codec<McpConnectionId> => McpConnectionId),
+  method: Schema.String,
   params: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "Optional inner MCP params.\n\nIf omitted or set to `null`, the inner MCP message has no params.",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3080,25 +2574,17 @@ export type MessageMcpRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const MessageMcpRequest = Schema.Struct({
-  connectionId: Schema.suspend((): Schema.Codec<McpConnectionId> => McpConnectionId).annotate({
-    description: "The MCP-over-ACP connection this message is sent on.",
-  }),
-  method: Schema.String.annotate({ description: "The inner MCP method name." }),
+  connectionId: Schema.suspend((): Schema.Codec<McpConnectionId> => McpConnectionId),
+  method: Schema.String,
   params: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "Optional inner MCP params.\n\nIf omitted or set to `null`, the inner MCP message has no params.",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3113,15 +2599,10 @@ export type DisconnectMcpRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const DisconnectMcpRequest = Schema.Struct({
-  connectionId: Schema.suspend((): Schema.Codec<McpConnectionId> => McpConnectionId).annotate({
-    description: "The MCP-over-ACP connection to close.",
-  }),
+  connectionId: Schema.suspend((): Schema.Codec<McpConnectionId> => McpConnectionId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3136,15 +2617,10 @@ export type ConnectMcpResponse = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ConnectMcpResponse = Schema.Struct({
-  connectionId: Schema.suspend((): Schema.Codec<McpConnectionId> => McpConnectionId).annotate({
-    description: "The unique identifier for this MCP-over-ACP connection.",
-  }),
+  connectionId: Schema.suspend((): Schema.Codec<McpConnectionId> => McpConnectionId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3159,15 +2635,10 @@ export type CancelRequestNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const CancelRequestNotification = Schema.Struct({
-  requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-    description: "The ID of the request to cancel.",
-  }),
+  requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3186,31 +2657,20 @@ export type RequestPermissionOutcome =
     }
   | ({ readonly outcome: string } & { readonly [x: string]: Schema.Json });
 export const RequestPermissionOutcome = Schema.Union([
-  Schema.Struct({ outcome: Schema.Literal("cancelled") }).annotate({
-    description:
-      "Active session work was cancelled before the user responded.\n\nWhen a client sends a `session/cancel` notification to cancel active\nsession work, it MUST respond to all pending `session/request_permission`\nrequests with this `Cancelled` outcome.\n\nSee protocol docs: [Cancellation](https://agentclientprotocol.com/protocol/v2/draft/prompt-lifecycle#cancellation)",
-  }),
+  Schema.Struct({ outcome: Schema.Literal("cancelled") }),
   Schema.Struct({
     outcome: Schema.Literal("selected"),
-    optionId: Schema.suspend((): Schema.Codec<PermissionOptionId> => PermissionOptionId).annotate({
-      description: "The ID of the option the user selected.",
-    }),
+    optionId: Schema.suspend((): Schema.Codec<PermissionOptionId> => PermissionOptionId),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "The user selected one of the provided options." }),
+  }),
   Schema.StructWithRest(
     Schema.Struct({
-      outcome: Schema.String.annotate({
-        description:
-          "Custom or future permission outcome.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      outcome: Schema.String.check(
         Schema.isPattern(new RegExp("^(?!(?:\\x63ancelled|\\x73elected)$)[\\s\\S]*$")).annotate({
           expected: "a string matching the RegExp ^(?!(?:\\x63ancelled|\\x73elected)$)[\\s\\S]*$",
         }),
@@ -3234,19 +2694,12 @@ export type PermissionOption = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const PermissionOption = Schema.Struct({
-  optionId: Schema.suspend((): Schema.Codec<PermissionOptionId> => PermissionOptionId).annotate({
-    description: "Unique identifier for this permission option.",
-  }),
-  name: Schema.String.annotate({ description: "Human-readable label to display to the user." }),
-  kind: Schema.suspend((): Schema.Codec<PermissionOptionKind> => PermissionOptionKind).annotate({
-    description: "Hint about the nature of this permission option.",
-  }),
+  optionId: Schema.suspend((): Schema.Codec<PermissionOptionId> => PermissionOptionId),
+  name: Schema.String,
+  kind: Schema.suspend((): Schema.Codec<PermissionOptionKind> => PermissionOptionKind),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3267,24 +2720,18 @@ export const MultiSelectItems = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("string"),
     enum: Schema.Array(Schema.String)
-      .annotate({ description: "Allowed enum values. Must contain at least one value." })
+      
       .check(Schema.isMinLength(1).annotate({ expected: "a value with a length of at least 1" })),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "String item schema for multi-select enum properties." }),
+  }),
   Schema.StructWithRest(
     Schema.Struct({
-      type: Schema.String.annotate({
-        description:
-          "Custom or future multi-select item type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(new RegExp("^(?!(?:\\x73tring)$)[\\s\\S]*$")).annotate({
           expected: "a string matching the RegExp ^(?!(?:\\x73tring)$)[\\s\\S]*$",
         }),
@@ -3306,16 +2753,10 @@ export type ConnectMcpRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ConnectMcpRequest = Schema.Struct({
-  serverId: Schema.suspend((): Schema.Codec<McpServerAcpId> => McpServerAcpId).annotate({
-    description:
-      "The ACP MCP server ID that was provided by the component declaring the MCP server.",
-  }),
+  serverId: Schema.suspend((): Schema.Codec<McpServerAcpId> => McpServerAcpId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3330,16 +2771,10 @@ export type LoginAuthRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const LoginAuthRequest = Schema.Struct({
-  methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId).annotate({
-    description:
-      "The ID of the authentication method to use.\nMust be one of the methods advertised in the initialize response.",
-  }),
+  methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3376,107 +2811,62 @@ export type AuthMethod =
 export const AuthMethod = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("terminal"),
-    methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId).annotate({
-      description: "Unique identifier for this authentication method.",
-    }),
-    name: Schema.String.annotate({
-      description: "Human-readable name of the authentication method.",
-    }),
+    methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId),
+    name: Schema.String,
     description: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Optional description providing more details about this authentication method.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     args: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({
-        description:
-          "Additional arguments to append to the configured agent invocation for terminal auth.",
-      }),
+      Schema.Array(Schema.String),
     ),
     env: Schema.optionalKey(
-      Schema.Array(EnvVariable).annotate({
-        description:
-          "Additional environment variables to set on the configured agent invocation for terminal auth.\nNames MUST be unique. These values override same-named variables in the\nbase launch configuration.",
-      }),
+      Schema.Array(EnvVariable),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "Terminal-based authentication method.\n\nThe client runs the configured agent program as a separate interactive\nprocess for the user to authenticate via a TUI. Agents MUST advertise this\nmethod only when the client enabled its terminal authentication capability.\nA zero exit status signals success; any other termination signals failure.\nThe client MUST NOT pass this method to `auth/login`.",
   }),
   Schema.Struct({
     type: Schema.Literal("agent"),
-    methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId).annotate({
-      description: "Unique identifier for this authentication method.",
-    }),
-    name: Schema.String.annotate({
-      description: "Human-readable name of the authentication method.",
-    }),
+    methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId),
+    name: Schema.String,
     description: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Optional description providing more details about this authentication method.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "Agent handles authentication itself through `auth/login`.\n\nThe `type` discriminator value is `agent`.",
   }),
   Schema.StructWithRest(
     Schema.Struct({
-      type: Schema.String.annotate({
-        description:
-          "Custom or future authentication method type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(new RegExp("^(?!(?:\\x61gent|\\x74erminal)$)[\\s\\S]*$")).annotate({
           expected: "a string matching the RegExp ^(?!(?:\\x61gent|\\x74erminal)$)[\\s\\S]*$",
         }),
       ),
-      methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId).annotate({
-        description: "Unique identifier for this authentication method.",
-      }),
-      name: Schema.String.annotate({
-        description: "Human-readable name of the authentication method.",
-      }),
+      methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId),
+      name: Schema.String,
       description: Schema.optionalKey(
         Schema.Union([
-          Schema.String.annotate({
-            description:
-              "Optional description providing more details about this authentication method.",
-          }),
+          Schema.String,
           Schema.Null,
         ]),
       ),
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
@@ -3498,15 +2888,10 @@ export type DisableProviderRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const DisableProviderRequest = Schema.Struct({
-  providerId: Schema.suspend((): Schema.Codec<ProviderId> => ProviderId).annotate({
-    description: "Provider ID to disable.",
-  }),
+  providerId: Schema.suspend((): Schema.Codec<ProviderId> => ProviderId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3522,19 +2907,14 @@ export type ProviderCurrentConfig = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ProviderCurrentConfig = Schema.Struct({
-  apiType: Schema.suspend((): Schema.Codec<LlmProtocol> => LlmProtocol).annotate({
-    description: "Protocol currently used by this provider.",
-  }),
+  apiType: Schema.suspend((): Schema.Codec<LlmProtocol> => LlmProtocol),
   baseUrl: Schema.String.annotate({
     description: "Base URL currently used by this provider.",
     format: "uri",
   }),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3552,28 +2932,18 @@ export type SetProviderRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const SetProviderRequest = Schema.Struct({
-  providerId: Schema.suspend((): Schema.Codec<ProviderId> => ProviderId).annotate({
-    description: "Provider ID to configure.",
-  }),
-  apiType: Schema.suspend((): Schema.Codec<LlmProtocol> => LlmProtocol).annotate({
-    description: "Protocol type for this provider.",
-  }),
+  providerId: Schema.suspend((): Schema.Codec<ProviderId> => ProviderId),
+  apiType: Schema.suspend((): Schema.Codec<LlmProtocol> => LlmProtocol),
   baseUrl: Schema.String.annotate({
     description: "Base URL for requests sent through this provider.",
     format: "uri",
   }),
   headers: Schema.optionalKey(
-    Schema.Record(Schema.String, Schema.String).annotate({
-      description:
-        "Full headers map for this provider.\nMay include authorization, routing, or other integration-specific headers.",
-    }),
+    Schema.Record(Schema.String, Schema.String),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3590,22 +2960,14 @@ export type ListSessionsRequest = {
 };
 export const ListSessionsRequest = Schema.Struct({
   cwd: Schema.optionalKey(
-    Schema.Union([AbsolutePath, Schema.Null]).annotate({
-      description: "Filter sessions by working directory. Must be an absolute path.",
-    }),
+    Schema.Union([AbsolutePath, Schema.Null]),
   ),
   cursor: Schema.optionalKey(
-    Schema.Union([SessionListCursor, Schema.Null]).annotate({
-      description:
-        "Opaque cursor token from a previous response's nextCursor field for cursor-based pagination",
-    }),
+    Schema.Union([SessionListCursor, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3620,18 +2982,11 @@ export type Range = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const Range = Schema.Struct({
-  start: Schema.suspend((): Schema.Codec<Position> => Position).annotate({
-    description: "The start position (inclusive).",
-  }),
-  end: Schema.suspend((): Schema.Codec<Position> => Position).annotate({
-    description: "The end position (exclusive).",
-  }),
+  start: Schema.suspend((): Schema.Codec<Position> => Position),
+  end: Schema.suspend((): Schema.Codec<Position> => Position),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3655,9 +3010,7 @@ export const NesUserAction = Schema.Struct({
     description: "The URI of the file where the action occurred.",
     format: "uri",
   }),
-  position: Schema.suspend((): Schema.Codec<Position> => Position).annotate({
-    description: "The position where the action occurred.",
-  }),
+  position: Schema.suspend((): Schema.Codec<Position> => Position),
   timestampMs: Schema.Number.annotate({
     description: "Timestamp in milliseconds since epoch.",
     format: "uint64",
@@ -3668,10 +3021,7 @@ export const NesUserAction = Schema.Struct({
     ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3686,14 +3036,8 @@ export type Error = {
   readonly data?: Schema.Json;
 };
 export const Error = Schema.Struct({
-  code: Schema.suspend((): Schema.Codec<ErrorCode> => ErrorCode).annotate({
-    description:
-      "A number indicating the error type that occurred.\nThis must be an integer as defined in the JSON-RPC specification.",
-  }),
-  message: Schema.String.annotate({
-    description:
-      "A string providing a short description of the error.\nThe message should be limited to a concise single sentence.",
-  }),
+  code: Schema.suspend((): Schema.Codec<ErrorCode> => ErrorCode),
+  message: Schema.String,
   data: Schema.optionalKey(
     Schema.Json.annotate({
       expected: "JSON value",
@@ -3713,17 +3057,11 @@ export type AuthCapabilities = {
 };
 export const AuthCapabilities = Schema.Struct({
   terminal: Schema.optionalKey(
-    Schema.Union([TerminalAuthCapabilities, Schema.Null]).annotate({
-      description:
-        "Whether the client supports `terminal` authentication methods.\n\nOptional. Omitted or `null` both mean the client does not advertise support.\nThe client should supply `{}` only when it can reproduce the configured\nagent invocation in an interactive terminal. Supplying `{}` means the\nagent may include `terminal` entries in its authentication methods.",
-    }),
+    Schema.Union([TerminalAuthCapabilities, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3740,23 +3078,14 @@ export type ElicitationCapabilities = {
 };
 export const ElicitationCapabilities = Schema.Struct({
   form: Schema.optionalKey(
-    Schema.Union([ElicitationFormCapabilities, Schema.Null]).annotate({
-      description:
-        "Whether the client supports form-based elicitation.\n\nOptional. Omitted and `null` are equivalent and mean form support is not advertised.\nSupplying `{}` explicitly advertises form support.",
-    }),
+    Schema.Union([ElicitationFormCapabilities, Schema.Null]),
   ),
   url: Schema.optionalKey(
-    Schema.Union([ElicitationUrlCapabilities, Schema.Null]).annotate({
-      description:
-        "Whether the client supports URL-based elicitation.\n\nOptional. Omitted or `null` both mean the client does not advertise support.\nSupplying `{}` means the client supports URL-based elicitation.",
-    }),
+    Schema.Union([ElicitationUrlCapabilities, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3773,26 +3102,17 @@ export type ClientNesCapabilities = {
 };
 export const ClientNesCapabilities = Schema.Struct({
   jump: Schema.optionalKey(
-    Schema.Union([NesJumpCapabilities, Schema.Null]).annotate({
-      description: "Whether the client supports the `jump` suggestion kind.",
-    }),
+    Schema.Union([NesJumpCapabilities, Schema.Null]),
   ),
   rename: Schema.optionalKey(
-    Schema.Union([NesRenameCapabilities, Schema.Null]).annotate({
-      description: "Whether the client supports the `rename` suggestion kind.",
-    }),
+    Schema.Union([NesRenameCapabilities, Schema.Null]),
   ),
   searchAndReplace: Schema.optionalKey(
-    Schema.Union([NesSearchAndReplaceCapabilities, Schema.Null]).annotate({
-      description: "Whether the client supports the `searchAndReplace` suggestion kind.",
-    }),
+    Schema.Union([NesSearchAndReplaceCapabilities, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3808,23 +3128,14 @@ export type RejectNesNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const RejectNesNotification = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The session ID for this notification.",
-  }),
-  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId).annotate({
-    description: "The ID of the rejected suggestion.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId),
   reason: Schema.optionalKey(
-    Schema.Union([NesRejectReason, Schema.Null]).annotate({
-      description: "The reason for rejection.",
-    }),
+    Schema.Union([NesRejectReason, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3859,81 +3170,49 @@ export type McpServer =
 export const McpServer = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("http"),
-    name: Schema.String.annotate({
-      description: "Human-readable name identifying this MCP server.",
-    }),
+    name: Schema.String,
     url: Schema.String.annotate({ description: "URL to the MCP server.", format: "uri" }),
     headers: Schema.optionalKey(
-      Schema.Array(HttpHeader).annotate({
-        description: "HTTP headers to set when making requests to the MCP server.",
-      }),
+      Schema.Array(HttpHeader),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "HTTP transport configuration for MCP." }),
+  }),
   Schema.Struct({
     type: Schema.Literal("acp"),
-    name: Schema.String.annotate({
-      description: "Human-readable name identifying this MCP server.",
-    }),
-    serverId: Schema.suspend((): Schema.Codec<McpServerAcpId> => McpServerAcpId).annotate({
-      description:
-        "Unique identifier for this MCP server, generated by the component providing it.\n\nProviders MUST NOT reuse an ID for multiple ACP-transport MCP servers that are visible\non the same ACP connection.",
-    }),
+    name: Schema.String,
+    serverId: Schema.suspend((): Schema.Codec<McpServerAcpId> => McpServerAcpId),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nACP transport configuration for MCP.\n\nThe MCP server is provided by an ACP component and communicates over the ACP channel\nusing `mcp/connect`, `mcp/message`, and `mcp/disconnect`.",
   }),
   Schema.Struct({
     type: Schema.Literal("stdio"),
-    name: Schema.String.annotate({
-      description: "Human-readable name identifying this MCP server.",
-    }),
-    command: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-      description: "Absolute path to the MCP server executable.",
-    }),
+    name: Schema.String,
+    command: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
     args: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({
-        description: "Command-line arguments to pass to the MCP server.",
-      }),
+      Schema.Array(Schema.String),
     ),
     env: Schema.optionalKey(
-      Schema.Array(EnvVariable).annotate({
-        description: "Environment variables to set when launching the MCP server.",
-      }),
+      Schema.Array(EnvVariable),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Stdio transport configuration for MCP." }),
+  }),
   Schema.StructWithRest(
     Schema.Struct({
-      type: Schema.String.annotate({
-        description:
-          "Custom or future MCP server transport type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(new RegExp("^(?!(?:\\x68ttp|\\x73tdio|\\x61cp)$)[\\s\\S]*$")).annotate({
           expected: "a string matching the RegExp ^(?!(?:\\x68ttp|\\x73tdio|\\x61cp)$)[\\s\\S]*$",
         }),
@@ -3966,21 +3245,16 @@ export const StartNesRequest = Schema.Struct({
   ),
   workspaceFolders: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(WorkspaceFolder).annotate({ description: "The workspace folders." }),
+      Schema.Array(WorkspaceFolder),
       Schema.Null,
     ]),
   ),
   repository: Schema.optionalKey(
-    Schema.Union([NesRepository, Schema.Null]).annotate({
-      description: "Repository metadata, if the workspace is a git repository.",
-    }),
+    Schema.Union([NesRepository, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -3996,13 +3270,10 @@ export const NesRelatedSnippet = Schema.Struct({
     description: "The URI of the file containing the snippets.",
     format: "uri",
   }),
-  excerpts: Schema.Array(NesExcerpt).annotate({ description: "The code excerpts." }),
+  excerpts: Schema.Array(NesExcerpt),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -4026,63 +3297,45 @@ export const CreateElicitationResponse = Schema.Union([
   Schema.Struct({
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
     action: Schema.Literal("accept"),
     content: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, ElicitationContentValue).annotate({
-          description:
-            "The user-provided content, if any, as an object matching the requested schema.",
-        }),
+        Schema.Record(Schema.String, ElicitationContentValue),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "The user accepted the elicitation and provided content." }),
+  }),
   Schema.Struct({
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
     action: Schema.Literal("decline"),
-  }).annotate({ description: "The user declined the elicitation." }),
+  }),
   Schema.Struct({
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
     action: Schema.Literal("cancel"),
-  }).annotate({ description: "The elicitation was cancelled." }),
+  }),
   Schema.StructWithRest(
     Schema.Struct({
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
-      action: Schema.String.annotate({
-        description:
-          "Custom or future elicitation action.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      action: Schema.String.check(
         Schema.isPattern(
           new RegExp("^(?!(?:\\x61ccept|\\x64ecline|\\x63ancel)$)[\\s\\S]*$"),
         ).annotate({
@@ -4109,41 +3362,23 @@ export type SessionCapabilities = {
 };
 export const SessionCapabilities = Schema.Struct({
   prompt: Schema.optionalKey(
-    Schema.Union([PromptCapabilities, Schema.Null]).annotate({
-      description:
-        "Prompt capabilities supported by the agent in `session/prompt` requests.\n\nOptional. Omitted or `null` both mean the agent does not advertise any\nprompt extensions beyond the baseline text and resource-link content\nrequired by `session/prompt`.",
-    }),
+    Schema.Union([PromptCapabilities, Schema.Null]),
   ),
   mcp: Schema.optionalKey(
-    Schema.Union([McpCapabilities, Schema.Null]).annotate({
-      description:
-        "MCP capabilities supported by the agent for session lifecycle requests.\n\nOptional. Omitted or `null` both mean the agent does not advertise MCP\nserver transport support for sessions.",
-    }),
+    Schema.Union([McpCapabilities, Schema.Null]),
   ),
   delete: Schema.optionalKey(
-    Schema.Union([SessionDeleteCapabilities, Schema.Null]).annotate({
-      description:
-        "Whether the agent supports `session/delete`.\n\nOptional. Omitted or `null` both mean the agent does not advertise support.\nSupplying `{}` means the agent supports deleting sessions from `session/list`.",
-    }),
+    Schema.Union([SessionDeleteCapabilities, Schema.Null]),
   ),
   additionalDirectories: Schema.optionalKey(
-    Schema.Union([SessionAdditionalDirectoriesCapabilities, Schema.Null]).annotate({
-      description:
-        "Whether the agent supports `additionalDirectories` on supported session lifecycle requests.\n\nOptional. Omitted or `null` both mean the agent does not advertise support.\nSupplying `{}` means the agent supports `additionalDirectories` on\nsupported session lifecycle requests.\n\nAgents may return `SessionInfo.additionalDirectories` to report the\ncomplete ordered additional-root list associated with a listed session.",
-    }),
+    Schema.Union([SessionAdditionalDirectoriesCapabilities, Schema.Null]),
   ),
   fork: Schema.optionalKey(
-    Schema.Union([SessionForkCapabilities, Schema.Null]).annotate({
-      description:
-        "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nWhether the agent supports `session/fork`.\n\nOptional. Omitted or `null` both mean the agent does not advertise support.\nSupplying `{}` means the agent supports forking sessions.",
-    }),
+    Schema.Union([SessionForkCapabilities, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -4163,36 +3398,23 @@ export type NesDocumentEventCapabilities = {
 };
 export const NesDocumentEventCapabilities = Schema.Struct({
   didOpen: Schema.optionalKey(
-    Schema.Union([NesDocumentDidOpenCapabilities, Schema.Null]).annotate({
-      description: "Whether the agent wants `document/didOpen` events.",
-    }),
+    Schema.Union([NesDocumentDidOpenCapabilities, Schema.Null]),
   ),
   didChange: Schema.optionalKey(
-    Schema.Union([NesDocumentDidChangeCapabilities, Schema.Null]).annotate({
-      description: "Whether the agent wants `document/didChange` events, and the sync kind.",
-    }),
+    Schema.Union([NesDocumentDidChangeCapabilities, Schema.Null]),
   ),
   didClose: Schema.optionalKey(
-    Schema.Union([NesDocumentDidCloseCapabilities, Schema.Null]).annotate({
-      description: "Whether the agent wants `document/didClose` events.",
-    }),
+    Schema.Union([NesDocumentDidCloseCapabilities, Schema.Null]),
   ),
   didSave: Schema.optionalKey(
-    Schema.Union([NesDocumentDidSaveCapabilities, Schema.Null]).annotate({
-      description: "Whether the agent wants `document/didSave` events.",
-    }),
+    Schema.Union([NesDocumentDidSaveCapabilities, Schema.Null]),
   ),
   didFocus: Schema.optionalKey(
-    Schema.Union([NesDocumentDidFocusCapabilities, Schema.Null]).annotate({
-      description: "Whether the agent wants `document/didFocus` events.",
-    }),
+    Schema.Union([NesDocumentDidFocusCapabilities, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -4222,21 +3444,13 @@ export type ListSessionsResponse = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ListSessionsResponse = Schema.Struct({
-  sessions: Schema.Array(SessionInfo).annotate({
-    description: "Array of session information objects.",
-  }),
+  sessions: Schema.Array(SessionInfo),
   nextCursor: Schema.optionalKey(
-    Schema.Union([SessionListCursor, Schema.Null]).annotate({
-      description:
-        "Opaque cursor token. If present, pass this in the next request's cursor parameter\nto fetch the next page. If absent, there are no more results.",
-    }),
+    Schema.Union([SessionListCursor, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -4265,70 +3479,43 @@ export type PlanUpdateContent =
 export const PlanUpdateContent = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("items"),
-    planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId).annotate({
-      description: "The plan ID to update.",
-    }),
-    entries: Schema.Array(PlanEntry).annotate({
-      description:
-        "The list of tasks to be accomplished.\n\nWhen updating an item-based plan, the agent must send a complete list of all entries\nwith their current status. The client replaces that plan with each update.",
-    }),
+    planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId),
+    entries: Schema.Array(PlanEntry),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "A plan represented as structured entries." }),
+  }),
   Schema.Struct({
     type: Schema.Literal("file"),
-    planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId).annotate({
-      description: "The plan ID to update.",
-    }),
+    planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId),
     uri: Schema.String.annotate({
       description: "The URI of the file containing the plan.",
       format: "uri",
     }),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nA plan represented by a file URI.",
   }),
   Schema.Struct({
     type: Schema.Literal("markdown"),
-    planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId).annotate({
-      description: "The plan ID to update.",
-    }),
-    content: Schema.String.annotate({ description: "Markdown content for the plan." }),
+    planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId),
+    content: Schema.String,
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nA plan represented as raw markdown content.",
   }),
   Schema.StructWithRest(
     Schema.Struct({
-      type: Schema.String.annotate({
-        description:
-          "Custom or future plan update content type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(
           new RegExp("^(?!(?:\\x69tems|\\x66ile|\\x6darkdown)$)[\\s\\S]*$"),
         ).annotate({
@@ -4336,9 +3523,7 @@ export const PlanUpdateContent = Schema.Union([
             "a string matching the RegExp ^(?!(?:\\x69tems|\\x66ile|\\x6darkdown)$)[\\s\\S]*$",
         }),
       ),
-      planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId).annotate({
-        description: "The plan ID to update.",
-      }),
+      planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId),
     }),
     [Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" }))],
   ).annotate({
@@ -4355,19 +3540,12 @@ export type SessionConfigSelectGroup = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const SessionConfigSelectGroup = Schema.Struct({
-  groupId: Schema.suspend((): Schema.Codec<SessionConfigGroupId> => SessionConfigGroupId).annotate({
-    description: "Unique identifier for this group.",
-  }),
-  name: Schema.String.annotate({ description: "Human-readable label for this group." }),
-  options: Schema.Array(SessionConfigSelectOption).annotate({
-    description: "The set of option values in this group.",
-  }),
+  groupId: Schema.suspend((): Schema.Codec<SessionConfigGroupId> => SessionConfigGroupId),
+  name: Schema.String,
+  options: Schema.Array(SessionConfigSelectOption),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -4383,13 +3561,10 @@ export type RequestPermissionResponse = {
 export const RequestPermissionResponse = Schema.Struct({
   outcome: Schema.suspend(
     (): Schema.Codec<RequestPermissionOutcome> => RequestPermissionOutcome,
-  ).annotate({ description: "The user's decision on the permission request." }),
+  ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -4453,19 +3628,13 @@ export const ElicitationPropertySchema = Schema.Union([
     type: Schema.Literal("string"),
     title: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Optional title for the property.\n\nOptional. Omitted and `null` are equivalent and mean no title is provided.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     description: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Human-readable description.\n\nOptional. Omitted and `null` are equivalent and mean no description is provided.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
@@ -4512,27 +3681,18 @@ export const ElicitationPropertySchema = Schema.Union([
       ]),
     ),
     format: Schema.optionalKey(
-      Schema.Union([StringFormat, Schema.Null]).annotate({
-        description:
-          "String format.\n\nOptional. Omitted and `null` are equivalent and mean there is no format constraint.",
-      }),
+      Schema.Union([StringFormat, Schema.Null]),
     ),
     default: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Default value.\n\nOptional. Omitted and `null` are equivalent and mean no default value is provided.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     enum: Schema.optionalKey(
       Schema.Union([
         Schema.Array(Schema.String)
-          .annotate({
-            description:
-              "Enum values for untitled single-select enums.\nMust contain at least one value when present.\nOptional. Omitted and `null` are equivalent and mean no untitled single-select choices are\ndeclared by `enum`.",
-          })
+          
           .check(
             Schema.isMinLength(1).annotate({ expected: "a value with a length of at least 1" }),
           ),
@@ -4542,10 +3702,7 @@ export const ElicitationPropertySchema = Schema.Union([
     oneOf: Schema.optionalKey(
       Schema.Union([
         Schema.Array(EnumOption)
-          .annotate({
-            description:
-              "Titled enum options for titled single-select enums.\nMust contain at least one option when present.\nOptional. Omitted and `null` are equivalent and mean no titled single-select choices are\ndeclared by `oneOf`.",
-          })
+          
           .check(
             Schema.isMinLength(1).annotate({ expected: "a value with a length of at least 1" }),
           ),
@@ -4554,10 +3711,7 @@ export const ElicitationPropertySchema = Schema.Union([
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
@@ -4569,19 +3723,13 @@ export const ElicitationPropertySchema = Schema.Union([
     type: Schema.Literal("number"),
     title: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Optional title for the property.\n\nOptional. Omitted and `null` are equivalent and mean no title is provided.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     description: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Human-readable description.\n\nOptional. Omitted and `null` are equivalent and mean no description is provided.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
@@ -4617,33 +3765,22 @@ export const ElicitationPropertySchema = Schema.Union([
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description: "Schema for number (floating-point) properties in an elicitation form.",
   }),
   Schema.Struct({
     type: Schema.Literal("integer"),
     title: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Optional title for the property.\n\nOptional. Omitted and `null` are equivalent and mean no title is provided.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     description: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Human-readable description.\n\nOptional. Omitted and `null` are equivalent and mean no description is provided.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
@@ -4679,70 +3816,49 @@ export const ElicitationPropertySchema = Schema.Union([
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Schema for integer properties in an elicitation form." }),
+  }),
   Schema.Struct({
     type: Schema.Literal("boolean"),
     title: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Optional title for the property.\n\nOptional. Omitted and `null` are equivalent and mean no title is provided.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     description: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Human-readable description.\n\nOptional. Omitted and `null` are equivalent and mean no description is provided.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     default: Schema.optionalKey(
       Schema.Union([
-        Schema.Boolean.annotate({
-          description:
-            "Default value.\n\nOptional. Omitted and `null` are equivalent and mean no default value is provided.",
-        }),
+        Schema.Boolean,
         Schema.Null,
       ]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Schema for boolean properties in an elicitation form." }),
+  }),
   Schema.Struct({
     type: Schema.Literal("array"),
     title: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Optional title for the property.\n\nOptional. Omitted and `null` are equivalent and mean no title is provided.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     description: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "Human-readable description.\n\nOptional. Omitted and `null` are equivalent and mean no description is provided.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
@@ -4778,36 +3894,23 @@ export const ElicitationPropertySchema = Schema.Union([
         Schema.Null,
       ]),
     ),
-    items: Schema.suspend((): Schema.Codec<MultiSelectItems> => MultiSelectItems).annotate({
-      description: "The items definition describing allowed values.",
-    }),
+    items: Schema.suspend((): Schema.Codec<MultiSelectItems> => MultiSelectItems),
     default: Schema.optionalKey(
       Schema.Union([
-        Schema.Array(Schema.String).annotate({
-          description:
-            "Default selected values.\n\nOptional. Omitted and `null` are equivalent and mean no default selections are provided.",
-        }),
+        Schema.Array(Schema.String),
         Schema.Null,
       ]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description: "Schema for multi-select (array) properties in an elicitation form.",
   }),
   Schema.StructWithRest(
     Schema.Struct({
-      type: Schema.String.annotate({
-        description:
-          "Custom or future elicitation property schema type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(
           new RegExp("^(?!(?:\\x73tring|\\x6eumber|\\x69nteger|\\x62oolean|\\x61rray)$)[\\s\\S]*$"),
         ).annotate({
@@ -4839,25 +3942,14 @@ export const ProviderInfo = Schema.Struct({
   providerId: Schema.suspend((): Schema.Codec<ProviderId> => ProviderId).annotate({
     description: 'Provider identifier, for example "main" or "openai".',
   }),
-  supported: Schema.Array(LlmProtocol).annotate({
-    description: "Supported protocol types for this provider.",
-  }),
-  required: Schema.Boolean.annotate({
-    description:
-      "Whether this provider is mandatory and cannot be disabled via `providers/disable`.\nIf true, clients must not call `providers/disable` for this provider ID.",
-  }),
+  supported: Schema.Array(LlmProtocol),
+  required: Schema.Boolean,
   current: Schema.optionalKey(
-    Schema.Union([ProviderCurrentConfig, Schema.Null]).annotate({
-      description:
-        "Current effective non-secret routing config.\nNull or omitted means provider is disabled.",
-    }),
+    Schema.Union([ProviderCurrentConfig, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -4873,16 +3965,11 @@ export type NesTextEdit = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const NesTextEdit = Schema.Struct({
-  range: Schema.suspend((): Schema.Codec<Range> => Range).annotate({
-    description: "The range to replace.",
-  }),
-  newText: Schema.String.annotate({ description: "The replacement text." }),
+  range: Schema.suspend((): Schema.Codec<Range> => Range),
+  newText: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -4895,20 +3982,12 @@ export type TextDocumentContentChangeEvent = {
 };
 export const TextDocumentContentChangeEvent = Schema.Struct({
   range: Schema.optionalKey(
-    Schema.Union([Range, Schema.Null]).annotate({
-      description:
-        "The range of the document that changed. If `None`, the entire content is replaced.",
-    }),
+    Schema.Union([Range, Schema.Null]),
   ),
-  text: Schema.String.annotate({
-    description: "The new text for the range, or the full document content if `range` is `None`.",
-  }),
+  text: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -4927,26 +4006,17 @@ export type DidFocusDocumentNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const DidFocusDocumentNotification = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The session ID for this notification.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   uri: Schema.String.annotate({ description: "The URI of the focused document.", format: "uri" }),
   version: Schema.Number.annotate({
     description: "The version number of the document.",
     format: "int64",
   }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  position: Schema.suspend((): Schema.Codec<Position> => Position).annotate({
-    description: "The current cursor position.",
-  }),
-  visibleRange: Schema.suspend((): Schema.Codec<Range> => Range).annotate({
-    description: "The portion of the file currently visible in the editor viewport.",
-  }),
+  position: Schema.suspend((): Schema.Codec<Position> => Position),
+  visibleRange: Schema.suspend((): Schema.Codec<Range> => Range),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -4964,11 +4034,9 @@ export type NesOpenFile = {
 };
 export const NesOpenFile = Schema.Struct({
   uri: Schema.String.annotate({ description: "The URI of the file.", format: "uri" }),
-  languageId: Schema.String.annotate({ description: "The language identifier." }),
+  languageId: Schema.String,
   visibleRange: Schema.optionalKey(
-    Schema.Union([Range, Schema.Null]).annotate({
-      description: "The visible range in the editor, if any.",
-    }),
+    Schema.Union([Range, Schema.Null]),
   ),
   lastFocusedMs: Schema.optionalKey(
     Schema.Union([
@@ -4987,10 +4055,7 @@ export const NesOpenFile = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5008,19 +4073,14 @@ export const NesDiagnostic = Schema.Struct({
     description: "The URI of the file containing the diagnostic.",
     format: "uri",
   }),
-  range: Schema.suspend((): Schema.Codec<Range> => Range).annotate({
-    description: "The range of the diagnostic.",
-  }),
+  range: Schema.suspend((): Schema.Codec<Range> => Range),
   severity: Schema.suspend(
     (): Schema.Codec<NesDiagnosticSeverity> => NesDiagnosticSeverity,
-  ).annotate({ description: "The severity of the diagnostic." }),
-  message: Schema.String.annotate({ description: "The diagnostic message." }),
+  ),
+  message: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5035,35 +4095,20 @@ export type ClientCapabilities = {
 };
 export const ClientCapabilities = Schema.Struct({
   auth: Schema.optionalKey(
-    Schema.Union([AuthCapabilities, Schema.Null]).annotate({
-      description:
-        "Authentication capabilities supported by the client.\nDetermines which authentication method types the agent may include\nin its `InitializeResponse`.\n\nOptional. Omitted or `null` both mean the client does not advertise any\nauthentication-method extensions.",
-    }),
+    Schema.Union([AuthCapabilities, Schema.Null]),
   ),
   elicitation: Schema.optionalKey(
-    Schema.Union([ElicitationCapabilities, Schema.Null]).annotate({
-      description:
-        "Elicitation capabilities supported by the client.\nDetermines which elicitation modes the agent may use.\n\nOptional. Omitted or `null` both mean the client does not advertise\nelicitation support.",
-    }),
+    Schema.Union([ElicitationCapabilities, Schema.Null]),
   ),
   nes: Schema.optionalKey(
-    Schema.Union([ClientNesCapabilities, Schema.Null]).annotate({
-      description:
-        "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nNES (Next Edit Suggestions) capabilities supported by the client.\n\nOptional. Omitted or `null` both mean the client does not advertise any\nNES suggestion-kind extensions.",
-    }),
+    Schema.Union([ClientNesCapabilities, Schema.Null]),
   ),
   positionEncodings: Schema.optionalKey(
-    Schema.Array(PositionEncodingKind).annotate({
-      description:
-        "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nThe position encodings supported by the client, in order of preference.",
-    }),
+    Schema.Array(PositionEncodingKind),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5080,26 +4125,16 @@ export type NewSessionRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const NewSessionRequest = Schema.Struct({
-  cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-    description: "The working directory for this session. Must be an absolute path.",
-  }),
+  cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
   additionalDirectories: Schema.optionalKey(
-    Schema.Array(AbsolutePath).annotate({
-      description:
-        "Additional workspace roots for this session. Each path must be absolute.\n\nThese expand the session's workspace scope without changing `cwd`, which\nremains the base for relative paths. When omitted or empty, no\nadditional roots are activated for the new session.",
-    }),
+    Schema.Array(AbsolutePath),
   ),
   mcpServers: Schema.optionalKey(
-    Schema.Array(McpServer).annotate({
-      description: "List of MCP (Model Context Protocol) servers the agent should connect to.",
-    }),
+    Schema.Array(McpServer),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5117,29 +4152,17 @@ export type ForkSessionRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ForkSessionRequest = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The ID of the session to fork.",
-  }),
-  cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-    description: "The working directory for this session. Must be an absolute path.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+  cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
   additionalDirectories: Schema.optionalKey(
-    Schema.Array(AbsolutePath).annotate({
-      description:
-        "Additional workspace roots to activate for this session. Each path must be absolute.\n\nWhen omitted or empty, no additional roots are activated. When non-empty,\nthis is the complete resulting additional-root list for the forked\nsession.",
-    }),
+    Schema.Array(AbsolutePath),
   ),
   mcpServers: Schema.optionalKey(
-    Schema.Array(McpServer).annotate({
-      description: "List of MCP servers to connect to for this session.",
-    }),
+    Schema.Array(McpServer),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5158,22 +4181,13 @@ export type ResumeSessionRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ResumeSessionRequest = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The ID of the session to resume.",
-  }),
-  cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-    description: "The working directory for this session. Must be an absolute path.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+  cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
   additionalDirectories: Schema.optionalKey(
-    Schema.Array(AbsolutePath).annotate({
-      description:
-        "Additional workspace roots to activate for this session. Each path must be absolute.\n\nWhen omitted or empty, no additional roots are activated. When non-empty,\nthis is the complete resulting additional-root list for the resumed\nsession. It may differ from any previously used or reported list as long as\nthe request `cwd` matches the session's `cwd`.",
-    }),
+    Schema.Array(AbsolutePath),
   ),
   mcpServers: Schema.optionalKey(
-    Schema.Array(McpServer).annotate({
-      description: "List of MCP servers to connect to for this session.",
-    }),
+    Schema.Array(McpServer),
   ),
   replayFrom: Schema.optionalKey(
     Schema.Union([ReplayFrom, Schema.Null]).annotate({
@@ -5183,10 +4197,7 @@ export const ResumeSessionRequest = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5202,16 +4213,11 @@ export type NesEventCapabilities = {
 };
 export const NesEventCapabilities = Schema.Struct({
   document: Schema.optionalKey(
-    Schema.Union([NesDocumentEventCapabilities, Schema.Null]).annotate({
-      description: "Document event capabilities.",
-    }),
+    Schema.Union([NesDocumentEventCapabilities, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5264,32 +4270,24 @@ export type ContentBlock =
 export const ContentBlock = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("text"),
-    text: Schema.String.annotate({ description: "Text payload carried by this content block." }),
+    text: Schema.String,
     annotations: Schema.optionalKey(
-      Schema.Union([Annotations, Schema.Null]).annotate({
-        description:
-          "Optional annotations that help clients decide how to display or route this content.",
-      }),
+      Schema.Union([Annotations, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Text provided to or from an LLM." }),
+  }),
   Schema.Struct({
     type: Schema.Literal("image"),
     data: Schema.String.annotate({
       description: "Base64-encoded media payload.",
       contentEncoding: "base64",
     }),
-    mimeType: Schema.suspend((): Schema.Codec<MediaType> => MediaType).annotate({
-      description: "MIME type describing the encoded media payload.",
-    }),
+    mimeType: Schema.suspend((): Schema.Codec<MediaType> => MediaType),
     uri: Schema.optionalKey(
       Schema.Union([
         Schema.String.annotate({
@@ -5300,82 +4298,59 @@ export const ContentBlock = Schema.Union([
       ]),
     ),
     annotations: Schema.optionalKey(
-      Schema.Union([Annotations, Schema.Null]).annotate({
-        description:
-          "Optional annotations that help clients decide how to display or route this content.",
-      }),
+      Schema.Union([Annotations, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "An image provided to or from an LLM." }),
+  }),
   Schema.Struct({
     type: Schema.Literal("audio"),
     data: Schema.String.annotate({
       description: "Base64-encoded media payload.",
       contentEncoding: "base64",
     }),
-    mimeType: Schema.suspend((): Schema.Codec<MediaType> => MediaType).annotate({
-      description: "MIME type describing the encoded media payload.",
-    }),
+    mimeType: Schema.suspend((): Schema.Codec<MediaType> => MediaType),
     annotations: Schema.optionalKey(
-      Schema.Union([Annotations, Schema.Null]).annotate({
-        description:
-          "Optional annotations that help clients decide how to display or route this content.",
-      }),
+      Schema.Union([Annotations, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Audio provided to or from an LLM." }),
+  }),
   Schema.Struct({
     type: Schema.Literal("resource_link"),
-    name: Schema.String.annotate({
-      description: "Human-readable name shown for this protocol object.",
-    }),
+    name: Schema.String,
     uri: Schema.String.annotate({
       description: "URI associated with this resource or media payload.",
       format: "uri",
     }),
     title: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({ description: "Optional display title for end-user UI." }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     description: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description: "Optional human-readable details shown with this protocol object.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     icons: Schema.optionalKey(
       Schema.Union([
-        Schema.Array(Icon).annotate({
-          description:
-            "Optional set of sized icons that the client can display in a user interface.",
-        }),
+        Schema.Array(Icon),
         Schema.Null,
       ]),
     ),
     mimeType: Schema.optionalKey(
-      Schema.Union([MediaType, Schema.Null]).annotate({
-        description: "MIME type describing the encoded media payload.",
-      }),
+      Schema.Union([MediaType, Schema.Null]),
     ),
     size: Schema.optionalKey(
       Schema.Union([
@@ -5387,53 +4362,33 @@ export const ContentBlock = Schema.Union([
       ]),
     ),
     annotations: Schema.optionalKey(
-      Schema.Union([Annotations, Schema.Null]).annotate({
-        description:
-          "Optional annotations that help clients decide how to display or route this content.",
-      }),
+      Schema.Union([Annotations, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "A resource that the server is capable of reading, included in a prompt or tool call result.",
   }),
   Schema.Struct({
     type: Schema.Literal("resource"),
     resource: Schema.suspend(
       (): Schema.Codec<EmbeddedResourceResource> => EmbeddedResourceResource,
-    ).annotate({ description: "Embedded resource payload, either text or binary data." }),
+    ),
     annotations: Schema.optionalKey(
-      Schema.Union([Annotations, Schema.Null]).annotate({
-        description:
-          "Optional annotations that help clients decide how to display or route this content.",
-      }),
+      Schema.Union([Annotations, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description: "The contents of a resource, embedded into a prompt or tool call result.",
   }),
   Schema.StructWithRest(
     Schema.Struct({
-      type: Schema.String.annotate({
-        description:
-          "Custom or future content block type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(
           new RegExp(
             "^(?!(?:\\x74ext|\\x69mage|\\x61udio|\\x72esource_link|\\x72esource)$)[\\s\\S]*$",
@@ -5490,10 +4445,7 @@ export const ElicitationSchema = Schema.Struct({
   ),
   title: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Optional title for the schema.\n\nOptional. Omitted and `null` are equivalent and mean no title is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
@@ -5505,28 +4457,19 @@ export const ElicitationSchema = Schema.Struct({
   ),
   required: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(Schema.String).annotate({
-        description:
-          "List of required property names.\n\nOptional. Omitted and `null` are equivalent and mean no property names are required.",
-      }),
+      Schema.Array(Schema.String),
       Schema.Null,
     ]),
   ),
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Optional description of what this schema represents.\n\nOptional. Omitted and `null` are equivalent and mean no schema description is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5541,15 +4484,10 @@ export type ListProvidersResponse = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ListProvidersResponse = Schema.Struct({
-  providers: Schema.Array(ProviderInfo).annotate({
-    description: "Configurable providers with current routing info suitable for UI display.",
-  }),
+  providers: Schema.Array(ProviderInfo),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5598,102 +4536,71 @@ export type NesSuggestion =
 export const NesSuggestion = Schema.Union([
   Schema.Struct({
     kind: Schema.Literal("edit"),
-    suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId).annotate({
-      description: "Unique identifier for accept/reject tracking.",
-    }),
+    suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId),
     uri: Schema.String.annotate({ description: "The URI of the file to edit.", format: "uri" }),
     edits: Schema.Array(NesTextEdit)
-      .annotate({ description: "The text edits to apply. Must contain at least one edit." })
+      
       .check(Schema.isMinLength(1).annotate({ expected: "a value with a length of at least 1" })),
     cursorPosition: Schema.optionalKey(
-      Schema.Union([Position, Schema.Null]).annotate({
-        description: "Optional suggested cursor position after applying edits.",
-      }),
+      Schema.Union([Position, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "A text edit suggestion." }),
+  }),
   Schema.Struct({
     kind: Schema.Literal("jump"),
-    suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId).annotate({
-      description: "Unique identifier for accept/reject tracking.",
-    }),
+    suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId),
     uri: Schema.String.annotate({ description: "The file to navigate to.", format: "uri" }),
-    position: Schema.suspend((): Schema.Codec<Position> => Position).annotate({
-      description: "The target position within the file.",
-    }),
+    position: Schema.suspend((): Schema.Codec<Position> => Position),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "A jump-to-location suggestion." }),
+  }),
   Schema.Struct({
     kind: Schema.Literal("rename"),
-    suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId).annotate({
-      description: "Unique identifier for accept/reject tracking.",
-    }),
+    suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId),
     uri: Schema.String.annotate({
       description: "The file URI containing the symbol.",
       format: "uri",
     }),
-    position: Schema.suspend((): Schema.Codec<Position> => Position).annotate({
-      description: "The position of the symbol to rename.",
-    }),
-    newName: Schema.String.annotate({ description: "The new name for the symbol." }),
+    position: Schema.suspend((): Schema.Codec<Position> => Position),
+    newName: Schema.String,
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "A rename symbol suggestion." }),
+  }),
   Schema.Struct({
     kind: Schema.Literal("searchAndReplace"),
-    suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId).annotate({
-      description: "Unique identifier for accept/reject tracking.",
-    }),
+    suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId),
     uri: Schema.String.annotate({ description: "The file URI to search within.", format: "uri" }),
-    search: Schema.String.annotate({ description: "The text or pattern to find." }),
-    replace: Schema.String.annotate({ description: "The replacement text." }),
+    search: Schema.String,
+    replace: Schema.String,
     isRegex: Schema.optionalKey(
       Schema.Union([
-        Schema.Boolean.annotate({
-          description: "Whether `search` is a regular expression. Defaults to `false`.",
-        }),
+        Schema.Boolean,
         Schema.Null,
       ]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "A search-and-replace suggestion." }),
+  }),
   Schema.StructWithRest(
     Schema.Struct({
-      kind: Schema.String.annotate({
-        description:
-          "Custom or future NES suggestion kind.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      kind: Schema.String.check(
         Schema.isPattern(
           new RegExp("^(?!(?:\\x65dit|\\x6aump|\\x72ename|\\x73earchAndReplace)$)[\\s\\S]*$"),
         ).annotate({
@@ -5701,9 +4608,7 @@ export const NesSuggestion = Schema.Union([
             "a string matching the RegExp ^(?!(?:\\x65dit|\\x6aump|\\x72ename|\\x73earchAndReplace)$)[\\s\\S]*$",
         }),
       ),
-      suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId).annotate({
-        description: "Unique identifier for accept/reject tracking.",
-      }),
+      suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId),
     }),
     [Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" }))],
   ).annotate({
@@ -5721,23 +4626,16 @@ export type DidChangeDocumentNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const DidChangeDocumentNotification = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The session ID for this notification.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   uri: Schema.String.annotate({ description: "The URI of the changed document.", format: "uri" }),
   version: Schema.Number.annotate({
     description: "The new version number of the document.",
     format: "int64",
   }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  contentChanges: Schema.Array(TextDocumentContentChangeEvent).annotate({
-    description: "The content changes.",
-  }),
+  contentChanges: Schema.Array(TextDocumentContentChangeEvent),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5758,50 +4656,43 @@ export type NesSuggestContext = {
 export const NesSuggestContext = Schema.Struct({
   recentFiles: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(NesRecentFile).annotate({ description: "Recently accessed files." }),
+      Schema.Array(NesRecentFile),
       Schema.Null,
     ]),
   ),
   relatedSnippets: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(NesRelatedSnippet).annotate({ description: "Related code snippets." }),
+      Schema.Array(NesRelatedSnippet),
       Schema.Null,
     ]),
   ),
   editHistory: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(NesEditHistoryEntry).annotate({ description: "Recent edit history." }),
+      Schema.Array(NesEditHistoryEntry),
       Schema.Null,
     ]),
   ),
   userActions: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(NesUserAction).annotate({
-        description: "Recent user actions (typing, navigation, etc.).",
-      }),
+      Schema.Array(NesUserAction),
       Schema.Null,
     ]),
   ),
   openFiles: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(NesOpenFile).annotate({ description: "Currently open files in the editor." }),
+      Schema.Array(NesOpenFile),
       Schema.Null,
     ]),
   ),
   diagnostics: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(NesDiagnostic).annotate({
-        description: "Current diagnostics (errors, warnings).",
-      }),
+      Schema.Array(NesDiagnostic),
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5817,12 +4708,8 @@ export type InitializeRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const InitializeRequest = Schema.Struct({
-  protocolVersion: Schema.suspend((): Schema.Codec<ProtocolVersion> => ProtocolVersion).annotate({
-    description: "The latest protocol version supported by the client.",
-  }),
-  info: Schema.suspend((): Schema.Codec<Implementation> => Implementation).annotate({
-    description: "Information about the implementation sending this initialize request.",
-  }),
+  protocolVersion: Schema.suspend((): Schema.Codec<ProtocolVersion> => ProtocolVersion),
+  info: Schema.suspend((): Schema.Codec<Implementation> => Implementation),
   capabilities: Schema.optionalKey(
     Schema.suspend((): Schema.Codec<ClientCapabilities> => ClientCapabilities).annotate({
       description: "Capabilities supported by the client.",
@@ -5831,10 +4718,7 @@ export const InitializeRequest = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5851,21 +4735,14 @@ export type NesCapabilities = {
 };
 export const NesCapabilities = Schema.Struct({
   events: Schema.optionalKey(
-    Schema.Union([NesEventCapabilities, Schema.Null]).annotate({
-      description: "Events the agent wants to receive.",
-    }),
+    Schema.Union([NesEventCapabilities, Schema.Null]),
   ),
   context: Schema.optionalKey(
-    Schema.Union([NesContextCapabilities, Schema.Null]).annotate({
-      description: "Context the agent wants attached to each suggestion request.",
-    }),
+    Schema.Union([NesContextCapabilities, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -5896,68 +4773,40 @@ export type ToolCallContent =
 export const ToolCallContent = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("content"),
-    content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock).annotate({
-      description: "The actual content block.",
-    }),
+    content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Standard content block (text, images, resources)." }),
+  }),
   Schema.Struct({
     type: Schema.Literal("diff"),
-    changes: Schema.Array(DiffChange).annotate({
-      description:
-        "Structured file changes described by this diff.\n\nClients can use this field without parsing patch text to determine affected paths.",
-    }),
+    changes: Schema.Array(DiffChange),
     patch: Schema.optionalKey(
-      Schema.Union([DiffPatch, Schema.Null]).annotate({
-        description:
-          "Renderable patch text for some or all of the structured changes.\n\nAgents SHOULD provide patch text whenever feasible. Omitted or `null`\nmeans no renderable patch text was provided.",
-      }),
+      Schema.Union([DiffPatch, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "File changes produced by a tool call.\n\n`changes` is authoritative for affected absolute paths and operations.\n`patch` optionally carries renderable text for some or all of those changes\nand MUST be consistent with `changes`. Agents SHOULD provide `patch` whenever\nfeasible. Clients MUST handle diffs where `patch` is omitted or `null`.\n\nSee protocol docs: [Content](https://agentclientprotocol.com/protocol/v2/draft/tool-calls#content)",
   }),
   Schema.Struct({
     type: Schema.Literal("terminal"),
-    terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId).annotate({
-      description: "The ID of the terminal to display.",
-    }),
+    terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This metadata is scoped to the content reference. Omitted\nand `null` are equivalent and mean no item metadata was provided.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "A display-only reference to an agent-owned terminal.\n\nTerminal state and output are delivered separately through\n[`TerminalUpdate`] and [`TerminalOutputChunk`].",
   }),
   Schema.StructWithRest(
     Schema.Struct({
-      type: Schema.String.annotate({
-        description:
-          "Custom or future tool call content type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(
           new RegExp("^(?!(?:\\x63ontent|\\x64iff|\\x74erminal)$)[\\s\\S]*$"),
         ).annotate({
@@ -5984,19 +4833,11 @@ export type PromptRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const PromptRequest = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The ID of the session to send this user message to",
-  }),
-  prompt: Schema.Array(ContentBlock).annotate({
-    description:
-      "The blocks of content that compose the user's message.\n\nAs a baseline, the Agent MUST support [`ContentBlock::Text`] and [`ContentBlock::ResourceLink`],\nwhile other variants are optionally enabled via [`PromptCapabilities`].\n\nThe Client MUST adapt its interface according to [`PromptCapabilities`].\n\nThe client MAY include referenced pieces of context as either\n[`ContentBlock::Resource`] or [`ContentBlock::ResourceLink`].\n\nWhen available, [`ContentBlock::Resource`] is preferred\nas it avoids extra round-trips and allows the message to include\npieces of context from sources the agent may not have access to.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+  prompt: Schema.Array(ContentBlock),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -6036,106 +4877,72 @@ export type SessionConfigOption =
     } & { readonly [x: string]: Schema.Json });
 export const SessionConfigOption = Schema.Union([
   Schema.Struct({
-    configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId).annotate({
-      description: "Unique identifier for the configuration option.",
-    }),
-    name: Schema.String.annotate({ description: "Human-readable label for the option." }),
+    configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId),
+    name: Schema.String,
     description: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description: "Optional description for the Client to display to the user.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     category: Schema.optionalKey(
-      Schema.Union([SessionConfigOptionCategory, Schema.Null]).annotate({
-        description: "Optional semantic category for this option (UX only).",
-      }),
+      Schema.Union([SessionConfigOptionCategory, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
     type: Schema.Literal("select"),
     currentValue: Schema.suspend(
       (): Schema.Codec<SessionConfigValueId> => SessionConfigValueId,
-    ).annotate({ description: "The currently selected value." }),
+    ),
     options: Schema.suspend(
       (): Schema.Codec<SessionConfigSelectOptions> => SessionConfigSelectOptions,
-    ).annotate({ description: "The set of selectable options." }),
-  }).annotate({
-    description: "A single-value selector (dropdown) session configuration option payload.",
+    ),
   }),
   Schema.Struct({
-    configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId).annotate({
-      description: "Unique identifier for the configuration option.",
-    }),
-    name: Schema.String.annotate({ description: "Human-readable label for the option." }),
+    configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId),
+    name: Schema.String,
     description: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description: "Optional description for the Client to display to the user.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     category: Schema.optionalKey(
-      Schema.Union([SessionConfigOptionCategory, Schema.Null]).annotate({
-        description: "Optional semantic category for this option (UX only).",
-      }),
+      Schema.Union([SessionConfigOptionCategory, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
     type: Schema.Literal("boolean"),
-    currentValue: Schema.Boolean.annotate({
-      description: "The current value of the boolean option.",
-    }),
-  }).annotate({ description: "A boolean on/off toggle session configuration option payload." }),
+    currentValue: Schema.Boolean,
+  }),
   Schema.StructWithRest(
     Schema.Struct({
-      configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId).annotate({
-        description: "Unique identifier for the configuration option.",
-      }),
-      name: Schema.String.annotate({ description: "Human-readable label for the option." }),
+      configId: Schema.suspend((): Schema.Codec<SessionConfigId> => SessionConfigId),
+      name: Schema.String,
       description: Schema.optionalKey(
         Schema.Union([
-          Schema.String.annotate({
-            description: "Optional description for the Client to display to the user.",
-          }),
+          Schema.String,
           Schema.Null,
         ]),
       ),
       category: Schema.optionalKey(
-        Schema.Union([SessionConfigOptionCategory, Schema.Null]).annotate({
-          description: "Optional semantic category for this option (UX only).",
-        }),
+        Schema.Union([SessionConfigOptionCategory, Schema.Null]),
       ),
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
-      type: Schema.String.annotate({
-        description:
-          "Custom or future session configuration option type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(new RegExp("^(?!(?:\\x73elect|\\x62oolean)$)[\\s\\S]*$")).annotate({
           expected: "a string matching the RegExp ^(?!(?:\\x73elect|\\x62oolean)$)[\\s\\S]*$",
         }),
@@ -6198,128 +5005,72 @@ export type CreateElicitationRequest =
 export const CreateElicitationRequest = Schema.Union([
   Schema.Union([
     Schema.Struct({
-      message: Schema.String.annotate({
-        description: "A human-readable message describing what input is needed.",
-      }),
+      message: Schema.String,
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
       mode: Schema.Literal("form"),
       requestedSchema: Schema.suspend(
         (): Schema.Codec<ElicitationSchema> => ElicitationSchema,
-      ).annotate({
-        description: "A JSON Schema describing the form fields to present to the user.",
-      }),
-      sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-        description: "The session this elicitation is tied to.",
-      }),
-      toolCallId: Schema.optionalKey(
-        Schema.Union([ToolCallId, Schema.Null]).annotate({
-          description:
-            "Optional tool call within the session.\n\nOptional. Omitted and `null` are equivalent and mean the elicitation is scoped to the\nsession without a specific tool call.",
-        }),
       ),
-    }).annotate({
-      description:
-        "Session-scoped elicitation, optionally tied to a specific tool call.\n\nWhen `tool_call_id` is set, the elicitation is tied to a specific tool call.\nThis is useful when an agent receives an elicitation from an MCP server\nduring a tool call and needs to redirect it to the user.",
+      sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+      toolCallId: Schema.optionalKey(
+        Schema.Union([ToolCallId, Schema.Null]),
+      ),
     }),
     Schema.Struct({
-      message: Schema.String.annotate({
-        description: "A human-readable message describing what input is needed.",
-      }),
+      message: Schema.String,
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
       mode: Schema.Literal("form"),
       requestedSchema: Schema.suspend(
         (): Schema.Codec<ElicitationSchema> => ElicitationSchema,
-      ).annotate({
-        description: "A JSON Schema describing the form fields to present to the user.",
-      }),
-      requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-        description: "The request this elicitation is tied to.",
-      }),
-    }).annotate({
-      description:
-        "Request-scoped elicitation, tied to a specific JSON-RPC request outside of a session\n(e.g., during auth/configuration phases before any session is started).",
+      ),
+      requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
     }),
   ]),
   Schema.Union([
     Schema.Struct({
-      message: Schema.String.annotate({
-        description: "A human-readable message describing what input is needed.",
-      }),
+      message: Schema.String,
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
       mode: Schema.Literal("url"),
-      elicitationId: Schema.suspend((): Schema.Codec<ElicitationId> => ElicitationId).annotate({
-        description: "The unique identifier for this elicitation.",
-      }),
+      elicitationId: Schema.suspend((): Schema.Codec<ElicitationId> => ElicitationId),
       url: Schema.String.annotate({ description: "The URL to direct the user to.", format: "uri" }),
-      sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-        description: "The session this elicitation is tied to.",
-      }),
+      sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
       toolCallId: Schema.optionalKey(
-        Schema.Union([ToolCallId, Schema.Null]).annotate({
-          description:
-            "Optional tool call within the session.\n\nOptional. Omitted and `null` are equivalent and mean the elicitation is scoped to the\nsession without a specific tool call.",
-        }),
+        Schema.Union([ToolCallId, Schema.Null]),
       ),
-    }).annotate({
-      description:
-        "Session-scoped elicitation, optionally tied to a specific tool call.\n\nWhen `tool_call_id` is set, the elicitation is tied to a specific tool call.\nThis is useful when an agent receives an elicitation from an MCP server\nduring a tool call and needs to redirect it to the user.",
     }),
     Schema.Struct({
-      message: Schema.String.annotate({
-        description: "A human-readable message describing what input is needed.",
-      }),
+      message: Schema.String,
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
       mode: Schema.Literal("url"),
-      elicitationId: Schema.suspend((): Schema.Codec<ElicitationId> => ElicitationId).annotate({
-        description: "The unique identifier for this elicitation.",
-      }),
+      elicitationId: Schema.suspend((): Schema.Codec<ElicitationId> => ElicitationId),
       url: Schema.String.annotate({ description: "The URL to direct the user to.", format: "uri" }),
-      requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-        description: "The request this elicitation is tied to.",
-      }),
-    }).annotate({
-      description:
-        "Request-scoped elicitation, tied to a specific JSON-RPC request outside of a session\n(e.g., during auth/configuration phases before any session is started).",
+      requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
     }),
   ]),
   Schema.Union([
     Schema.StructWithRest(
       Schema.Struct({
-        message: Schema.String.annotate({
-          description: "A human-readable message describing what input is needed.",
-        }),
+        message: Schema.String,
         _meta: Schema.optionalKey(
           Schema.Union([
             Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate(
@@ -6331,22 +5082,14 @@ export const CreateElicitationRequest = Schema.Union([
             Schema.Null,
           ]),
         ),
-        mode: Schema.String.annotate({
-          description:
-            "Custom or future elicitation mode.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-        }).check(
+        mode: Schema.String.check(
           Schema.isPattern(new RegExp("^(?!(?:\\x66orm|\\x75rl)$)[\\s\\S]*$")).annotate({
             expected: "a string matching the RegExp ^(?!(?:\\x66orm|\\x75rl)$)[\\s\\S]*$",
           }),
         ),
-        sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-          description: "The session this elicitation is tied to.",
-        }),
+        sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
         toolCallId: Schema.optionalKey(
-          Schema.Union([ToolCallId, Schema.Null]).annotate({
-            description:
-              "Optional tool call within the session.\n\nOptional. Omitted and `null` are equivalent and mean the elicitation is scoped to the\nsession without a specific tool call.",
-          }),
+          Schema.Union([ToolCallId, Schema.Null]),
         ),
       }),
       [Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" }))],
@@ -6357,9 +5100,7 @@ export const CreateElicitationRequest = Schema.Union([
     }),
     Schema.StructWithRest(
       Schema.Struct({
-        message: Schema.String.annotate({
-          description: "A human-readable message describing what input is needed.",
-        }),
+        message: Schema.String,
         _meta: Schema.optionalKey(
           Schema.Union([
             Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate(
@@ -6371,17 +5112,12 @@ export const CreateElicitationRequest = Schema.Union([
             Schema.Null,
           ]),
         ),
-        mode: Schema.String.annotate({
-          description:
-            "Custom or future elicitation mode.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-        }).check(
+        mode: Schema.String.check(
           Schema.isPattern(new RegExp("^(?!(?:\\x66orm|\\x75rl)$)[\\s\\S]*$")).annotate({
             expected: "a string matching the RegExp ^(?!(?:\\x66orm|\\x75rl)$)[\\s\\S]*$",
           }),
         ),
-        requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-          description: "The request this elicitation is tied to.",
-        }),
+        requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
       }),
       [Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" }))],
     ).annotate({
@@ -6397,13 +5133,10 @@ export type SuggestNesResponse = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const SuggestNesResponse = Schema.Struct({
-  suggestions: Schema.Array(NesSuggestion).annotate({ description: "The list of suggestions." }),
+  suggestions: Schema.Array(NesSuggestion),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -6420,9 +5153,7 @@ export type SuggestNesRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const SuggestNesRequest = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The session ID for this request.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   uri: Schema.String.annotate({
     description: "The URI of the document to suggest for.",
     format: "uri",
@@ -6431,28 +5162,17 @@ export const SuggestNesRequest = Schema.Struct({
     description: "The version number of the document.",
     format: "int64",
   }).check(Schema.isInt().annotate({ expected: "an integer" })),
-  position: Schema.suspend((): Schema.Codec<Position> => Position).annotate({
-    description: "The current cursor position.",
-  }),
+  position: Schema.suspend((): Schema.Codec<Position> => Position),
   selection: Schema.optionalKey(
-    Schema.Union([Range, Schema.Null]).annotate({
-      description: "The current text selection range, if any.",
-    }),
+    Schema.Union([Range, Schema.Null]),
   ),
-  triggerKind: Schema.suspend((): Schema.Codec<NesTriggerKind> => NesTriggerKind).annotate({
-    description: "What triggered this suggestion request.",
-  }),
+  triggerKind: Schema.suspend((): Schema.Codec<NesTriggerKind> => NesTriggerKind),
   context: Schema.optionalKey(
-    Schema.Union([NesSuggestContext, Schema.Null]).annotate({
-      description: "Context for the suggestion, included based on agent capabilities.",
-    }),
+    Schema.Union([NesSuggestContext, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -6468,41 +5188,23 @@ export type AgentCapabilities = {
 };
 export const AgentCapabilities = Schema.Struct({
   session: Schema.optionalKey(
-    Schema.Union([SessionCapabilities, Schema.Null]).annotate({
-      description:
-        "Session capabilities supported by the agent.\n\nOptional. Omitted or `null` both mean the agent does not support the\n`session/*` method surface. Supplying `{}` means the agent supports the\nbaseline session methods: `session/new`, `session/prompt`,\n`session/cancel`, and `session/update`.",
-    }),
+    Schema.Union([SessionCapabilities, Schema.Null]),
   ),
   auth: Schema.optionalKey(
-    Schema.Union([AgentAuthCapabilities, Schema.Null]).annotate({
-      description:
-        "Authentication-related extension capabilities supported by the agent.\n\nOptional. Omitted or `null` both mean the agent does not advertise any\nauthentication-related extensions. This field does not advertise support\nfor `auth/login` or `auth/logout`; those methods are advertised by a\nnon-empty `authMethods` list in the `initialize` response.",
-    }),
+    Schema.Union([AgentAuthCapabilities, Schema.Null]),
   ),
   providers: Schema.optionalKey(
-    Schema.Union([ProvidersCapabilities, Schema.Null]).annotate({
-      description:
-        "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nProvider configuration capabilities supported by the agent.\n\nOptional. Omitted or `null` both mean the agent does not advertise support.\nSupplying `{}` means the agent supports provider configuration methods.",
-    }),
+    Schema.Union([ProvidersCapabilities, Schema.Null]),
   ),
   nes: Schema.optionalKey(
-    Schema.Union([NesCapabilities, Schema.Null]).annotate({
-      description:
-        "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nNES (Next Edit Suggestions) capabilities supported by the agent.\n\nOptional. Omitted or `null` both mean the agent does not advertise support\nfor NES methods.",
-    }),
+    Schema.Union([NesCapabilities, Schema.Null]),
   ),
   positionEncoding: Schema.optionalKey(
-    Schema.Union([PositionEncodingKind, Schema.Null]).annotate({
-      description:
-        "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nThe position encoding selected by the agent from the client's supported encodings.",
-    }),
+    Schema.Union([PositionEncodingKind, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -6525,40 +5227,28 @@ export type ToolCallUpdate = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ToolCallUpdate = Schema.Struct({
-  toolCallId: Schema.suspend((): Schema.Codec<ToolCallId> => ToolCallId).annotate({
-    description: "Unique identifier for this tool call within the session.",
-  }),
+  toolCallId: Schema.suspend((): Schema.Codec<ToolCallId> => ToolCallId),
   name: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nProgrammatic name of the tool being invoked.\n\nThis field is optional and has patch semantics. Omission means no\nchange, `null` clears the name, and a string replaces it. For a tool\ncall ID the client has not seen before, omission or `null` means that no\ntool name is available.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   title: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description: "Human-readable title describing what the tool is doing.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   kind: Schema.optionalKey(
-    Schema.Union([ToolKind, Schema.Null]).annotate({
-      description:
-        "The category of tool being invoked.\nHelps clients choose appropriate icons and UI treatment.",
-    }),
+    Schema.Union([ToolKind, Schema.Null]),
   ),
   status: Schema.optionalKey(
-    Schema.Union([ToolCallStatus, Schema.Null]).annotate({
-      description: "Current execution status of the tool call.",
-    }),
+    Schema.Union([ToolCallStatus, Schema.Null]),
   ),
   content: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(ToolCallContent).annotate({ description: "Content produced by the tool call." }),
+      Schema.Array(ToolCallContent),
       Schema.Null,
     ]),
   ),
@@ -6585,10 +5275,7 @@ export const ToolCallUpdate = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Omitted means no metadata update; `null` is an\nexplicit clear signal. Implementations MUST NOT make assumptions about values at these keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -6740,138 +5427,84 @@ export type SessionUpdate =
 export const SessionUpdate = Schema.Union([
   Schema.Struct({
     sessionUpdate: Schema.Literal("user_message_chunk"),
-    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId).annotate({
-      description:
-        "A unique identifier for the message this chunk belongs to.\n\nAll chunks belonging to the same message share the same `messageId`.\nA change in `messageId` indicates a new message has started.",
-    }),
-    content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock).annotate({
-      description: "A single item of content",
-    }),
+    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId),
+    content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This field is chunk-scoped.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "A streamed item of message content." }),
+  }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("user_message"),
-    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId).annotate({
-      description: "A unique identifier for the message.",
-    }),
+    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId),
     content: Schema.optionalKey(
       Schema.Union([
-        Schema.Array(ContentBlock).annotate({
-          description: "Complete replacement content for this message.",
-        }),
+        Schema.Array(ContentBlock),
         Schema.Null,
       ]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. Omitted means no metadata update; `null` is an explicit clear signal.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "A user message upsert.\n\nOnly [`UserMessage::message_id`] is required. `content` has patch semantics:\nan omitted field leaves existing message content unchanged, `null` clears the\nvalue, and a concrete array replaces the previous value. For a new\n`messageId`, omitted fields use client defaults. `content` is replaced as a\nwhole array; send `[]` or `null` to clear it.\n\nMessage updates and chunks are applied in the order they are received. When\na `user_message` update includes `content`, that array replaces any content\npreviously accumulated for the message, including content from earlier\nchunks. Later chunks with the same `messageId` append to the current\ncontent.",
   }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("agent_message_chunk"),
-    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId).annotate({
-      description:
-        "A unique identifier for the message this chunk belongs to.\n\nAll chunks belonging to the same message share the same `messageId`.\nA change in `messageId` indicates a new message has started.",
-    }),
-    content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock).annotate({
-      description: "A single item of content",
-    }),
+    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId),
+    content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This field is chunk-scoped.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "A streamed item of message content." }),
+  }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("agent_message"),
-    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId).annotate({
-      description: "A unique identifier for the message.",
-    }),
+    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId),
     content: Schema.optionalKey(
       Schema.Union([
-        Schema.Array(ContentBlock).annotate({
-          description: "Complete replacement content for this message.",
-        }),
+        Schema.Array(ContentBlock),
         Schema.Null,
       ]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. Omitted means no metadata update; `null` is an explicit clear signal.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "An agent message upsert.\n\nOnly [`AgentMessage::message_id`] is required. `content` has patch semantics:\nan omitted field leaves existing message content unchanged, `null` clears the\nvalue, and a concrete array replaces the previous value. For a new\n`messageId`, omitted fields use client defaults. `content` is replaced as a\nwhole array; send `[]` or `null` to clear it.\n\nMessage updates and chunks are applied in the order they are received. When\nan `agent_message` update includes `content`, that array replaces any\ncontent previously accumulated for the message, including content from\nearlier chunks. Later chunks with the same `messageId` append to the current\ncontent.",
   }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("agent_thought_chunk"),
-    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId).annotate({
-      description:
-        "A unique identifier for the message this chunk belongs to.\n\nAll chunks belonging to the same message share the same `messageId`.\nA change in `messageId` indicates a new message has started.",
-    }),
-    content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock).annotate({
-      description: "A single item of content",
-    }),
+    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId),
+    content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This field is chunk-scoped.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "A streamed item of message content." }),
+  }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("agent_thought"),
-    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId).annotate({
-      description: "A unique identifier for the thought message.",
-    }),
+    messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId),
     content: Schema.optionalKey(
       Schema.Union([
-        Schema.Array(ContentBlock).annotate({
-          description: "Complete replacement content for this thought message.",
-        }),
+        Schema.Array(ContentBlock),
         Schema.Null,
       ]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. Omitted means no metadata update; `null` is an explicit clear signal.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "An agent thought or reasoning message upsert.\n\nOnly [`AgentThought::message_id`] is required. `content` has patch semantics:\nan omitted field leaves existing thought content unchanged, `null` clears the\nvalue, and a concrete array replaces the previous value. For a new\n`messageId`, omitted fields use client defaults. `content` is replaced as a\nwhole array; send `[]` or `null` to clear it.\n\nMessage updates and chunks are applied in the order they are received. When\nan `agent_thought` update includes `content`, that array replaces any\ncontent previously accumulated for the thought, including content from\nearlier chunks. Later chunks with the same `messageId` append to the current\ncontent.",
   }),
   Schema.Union([
     Schema.Struct({
@@ -6879,59 +5512,41 @@ export const SessionUpdate = Schema.Union([
       state: Schema.Literal("running"),
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
-    }).annotate({ description: "Foreground work is in progress." }),
+    }),
     Schema.Struct({
       sessionUpdate: Schema.Literal("state_update"),
       state: Schema.Literal("idle"),
       stopReason: Schema.optionalKey(
-        Schema.Union([StopReason, Schema.Null]).annotate({
-          description:
-            "Indicates why foreground work stopped.\n\nOptional. Omitted or `null` both mean the agent is not reporting a stop reason.\nAgents SHOULD include this when the idle transition ends foreground work.",
-        }),
+        Schema.Union([StopReason, Schema.Null]),
       ),
       usage: Schema.optionalKey(
-        Schema.Union([Usage, Schema.Null]).annotate({
-          description:
-            "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nToken usage for completed foreground work.\n\nOptional. Omitted or `null` both mean the agent is not reporting token\nusage for this state update.",
-        }),
+        Schema.Union([Usage, Schema.Null]),
       ),
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
-    }).annotate({ description: "The agent is ready to process a new prompt." }),
+    }),
     Schema.Struct({
       sessionUpdate: Schema.Literal("state_update"),
       state: Schema.Literal("requires_action"),
       _meta: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-            description:
-              "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-          }),
+          Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
           Schema.Null,
         ]),
       ),
-    }).annotate({ description: "Foreground work is blocked on user action." }),
+    }),
     Schema.StructWithRest(
       Schema.Struct({
         sessionUpdate: Schema.Literal("state_update"),
-        state: Schema.String.annotate({
-          description:
-            "Custom or future session state.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-        }).check(
+        state: Schema.String.check(
           Schema.isPattern(
             new RegExp("^(?!(?:\\x72unning|\\x69dle|\\x72equires_action)$)[\\s\\S]*$"),
           ).annotate({
@@ -6949,63 +5564,39 @@ export const SessionUpdate = Schema.Union([
   ]),
   Schema.Struct({
     sessionUpdate: Schema.Literal("tool_call_content_chunk"),
-    toolCallId: Schema.suspend((): Schema.Codec<ToolCallId> => ToolCallId).annotate({
-      description: "The ID of the tool call this content belongs to.",
-    }),
-    content: Schema.suspend((): Schema.Codec<ToolCallContent> => ToolCallContent).annotate({
-      description: "A single item of content produced by the tool call.",
-    }),
+    toolCallId: Schema.suspend((): Schema.Codec<ToolCallId> => ToolCallId),
+    content: Schema.suspend((): Schema.Codec<ToolCallContent> => ToolCallContent),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This field is chunk-scoped.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "A streamed item of tool-call content.\n\nTool-call content chunks append one [`ToolCallContent`] item to the current\ncontent for the matching [`ToolCallId`]. Agents can use\n[`ToolCallUpdate::content`] when they need to replace the whole content\ncollection instead.",
   }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("tool_call_update"),
-    toolCallId: Schema.suspend((): Schema.Codec<ToolCallId> => ToolCallId).annotate({
-      description: "Unique identifier for this tool call within the session.",
-    }),
+    toolCallId: Schema.suspend((): Schema.Codec<ToolCallId> => ToolCallId),
     name: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description:
-            "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nProgrammatic name of the tool being invoked.\n\nThis field is optional and has patch semantics. Omission means no\nchange, `null` clears the name, and a string replaces it. For a tool\ncall ID the client has not seen before, omission or `null` means that no\ntool name is available.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     title: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description: "Human-readable title describing what the tool is doing.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     kind: Schema.optionalKey(
-      Schema.Union([ToolKind, Schema.Null]).annotate({
-        description:
-          "The category of tool being invoked.\nHelps clients choose appropriate icons and UI treatment.",
-      }),
+      Schema.Union([ToolKind, Schema.Null]),
     ),
     status: Schema.optionalKey(
-      Schema.Union([ToolCallStatus, Schema.Null]).annotate({
-        description: "Current execution status of the tool call.",
-      }),
+      Schema.Union([ToolCallStatus, Schema.Null]),
     ),
     content: Schema.optionalKey(
       Schema.Union([
-        Schema.Array(ToolCallContent).annotate({
-          description: "Content produced by the tool call.",
-        }),
+        Schema.Array(ToolCallContent),
         Schema.Null,
       ]),
     ),
@@ -7032,145 +5623,95 @@ export const SessionUpdate = Schema.Union([
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Omitted means no metadata update; `null` is an\nexplicit clear signal. Implementations MUST NOT make assumptions about values at these keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "Represents an upsert for a tool call that the language model has requested.\n\nTool calls are actions that the agent executes on behalf of the language model,\nsuch as reading files, executing code, or fetching data from external sources.\n\nOnly [`ToolCallUpdate::tool_call_id`] is required. Other fields have patch semantics:\nomitted fields leave the existing tool call value unchanged, `null` clears or\nunsets the value, and concrete values replace the previous value. For\ncollection fields, concrete arrays replace the previous collection, and both\n`null` and `[]` clear the collection. When a client receives a tool call ID it\nhas not seen before, omitted fields use client defaults.\n\nSee protocol docs: [Tool Calls](https://agentclientprotocol.com/protocol/v2/draft/tool-calls)",
   }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("terminal_update"),
-    terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId).annotate({
-      description: "Unique identifier for this terminal within the session.",
-    }),
+    terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId),
     command: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({ description: "The command being run." }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     cwd: Schema.optionalKey(
-      Schema.Union([AbsolutePath, Schema.Null]).annotate({
-        description: "The absolute working directory of the command.",
-      }),
+      Schema.Union([AbsolutePath, Schema.Null]),
     ),
     output: Schema.optionalKey(
-      Schema.Union([TerminalOutput, Schema.Null]).annotate({
-        description: "An authoritative replacement snapshot of terminal output bytes.",
-      }),
+      Schema.Union([TerminalOutput, Schema.Null]),
     ),
     exitStatus: Schema.optionalKey(
-      Schema.Union([TerminalExitStatus, Schema.Null]).annotate({
-        description: "Exit information. A concrete object marks the terminal as exited.",
-      }),
+      Schema.Union([TerminalExitStatus, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Omitted means no metadata update; `null` is an\nexplicit clear signal. Implementations MUST NOT make assumptions about values at these keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "An upsert for the stored state of an agent-owned terminal.\n\nOnly [`TerminalUpdate::terminal_id`] is required. Other fields have patch\nsemantics: omitted fields leave the stored value unchanged, `null` clears\nit, and concrete values replace it. When the terminal ID is new, omitted\nfields start unknown.",
   }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("terminal_output_chunk"),
-    terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId).annotate({
-      description: "The terminal receiving these bytes.",
-    }),
+    terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId),
     data: Schema.String.annotate({
       description: "Independently base64-encoded terminal output bytes.",
       contentEncoding: "base64",
     }),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This field is chunk-scoped. Omitted and `null` are\nequivalent and mean no chunk metadata was provided.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "A chunk of bytes appended to an agent-owned terminal's output." }),
+  }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("plan_update"),
-    plan: Schema.suspend((): Schema.Codec<PlanUpdateContent> => PlanUpdateContent).annotate({
-      description: "The updated plan content.",
-    }),
+    plan: Schema.suspend((): Schema.Codec<PlanUpdateContent> => PlanUpdateContent),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "A content update for a plan identified by ID." }),
+  }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("plan_removed"),
-    planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId).annotate({
-      description: "The plan ID to remove.",
-    }),
+    planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nRemoval notice for a plan identified by ID.",
   }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("available_commands_update"),
-    availableCommands: Schema.Array(AvailableCommand).annotate({
-      description: "Commands the agent can execute.",
-    }),
+    availableCommands: Schema.Array(AvailableCommand),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Available commands are ready or have changed" }),
+  }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("config_option_update"),
-    configOptions: Schema.Array(SessionConfigOption).annotate({
-      description: "The full set of configuration options and their current values.",
-    }),
+    configOptions: Schema.Array(SessionConfigOption),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Session configuration options have been updated." }),
+  }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("session_info_update"),
     title: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description: "Human-readable title for the session. Set to null to clear.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
@@ -7185,16 +5726,10 @@ export const SessionUpdate = Schema.Union([
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Omitted means no metadata update; `null` is an\nexplicit clear signal. Implementations MUST NOT make assumptions about values at these keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "Update to session metadata. All fields are optional to support partial updates.\n\nAgents send this notification to update session information like title or custom metadata.\nThis allows clients to display dynamic session names and track session state changes.\n\nOmitted fields leave the existing session info unchanged. `null` clears the\ncorresponding value.",
   }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("usage_update"),
@@ -7216,82 +5751,52 @@ export const SessionUpdate = Schema.Union([
         }),
       ),
     cost: Schema.optionalKey(
-      Schema.Union([Cost, Schema.Null]).annotate({
-        description: "Cumulative session cost (optional).",
-      }),
+      Schema.Union([Cost, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Context window and cost update for a session." }),
+  }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("compaction_update"),
-    compactionId: Schema.suspend((): Schema.Codec<CompactionId> => CompactionId).annotate({
-      description: "The Agent-owned ID of this compaction, unique within the session.",
-    }),
-    status: Schema.suspend((): Schema.Codec<CompactionStatus> => CompactionStatus).annotate({
-      description: "Current lifecycle status.",
-    }),
+    compactionId: Schema.suspend((): Schema.Codec<CompactionId> => CompactionId),
+    status: Schema.suspend((): Schema.Codec<CompactionStatus> => CompactionStatus),
     summary: Schema.optionalKey(
       Schema.Union([
-        Schema.Array(ContentBlock).annotate({
-          description: "Complete replacement user-displayable summary retained by the compaction.",
-        }),
+        Schema.Array(ContentBlock),
         Schema.Null,
       ]),
     ),
     error: Schema.optionalKey(
       Schema.Union([
-        Schema.String.annotate({
-          description: "Human-readable description of why the compaction failed.",
-        }),
+        Schema.String,
         Schema.Null,
       ]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description: "Extensible metadata patch for this compaction.",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nA context compaction upsert. The first update fixes the compaction's\ntimeline position. Later updates with the same ID patch that entity in place.\n\n`summary`, `error`, and `_meta` have patch semantics: omission leaves the\nstored value unchanged, `null` clears it, and a concrete value replaces it.\n`summary: []` also clears the retained summary. A non-empty summary is only\nvalid with `completed`; `error` is only valid with `failed`.",
   }),
   Schema.Struct({
     sessionUpdate: Schema.Literal("compaction_summary_chunk"),
-    compactionId: Schema.suspend((): Schema.Codec<CompactionId> => CompactionId).annotate({
-      description: "ID of the compaction whose summary receives this content.",
-    }),
-    content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock).annotate({
-      description: "One content block to append.",
-    }),
+    compactionId: Schema.suspend((): Schema.Codec<CompactionId> => CompactionId),
+    content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description: "Metadata scoped to this chunk. Omission and `null` both mean absent.",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({
-    description:
-      "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nA content block appended to the retained summary of an in-progress\ncompaction. Agents send chunks only after an `in_progress` update and before\nthe terminal update for the same ID.",
   }),
   Schema.StructWithRest(
     Schema.Struct({
-      sessionUpdate: Schema.String.annotate({
-        description:
-          "Custom or future session update type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      sessionUpdate: Schema.String.check(
         Schema.isPattern(
           new RegExp(
             "^(?!(?:\\x75ser_message_chunk|\\x75ser_message|\\x61gent_message_chunk|\\x61gent_message|\\x61gent_thought_chunk|\\x61gent_thought|\\x73tate_update|\\x74ool_call_content_chunk|\\x74ool_call_update|\\x74erminal_update|\\x74erminal_output_chunk|\\x70lan_update|\\x61vailable_commands_update|\\x63onfig_option_update|\\x73ession_info_update|\\x70lan_removed|\\x75sage_update|\\x63ompaction_update|\\x63ompaction_summary_chunk)$)[\\s\\S]*$",
@@ -7320,21 +5825,13 @@ export type NewSessionResponse = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const NewSessionResponse = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description:
-      "Unique identifier for the created session.\n\nUsed in all subsequent requests for this conversation.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   configOptions: Schema.optionalKey(
-    Schema.Array(SessionConfigOption).annotate({
-      description: "Initial session configuration options.",
-    }),
+    Schema.Array(SessionConfigOption),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -7350,20 +5847,13 @@ export type ForkSessionResponse = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ForkSessionResponse = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "Unique identifier for the newly created forked session.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   configOptions: Schema.optionalKey(
-    Schema.Array(SessionConfigOption).annotate({
-      description: "Initial session configuration options.",
-    }),
+    Schema.Array(SessionConfigOption),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -7379,16 +5869,11 @@ export type ResumeSessionResponse = {
 };
 export const ResumeSessionResponse = Schema.Struct({
   configOptions: Schema.optionalKey(
-    Schema.Array(SessionConfigOption).annotate({
-      description: "Initial session configuration options.",
-    }),
+    Schema.Array(SessionConfigOption),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -7402,15 +5887,10 @@ export type SetSessionConfigOptionResponse = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const SetSessionConfigOptionResponse = Schema.Struct({
-  configOptions: Schema.Array(SessionConfigOption).annotate({
-    description: "The full set of configuration options and their current values.",
-  }),
+  configOptions: Schema.Array(SessionConfigOption),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -7427,13 +5907,8 @@ export type InitializeResponse = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const InitializeResponse = Schema.Struct({
-  protocolVersion: Schema.suspend((): Schema.Codec<ProtocolVersion> => ProtocolVersion).annotate({
-    description:
-      "The protocol version the client specified if supported by the agent,\nor the latest protocol version supported by the agent.\n\nThe client should disconnect, if it doesn't support this version.",
-  }),
-  info: Schema.suspend((): Schema.Codec<Implementation> => Implementation).annotate({
-    description: "Information about the implementation sending this initialize response.",
-  }),
+  protocolVersion: Schema.suspend((): Schema.Codec<ProtocolVersion> => ProtocolVersion),
+  info: Schema.suspend((): Schema.Codec<Implementation> => Implementation),
   capabilities: Schema.optionalKey(
     Schema.suspend((): Schema.Codec<AgentCapabilities> => AgentCapabilities).annotate({
       description: "Capabilities supported by the agent.",
@@ -7441,17 +5916,11 @@ export const InitializeResponse = Schema.Struct({
     }),
   ),
   authMethods: Schema.optionalKey(
-    Schema.Array(AuthMethod).annotate({
-      description:
-        "Authentication methods supported by the agent.\n\nOptional. Omitted or empty means the agent does not advertise the\nauthentication method surface. Supplying one or more valid methods means\nthe agent MUST support both `auth/login` and `auth/logout`.",
-    }),
+    Schema.Array(AuthMethod),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -7475,45 +5944,28 @@ export type RequestPermissionSubject =
 export const RequestPermissionSubject = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("tool_call"),
-    toolCall: Schema.suspend((): Schema.Codec<ToolCallUpdate> => ToolCallUpdate).annotate({
-      description: "Details about the tool call requiring permission.",
-    }),
-  }).annotate({ description: "Permission request details for a tool call." }),
+    toolCall: Schema.suspend((): Schema.Codec<ToolCallUpdate> => ToolCallUpdate),
+  }),
   Schema.Struct({
     type: Schema.Literal("command"),
-    command: Schema.String.annotate({
-      description: "The command that would be run if permission is granted.",
-    }),
-    cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-      description: "The absolute working directory for the command.",
-    }),
+    command: Schema.String,
+    cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
     toolCallId: Schema.optionalKey(
-      Schema.Union([ToolCallId, Schema.Null]).annotate({
-        description: "The associated tool call, when known. Omitted and `null` are equivalent.",
-      }),
+      Schema.Union([ToolCallId, Schema.Null]),
     ),
     terminalId: Schema.optionalKey(
-      Schema.Union([TerminalId, Schema.Null]).annotate({
-        description:
-          "The associated terminal, when already known. Omitted and `null` are equivalent.",
-      }),
+      Schema.Union([TerminalId, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. Omitted and `null` are equivalent and mean no subject metadata was provided.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Permission request details for a command." }),
+  }),
   Schema.StructWithRest(
     Schema.Struct({
-      type: Schema.String.annotate({
-        description:
-          "Custom or future permission subject type.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      type: Schema.String.check(
         Schema.isPattern(new RegExp("^(?!(?:\\x74ool_call|\\x63ommand)$)[\\s\\S]*$")).annotate({
           expected: "a string matching the RegExp ^(?!(?:\\x74ool_call|\\x63ommand)$)[\\s\\S]*$",
         }),
@@ -7536,18 +5988,11 @@ export type UpdateSessionNotification = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const UpdateSessionNotification = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The ID of the session this update pertains to.",
-  }),
-  update: Schema.suspend((): Schema.Codec<SessionUpdate> => SessionUpdate).annotate({
-    description: "The actual update content.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+  update: Schema.suspend((): Schema.Codec<SessionUpdate> => SessionUpdate),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -7566,40 +6011,23 @@ export type RequestPermissionRequest = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const RequestPermissionRequest = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The session ID for this request.",
-  }),
-  title: Schema.String.annotate({
-    description:
-      "Human-readable title for the permission prompt.\n\nThis title is specific to the permission prompt and does not update any\nsubject's displayed title.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+  title: Schema.String,
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Optional human-readable explanation of why permission is needed.\n\nThis text is specific to the permission prompt and does not update any\nsubject's displayed content. Omitted or `null` both mean no separate\npermission description was provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   subject: Schema.optionalKey(
-    Schema.Union([RequestPermissionSubject, Schema.Null]).annotate({
-      description:
-        "Optional structured context about the operation requiring permission.\n\nOmitted or `null` both mean no structured subject was provided.",
-    }),
+    Schema.Union([RequestPermissionSubject, Schema.Null]),
   ),
   options: Schema.Array(PermissionOption)
-    .annotate({
-      description:
-        "Available permission options for the user to choose from.\nMust contain at least one option.",
-    })
+    
     .check(Schema.isMinLength(1).annotate({ expected: "a value with a length of at least 1" })),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -7615,29 +6043,19 @@ export type AgentMessage = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const AgentMessage = Schema.Struct({
-  messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId).annotate({
-    description: "A unique identifier for the message.",
-  }),
+  messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId),
   content: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(ContentBlock).annotate({
-        description: "Complete replacement content for this message.",
-      }),
+      Schema.Array(ContentBlock),
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. Omitted means no metadata update; `null` is an explicit clear signal.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "An agent message upsert.\n\nOnly [`AgentMessage::message_id`] is required. `content` has patch semantics:\nan omitted field leaves existing message content unchanged, `null` clears the\nvalue, and a concrete array replaces the previous value. For a new\n`messageId`, omitted fields use client defaults. `content` is replaced as a\nwhole array; send `[]` or `null` to clear it.\n\nMessage updates and chunks are applied in the order they are received. When\nan `agent_message` update includes `content`, that array replaces any\ncontent previously accumulated for the message, including content from\nearlier chunks. Later chunks with the same `messageId` append to the current\ncontent.",
 });
 
 export type AgentNotification = {
@@ -7650,7 +6068,7 @@ export type AgentNotification = {
     | null;
 };
 export const AgentNotification = Schema.Struct({
-  method: Schema.String.annotate({ description: "The notification method name." }),
+  method: Schema.String,
   params: Schema.optionalKey(
     Schema.Union([
       Schema.Union([
@@ -7680,14 +6098,11 @@ export const AgentNotification = Schema.Struct({
           description:
             "Handles extension notifications from the agent.\n\nAllows the Agent to send an arbitrary notification that is not part of the ACP spec.\nExtension notifications provide a way to send one-way messages for custom functionality\nwhile maintaining protocol compatibility.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
         }),
-      ]).annotate({
-        description:
-          "All possible notifications that an agent can send to a client.\n\nThis enum is used internally for routing RPC notifications. You typically won't need\nto use this directly.\n\nNotifications do not expect a response.",
-      }),
+      ]),
       Schema.Null,
-    ]).annotate({ description: "Method-specific notification parameters." }),
+    ]),
   ),
-}).annotate({ description: "A JSON-RPC notification object." });
+});
 
 export type AgentRequest = {
   readonly id: RequestId;
@@ -7702,10 +6117,8 @@ export type AgentRequest = {
     | null;
 };
 export const AgentRequest = Schema.Struct({
-  id: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-    description: "The request id used to correlate the matching response.",
-  }),
-  method: Schema.String.annotate({ description: "The method name to invoke." }),
+  id: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
+  method: Schema.String,
   params: Schema.optionalKey(
     Schema.Union([
       Schema.Union([
@@ -7743,14 +6156,11 @@ export const AgentRequest = Schema.Struct({
           description:
             "Handles extension method requests from the agent.\n\nAllows the Agent to send an arbitrary request that is not part of the ACP spec.\nExtension methods provide a way to add custom functionality while maintaining\nprotocol compatibility.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
         }),
-      ]).annotate({
-        description:
-          "All possible requests that an agent can send to a client.\n\nThis enum is used internally for routing RPC requests. You typically won't need\nto use this directly.\n\nThis enum encompasses all method calls from agent to client.",
-      }),
+      ]),
       Schema.Null,
-    ]).annotate({ description: "Method-specific request parameters." }),
+    ]),
   ),
-}).annotate({ description: "A JSON-RPC request object." });
+});
 
 export type AgentResponse =
   | {
@@ -7779,9 +6189,7 @@ export type AgentResponse =
   | { readonly id: RequestId; readonly error: Error };
 export const AgentResponse = Schema.Union([
   Schema.Struct({
-    id: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-      description: "The id of the request this response answers.",
-    }),
+    id: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
     result: Schema.Union([
       Schema.suspend((): Schema.Codec<InitializeResponse> => InitializeResponse).annotate({
         title: "InitializeResponse",
@@ -7864,17 +6272,13 @@ export const AgentResponse = Schema.Union([
         title: "MessageMcpResponse",
         description: "Successful result returned by an MCP-over-ACP `mcp/message` request.",
       }),
-    ]).annotate({ description: "Method-specific response data." }),
+    ]),
   }).annotate({ title: "Result", description: "A successful JSON-RPC response." }),
   Schema.Struct({
-    id: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-      description: "The id of the request this response answers.",
-    }),
-    error: Schema.suspend((): Schema.Codec<Error> => Error).annotate({
-      description: "Method-specific error data.",
-    }),
+    id: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
+    error: Schema.suspend((): Schema.Codec<Error> => Error),
   }).annotate({ title: "Error", description: "A failed JSON-RPC response." }),
-]).annotate({ description: "A JSON-RPC response object." });
+]);
 
 export type AgentThought = {
   readonly messageId: MessageId;
@@ -7882,29 +6286,19 @@ export type AgentThought = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const AgentThought = Schema.Struct({
-  messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId).annotate({
-    description: "A unique identifier for the thought message.",
-  }),
+  messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId),
   content: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(ContentBlock).annotate({
-        description: "Complete replacement content for this thought message.",
-      }),
+      Schema.Array(ContentBlock),
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. Omitted means no metadata update; `null` is an explicit clear signal.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "An agent thought or reasoning message upsert.\n\nOnly [`AgentThought::message_id`] is required. `content` has patch semantics:\nan omitted field leaves existing thought content unchanged, `null` clears the\nvalue, and a concrete array replaces the previous value. For a new\n`messageId`, omitted fields use client defaults. `content` is replaced as a\nwhole array; send `[]` or `null` to clear it.\n\nMessage updates and chunks are applied in the order they are received. When\nan `agent_thought` update includes `content`, that array replaces any\ncontent previously accumulated for the thought, including content from\nearlier chunks. Later chunks with the same `messageId` append to the current\ncontent.",
 });
 
 export type AudioContent = {
@@ -7918,25 +6312,17 @@ export const AudioContent = Schema.Struct({
     description: "Base64-encoded media payload.",
     contentEncoding: "base64",
   }),
-  mimeType: Schema.suspend((): Schema.Codec<MediaType> => MediaType).annotate({
-    description: "MIME type describing the encoded media payload.",
-  }),
+  mimeType: Schema.suspend((): Schema.Codec<MediaType> => MediaType),
   annotations: Schema.optionalKey(
-    Schema.Union([Annotations, Schema.Null]).annotate({
-      description:
-        "Optional annotations that help clients decide how to display or route this content.",
-    }),
+    Schema.Union([Annotations, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Audio provided to or from an LLM." });
+});
 
 export type AuthMethodAgent = {
   readonly methodId: AuthMethodId;
@@ -7945,33 +6331,20 @@ export type AuthMethodAgent = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const AuthMethodAgent = Schema.Struct({
-  methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId).annotate({
-    description: "Unique identifier for this authentication method.",
-  }),
-  name: Schema.String.annotate({
-    description: "Human-readable name of the authentication method.",
-  }),
+  methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId),
+  name: Schema.String,
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Optional description providing more details about this authentication method.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "Agent handles authentication itself through `auth/login`.\n\nThe `type` discriminator value is `agent`.",
 });
 
 export type AuthMethodTerminal = {
@@ -7983,45 +6356,26 @@ export type AuthMethodTerminal = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const AuthMethodTerminal = Schema.Struct({
-  methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId).annotate({
-    description: "Unique identifier for this authentication method.",
-  }),
-  name: Schema.String.annotate({
-    description: "Human-readable name of the authentication method.",
-  }),
+  methodId: Schema.suspend((): Schema.Codec<AuthMethodId> => AuthMethodId),
+  name: Schema.String,
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Optional description providing more details about this authentication method.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   args: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description:
-        "Additional arguments to append to the configured agent invocation for terminal auth.",
-    }),
+    Schema.Array(Schema.String),
   ),
   env: Schema.optionalKey(
-    Schema.Array(EnvVariable).annotate({
-      description:
-        "Additional environment variables to set on the configured agent invocation for terminal auth.\nNames MUST be unique. These values override same-named variables in the\nbase launch configuration.",
-    }),
+    Schema.Array(EnvVariable),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "Terminal-based authentication method.\n\nThe client runs the configured agent program as a separate interactive\nprocess for the user to authenticate via a TUI. Agents MUST advertise this\nmethod only when the client enabled its terminal authentication capability.\nA zero exit status signals success; any other termination signals failure.\nThe client MUST NOT pass this method to `auth/login`.",
 });
 
 export type AvailableCommandsUpdate = {
@@ -8029,19 +6383,14 @@ export type AvailableCommandsUpdate = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const AvailableCommandsUpdate = Schema.Struct({
-  availableCommands: Schema.Array(AvailableCommand).annotate({
-    description: "Commands the agent can execute.",
-  }),
+  availableCommands: Schema.Array(AvailableCommand),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Available commands are ready or have changed" });
+});
 
 export type BooleanPropertySchema = {
   readonly title?: string | null;
@@ -8052,41 +6401,29 @@ export type BooleanPropertySchema = {
 export const BooleanPropertySchema = Schema.Struct({
   title: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Optional title for the property.\n\nOptional. Omitted and `null` are equivalent and mean no title is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Human-readable description.\n\nOptional. Omitted and `null` are equivalent and mean no description is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   default: Schema.optionalKey(
     Schema.Union([
-      Schema.Boolean.annotate({
-        description:
-          "Default value.\n\nOptional. Omitted and `null` are equivalent and mean no default value is provided.",
-      }),
+      Schema.Boolean,
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Schema for boolean properties in an elicitation form." });
+});
 
 export type ClientNotification = {
   readonly method: string;
@@ -8104,7 +6441,7 @@ export type ClientNotification = {
     | null;
 };
 export const ClientNotification = Schema.Struct({
-  method: Schema.String.annotate({ description: "The notification method name." }),
+  method: Schema.String,
   params: Schema.optionalKey(
     Schema.Union([
       Schema.Union([
@@ -8166,14 +6503,11 @@ export const ClientNotification = Schema.Struct({
           description:
             "Handles extension notifications from the client.\n\nExtension notifications provide a way to send one-way messages for custom functionality\nwhile maintaining protocol compatibility.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
         }),
-      ]).annotate({
-        description:
-          "All possible notifications that a client can send to an agent.\n\nThis enum is used internally for routing RPC notifications. You typically won't need\nto use this directly.\n\nNotifications do not expect a response.",
-      }),
+      ]),
       Schema.Null,
-    ]).annotate({ description: "Method-specific notification parameters." }),
+    ]),
   ),
-}).annotate({ description: "A JSON-RPC notification object." });
+});
 
 export type ClientRequest = {
   readonly id: RequestId;
@@ -8201,10 +6535,8 @@ export type ClientRequest = {
     | null;
 };
 export const ClientRequest = Schema.Struct({
-  id: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-    description: "The request id used to correlate the matching response.",
-  }),
-  method: Schema.String.annotate({ description: "The method name to invoke." }),
+  id: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
+  method: Schema.String,
   params: Schema.optionalKey(
     Schema.Union([
       Schema.Union([
@@ -8306,14 +6638,11 @@ export const ClientRequest = Schema.Struct({
           description:
             "Handles extension method requests from the client.\n\nExtension methods provide a way to add custom functionality while maintaining\nprotocol compatibility.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
         }),
-      ]).annotate({
-        description:
-          "All possible requests that a client can send to an agent.\n\nThis enum is used internally for routing RPC requests. You typically won't need\nto use this directly.\n\nThis enum encompasses all method calls from client to agent.",
-      }),
+      ]),
       Schema.Null,
-    ]).annotate({ description: "Method-specific request parameters." }),
+    ]),
   ),
-}).annotate({ description: "A JSON-RPC request object." });
+});
 
 export type ClientResponse =
   | {
@@ -8329,9 +6658,7 @@ export type ClientResponse =
   | { readonly id: RequestId; readonly error: Error };
 export const ClientResponse = Schema.Union([
   Schema.Struct({
-    id: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-      description: "The id of the request this response answers.",
-    }),
+    id: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
     result: Schema.Union([
       Schema.suspend(
         (): Schema.Codec<RequestPermissionResponse> => RequestPermissionResponse,
@@ -8362,17 +6689,13 @@ export const ClientResponse = Schema.Union([
         description:
           "Successful result returned by an extension method outside the core ACP method set.",
       }),
-    ]).annotate({ description: "Method-specific response data." }),
+    ]),
   }).annotate({ title: "Result", description: "A successful JSON-RPC response." }),
   Schema.Struct({
-    id: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-      description: "The id of the request this response answers.",
-    }),
-    error: Schema.suspend((): Schema.Codec<Error> => Error).annotate({
-      description: "Method-specific error data.",
-    }),
+    id: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
+    error: Schema.suspend((): Schema.Codec<Error> => Error),
   }).annotate({ title: "Error", description: "A failed JSON-RPC response." }),
-]).annotate({ description: "A JSON-RPC response object." });
+]);
 
 export type CommandPermissionSubject = {
   readonly command: string;
@@ -8382,33 +6705,21 @@ export type CommandPermissionSubject = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const CommandPermissionSubject = Schema.Struct({
-  command: Schema.String.annotate({
-    description: "The command that would be run if permission is granted.",
-  }),
-  cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-    description: "The absolute working directory for the command.",
-  }),
+  command: Schema.String,
+  cwd: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
   toolCallId: Schema.optionalKey(
-    Schema.Union([ToolCallId, Schema.Null]).annotate({
-      description: "The associated tool call, when known. Omitted and `null` are equivalent.",
-    }),
+    Schema.Union([ToolCallId, Schema.Null]),
   ),
   terminalId: Schema.optionalKey(
-    Schema.Union([TerminalId, Schema.Null]).annotate({
-      description:
-        "The associated terminal, when already known. Omitted and `null` are equivalent.",
-    }),
+    Schema.Union([TerminalId, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. Omitted and `null` are equivalent and mean no subject metadata was provided.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Permission request details for a command." });
+});
 
 export type CompactionSummaryChunk = {
   readonly compactionId: CompactionId;
@@ -8416,23 +6727,14 @@ export type CompactionSummaryChunk = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const CompactionSummaryChunk = Schema.Struct({
-  compactionId: Schema.suspend((): Schema.Codec<CompactionId> => CompactionId).annotate({
-    description: "ID of the compaction whose summary receives this content.",
-  }),
-  content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock).annotate({
-    description: "One content block to append.",
-  }),
+  compactionId: Schema.suspend((): Schema.Codec<CompactionId> => CompactionId),
+  content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description: "Metadata scoped to this chunk. Omission and `null` both mean absent.",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nA content block appended to the retained summary of an in-progress\ncompaction. Agents send chunks only after an `in_progress` update and before\nthe terminal update for the same ID.",
 });
 
 export type CompactionUpdate = {
@@ -8443,39 +6745,26 @@ export type CompactionUpdate = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const CompactionUpdate = Schema.Struct({
-  compactionId: Schema.suspend((): Schema.Codec<CompactionId> => CompactionId).annotate({
-    description: "The Agent-owned ID of this compaction, unique within the session.",
-  }),
-  status: Schema.suspend((): Schema.Codec<CompactionStatus> => CompactionStatus).annotate({
-    description: "Current lifecycle status.",
-  }),
+  compactionId: Schema.suspend((): Schema.Codec<CompactionId> => CompactionId),
+  status: Schema.suspend((): Schema.Codec<CompactionStatus> => CompactionStatus),
   summary: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(ContentBlock).annotate({
-        description: "Complete replacement user-displayable summary retained by the compaction.",
-      }),
+      Schema.Array(ContentBlock),
       Schema.Null,
     ]),
   ),
   error: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description: "Human-readable description of why the compaction failed.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description: "Extensible metadata patch for this compaction.",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nA context compaction upsert. The first update fixes the compaction's\ntimeline position. Later updates with the same ID patch that entity in place.\n\n`summary`, `error`, and `_meta` have patch semantics: omission leaves the\nstored value unchanged, `null` clears it, and a concrete value replaces it.\n`summary: []` also clears the retained summary. A non-empty summary is only\nvalid with `completed`; `error` is only valid with `failed`.",
 });
 
 export type ConfigOptionUpdate = {
@@ -8483,38 +6772,28 @@ export type ConfigOptionUpdate = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ConfigOptionUpdate = Schema.Struct({
-  configOptions: Schema.Array(SessionConfigOption).annotate({
-    description: "The full set of configuration options and their current values.",
-  }),
+  configOptions: Schema.Array(SessionConfigOption),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Session configuration options have been updated." });
+});
 
 export type Content = {
   readonly content: ContentBlock;
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const Content = Schema.Struct({
-  content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock).annotate({
-    description: "The actual content block.",
-  }),
+  content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Standard content block (text, images, resources)." });
+});
 
 export type ContentChunk = {
   readonly messageId: MessageId;
@@ -8522,23 +6801,15 @@ export type ContentChunk = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ContentChunk = Schema.Struct({
-  messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId).annotate({
-    description:
-      "A unique identifier for the message this chunk belongs to.\n\nAll chunks belonging to the same message share the same `messageId`.\nA change in `messageId` indicates a new message has started.",
-  }),
-  content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock).annotate({
-    description: "A single item of content",
-  }),
+  messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId),
+  content: Schema.suspend((): Schema.Codec<ContentBlock> => ContentBlock),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This field is chunk-scoped.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "A streamed item of message content." });
+});
 
 export type Diff = {
   readonly changes: ReadonlyArray<DiffChange>;
@@ -8546,46 +6817,28 @@ export type Diff = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const Diff = Schema.Struct({
-  changes: Schema.Array(DiffChange).annotate({
-    description:
-      "Structured file changes described by this diff.\n\nClients can use this field without parsing patch text to determine affected paths.",
-  }),
+  changes: Schema.Array(DiffChange),
   patch: Schema.optionalKey(
-    Schema.Union([DiffPatch, Schema.Null]).annotate({
-      description:
-        "Renderable patch text for some or all of the structured changes.\n\nAgents SHOULD provide patch text whenever feasible. Omitted or `null`\nmeans no renderable patch text was provided.",
-    }),
+    Schema.Union([DiffPatch, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "File changes produced by a tool call.\n\n`changes` is authoritative for affected absolute paths and operations.\n`patch` optionally carries renderable text for some or all of those changes\nand MUST be consistent with `changes`. Agents SHOULD provide `patch` whenever\nfeasible. Clients MUST handle diffs where `patch` is omitted or `null`.\n\nSee protocol docs: [Content](https://agentclientprotocol.com/protocol/v2/draft/tool-calls#content)",
 });
 
 export type DiffPathChange = { readonly path: AbsolutePath };
 export const DiffPathChange = Schema.Struct({
-  path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-    description: "Absolute path for the operation.",
-  }),
-}).annotate({ description: "Operation metadata for add, delete, and modify changes." });
+  path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
+});
 
 export type DiffPathPairChange = { readonly oldPath: AbsolutePath; readonly path: AbsolutePath };
 export const DiffPathPairChange = Schema.Struct({
-  oldPath: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-    description: "Absolute path before the operation.",
-  }),
-  path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-    description: "Absolute path after the operation.",
-  }),
-}).annotate({ description: "Operation metadata for move and copy changes." });
+  oldPath: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
+  path: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
+});
 
 export type ElicitationAcceptAction = {
   readonly content?: { readonly [x: string]: ElicitationContentValue } | null;
@@ -8593,14 +6846,11 @@ export type ElicitationAcceptAction = {
 export const ElicitationAcceptAction = Schema.Struct({
   content: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, ElicitationContentValue).annotate({
-        description:
-          "The user-provided content, if any, as an object matching the requested schema.",
-      }),
+      Schema.Record(Schema.String, ElicitationContentValue),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "The user accepted the elicitation and provided content." });
+});
 
 export type ElicitationFormMode =
   | {
@@ -8613,41 +6863,23 @@ export const ElicitationFormMode = Schema.Union([
   Schema.Struct({
     requestedSchema: Schema.suspend(
       (): Schema.Codec<ElicitationSchema> => ElicitationSchema,
-    ).annotate({ description: "A JSON Schema describing the form fields to present to the user." }),
-    sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-      description: "The session this elicitation is tied to.",
-    }),
-    toolCallId: Schema.optionalKey(
-      Schema.Union([ToolCallId, Schema.Null]).annotate({
-        description:
-          "Optional tool call within the session.\n\nOptional. Omitted and `null` are equivalent and mean the elicitation is scoped to the\nsession without a specific tool call.",
-      }),
     ),
-  }).annotate({
-    description:
-      "Session-scoped elicitation, optionally tied to a specific tool call.\n\nWhen `tool_call_id` is set, the elicitation is tied to a specific tool call.\nThis is useful when an agent receives an elicitation from an MCP server\nduring a tool call and needs to redirect it to the user.",
+    sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
+    toolCallId: Schema.optionalKey(
+      Schema.Union([ToolCallId, Schema.Null]),
+    ),
   }),
   Schema.Struct({
     requestedSchema: Schema.suspend(
       (): Schema.Codec<ElicitationSchema> => ElicitationSchema,
-    ).annotate({ description: "A JSON Schema describing the form fields to present to the user." }),
-    requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-      description: "The request this elicitation is tied to.",
-    }),
-  }).annotate({
-    description:
-      "Request-scoped elicitation, tied to a specific JSON-RPC request outside of a session\n(e.g., during auth/configuration phases before any session is started).",
+    ),
+    requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
   }),
 ]);
 
 export type ElicitationRequestScope = { readonly requestId: RequestId };
 export const ElicitationRequestScope = Schema.Struct({
-  requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-    description: "The request this elicitation is tied to.",
-  }),
-}).annotate({
-  description:
-    "Request-scoped elicitation, tied to a specific JSON-RPC request outside of a session\n(e.g., during auth/configuration phases before any session is started).",
+  requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
 });
 
 export type ElicitationSessionScope = {
@@ -8655,18 +6887,10 @@ export type ElicitationSessionScope = {
   readonly toolCallId?: ToolCallId | null;
 };
 export const ElicitationSessionScope = Schema.Struct({
-  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-    description: "The session this elicitation is tied to.",
-  }),
+  sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
   toolCallId: Schema.optionalKey(
-    Schema.Union([ToolCallId, Schema.Null]).annotate({
-      description:
-        "Optional tool call within the session.\n\nOptional. Omitted and `null` are equivalent and mean the elicitation is scoped to the\nsession without a specific tool call.",
-    }),
+    Schema.Union([ToolCallId, Schema.Null]),
   ),
-}).annotate({
-  description:
-    "Session-scoped elicitation, optionally tied to a specific tool call.\n\nWhen `tool_call_id` is set, the elicitation is tied to a specific tool call.\nThis is useful when an agent receives an elicitation from an MCP server\nduring a tool call and needs to redirect it to the user.",
 });
 
 export type ElicitationUrlMode =
@@ -8679,34 +6903,17 @@ export type ElicitationUrlMode =
   | { readonly elicitationId: ElicitationId; readonly url: string; readonly requestId: RequestId };
 export const ElicitationUrlMode = Schema.Union([
   Schema.Struct({
-    elicitationId: Schema.suspend((): Schema.Codec<ElicitationId> => ElicitationId).annotate({
-      description: "The unique identifier for this elicitation.",
-    }),
+    elicitationId: Schema.suspend((): Schema.Codec<ElicitationId> => ElicitationId),
     url: Schema.String.annotate({ description: "The URL to direct the user to.", format: "uri" }),
-    sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId).annotate({
-      description: "The session this elicitation is tied to.",
-    }),
+    sessionId: Schema.suspend((): Schema.Codec<SessionId> => SessionId),
     toolCallId: Schema.optionalKey(
-      Schema.Union([ToolCallId, Schema.Null]).annotate({
-        description:
-          "Optional tool call within the session.\n\nOptional. Omitted and `null` are equivalent and mean the elicitation is scoped to the\nsession without a specific tool call.",
-      }),
+      Schema.Union([ToolCallId, Schema.Null]),
     ),
-  }).annotate({
-    description:
-      "Session-scoped elicitation, optionally tied to a specific tool call.\n\nWhen `tool_call_id` is set, the elicitation is tied to a specific tool call.\nThis is useful when an agent receives an elicitation from an MCP server\nduring a tool call and needs to redirect it to the user.",
   }),
   Schema.Struct({
-    elicitationId: Schema.suspend((): Schema.Codec<ElicitationId> => ElicitationId).annotate({
-      description: "The unique identifier for this elicitation.",
-    }),
+    elicitationId: Schema.suspend((): Schema.Codec<ElicitationId> => ElicitationId),
     url: Schema.String.annotate({ description: "The URL to direct the user to.", format: "uri" }),
-    requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId).annotate({
-      description: "The request this elicitation is tied to.",
-    }),
-  }).annotate({
-    description:
-      "Request-scoped elicitation, tied to a specific JSON-RPC request outside of a session\n(e.g., during auth/configuration phases before any session is started).",
+    requestId: Schema.suspend((): Schema.Codec<RequestId> => RequestId),
   }),
 ]);
 
@@ -8718,24 +6925,16 @@ export type EmbeddedResource = {
 export const EmbeddedResource = Schema.Struct({
   resource: Schema.suspend(
     (): Schema.Codec<EmbeddedResourceResource> => EmbeddedResourceResource,
-  ).annotate({ description: "Embedded resource payload, either text or binary data." }),
+  ),
   annotations: Schema.optionalKey(
-    Schema.Union([Annotations, Schema.Null]).annotate({
-      description:
-        "Optional annotations that help clients decide how to display or route this content.",
-    }),
+    Schema.Union([Annotations, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description: "The contents of a resource, embedded into a prompt or tool call result.",
 });
 
 export type IdleStateUpdate = {
@@ -8745,27 +6944,18 @@ export type IdleStateUpdate = {
 };
 export const IdleStateUpdate = Schema.Struct({
   stopReason: Schema.optionalKey(
-    Schema.Union([StopReason, Schema.Null]).annotate({
-      description:
-        "Indicates why foreground work stopped.\n\nOptional. Omitted or `null` both mean the agent is not reporting a stop reason.\nAgents SHOULD include this when the idle transition ends foreground work.",
-    }),
+    Schema.Union([StopReason, Schema.Null]),
   ),
   usage: Schema.optionalKey(
-    Schema.Union([Usage, Schema.Null]).annotate({
-      description:
-        "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nToken usage for completed foreground work.\n\nOptional. Omitted or `null` both mean the agent is not reporting token\nusage for this state update.",
-    }),
+    Schema.Union([Usage, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "The agent is ready to process a new prompt." });
+});
 
 export type ImageContent = {
   readonly data: string;
@@ -8779,9 +6969,7 @@ export const ImageContent = Schema.Struct({
     description: "Base64-encoded media payload.",
     contentEncoding: "base64",
   }),
-  mimeType: Schema.suspend((): Schema.Codec<MediaType> => MediaType).annotate({
-    description: "MIME type describing the encoded media payload.",
-  }),
+  mimeType: Schema.suspend((): Schema.Codec<MediaType> => MediaType),
   uri: Schema.optionalKey(
     Schema.Union([
       Schema.String.annotate({
@@ -8792,21 +6980,15 @@ export const ImageContent = Schema.Struct({
     ]),
   ),
   annotations: Schema.optionalKey(
-    Schema.Union([Annotations, Schema.Null]).annotate({
-      description:
-        "Optional annotations that help clients decide how to display or route this content.",
-    }),
+    Schema.Union([Annotations, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "An image provided to or from an LLM." });
+});
 
 export type IntegerPropertySchema = {
   readonly title?: string | null;
@@ -8819,19 +7001,13 @@ export type IntegerPropertySchema = {
 export const IntegerPropertySchema = Schema.Struct({
   title: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Optional title for the property.\n\nOptional. Omitted and `null` are equivalent and mean no title is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Human-readable description.\n\nOptional. Omitted and `null` are equivalent and mean no description is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
@@ -8867,14 +7043,11 @@ export const IntegerPropertySchema = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Schema for integer properties in an elicitation form." });
+});
 
 export type McpServerAcp = {
   readonly name: string;
@@ -8882,23 +7055,14 @@ export type McpServerAcp = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const McpServerAcp = Schema.Struct({
-  name: Schema.String.annotate({ description: "Human-readable name identifying this MCP server." }),
-  serverId: Schema.suspend((): Schema.Codec<McpServerAcpId> => McpServerAcpId).annotate({
-    description:
-      "Unique identifier for this MCP server, generated by the component providing it.\n\nProviders MUST NOT reuse an ID for multiple ACP-transport MCP servers that are visible\non the same ACP connection.",
-  }),
+  name: Schema.String,
+  serverId: Schema.suspend((): Schema.Codec<McpServerAcpId> => McpServerAcpId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nACP transport configuration for MCP.\n\nThe MCP server is provided by an ACP component and communicates over the ACP channel\nusing `mcp/connect`, `mcp/message`, and `mcp/disconnect`.",
 });
 
 export type McpServerHttp = {
@@ -8908,23 +7072,18 @@ export type McpServerHttp = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const McpServerHttp = Schema.Struct({
-  name: Schema.String.annotate({ description: "Human-readable name identifying this MCP server." }),
+  name: Schema.String,
   url: Schema.String.annotate({ description: "URL to the MCP server.", format: "uri" }),
   headers: Schema.optionalKey(
-    Schema.Array(HttpHeader).annotate({
-      description: "HTTP headers to set when making requests to the MCP server.",
-    }),
+    Schema.Array(HttpHeader),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "HTTP transport configuration for MCP." });
+});
 
 export type McpServerStdio = {
   readonly name: string;
@@ -8934,30 +7093,21 @@ export type McpServerStdio = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const McpServerStdio = Schema.Struct({
-  name: Schema.String.annotate({ description: "Human-readable name identifying this MCP server." }),
-  command: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath).annotate({
-    description: "Absolute path to the MCP server executable.",
-  }),
+  name: Schema.String,
+  command: Schema.suspend((): Schema.Codec<AbsolutePath> => AbsolutePath),
   args: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({
-      description: "Command-line arguments to pass to the MCP server.",
-    }),
+    Schema.Array(Schema.String),
   ),
   env: Schema.optionalKey(
-    Schema.Array(EnvVariable).annotate({
-      description: "Environment variables to set when launching the MCP server.",
-    }),
+    Schema.Array(EnvVariable),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Stdio transport configuration for MCP." });
+});
 
 export type MultiSelectPropertySchema = {
   readonly title?: string | null;
@@ -8971,19 +7121,13 @@ export type MultiSelectPropertySchema = {
 export const MultiSelectPropertySchema = Schema.Struct({
   title: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Optional title for the property.\n\nOptional. Omitted and `null` are equivalent and mean no title is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Human-readable description.\n\nOptional. Omitted and `null` are equivalent and mean no description is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
@@ -9019,28 +7163,20 @@ export const MultiSelectPropertySchema = Schema.Struct({
       Schema.Null,
     ]),
   ),
-  items: Schema.suspend((): Schema.Codec<MultiSelectItems> => MultiSelectItems).annotate({
-    description: "The items definition describing allowed values.",
-  }),
+  items: Schema.suspend((): Schema.Codec<MultiSelectItems> => MultiSelectItems),
   default: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(Schema.String).annotate({
-        description:
-          "Default selected values.\n\nOptional. Omitted and `null` are equivalent and mean no default selections are provided.",
-      }),
+      Schema.Array(Schema.String),
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Schema for multi-select (array) properties in an elicitation form." });
+});
 
 export type NesEditSuggestion = {
   readonly suggestionId: NesSuggestionId;
@@ -9050,28 +7186,21 @@ export type NesEditSuggestion = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const NesEditSuggestion = Schema.Struct({
-  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId).annotate({
-    description: "Unique identifier for accept/reject tracking.",
-  }),
+  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId),
   uri: Schema.String.annotate({ description: "The URI of the file to edit.", format: "uri" }),
   edits: Schema.Array(NesTextEdit)
-    .annotate({ description: "The text edits to apply. Must contain at least one edit." })
+    
     .check(Schema.isMinLength(1).annotate({ expected: "a value with a length of at least 1" })),
   cursorPosition: Schema.optionalKey(
-    Schema.Union([Position, Schema.Null]).annotate({
-      description: "Optional suggested cursor position after applying edits.",
-    }),
+    Schema.Union([Position, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "A text edit suggestion." });
+});
 
 export type NesJumpSuggestion = {
   readonly suggestionId: NesSuggestionId;
@@ -9080,23 +7209,16 @@ export type NesJumpSuggestion = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const NesJumpSuggestion = Schema.Struct({
-  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId).annotate({
-    description: "Unique identifier for accept/reject tracking.",
-  }),
+  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId),
   uri: Schema.String.annotate({ description: "The file to navigate to.", format: "uri" }),
-  position: Schema.suspend((): Schema.Codec<Position> => Position).annotate({
-    description: "The target position within the file.",
-  }),
+  position: Schema.suspend((): Schema.Codec<Position> => Position),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "A jump-to-location suggestion." });
+});
 
 export type NesRenameSuggestion = {
   readonly suggestionId: NesSuggestionId;
@@ -9106,27 +7228,20 @@ export type NesRenameSuggestion = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const NesRenameSuggestion = Schema.Struct({
-  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId).annotate({
-    description: "Unique identifier for accept/reject tracking.",
-  }),
+  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId),
   uri: Schema.String.annotate({
     description: "The file URI containing the symbol.",
     format: "uri",
   }),
-  position: Schema.suspend((): Schema.Codec<Position> => Position).annotate({
-    description: "The position of the symbol to rename.",
-  }),
-  newName: Schema.String.annotate({ description: "The new name for the symbol." }),
+  position: Schema.suspend((): Schema.Codec<Position> => Position),
+  newName: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "A rename symbol suggestion." });
+});
 
 export type NesSearchAndReplaceSuggestion = {
   readonly suggestionId: NesSuggestionId;
@@ -9137,30 +7252,23 @@ export type NesSearchAndReplaceSuggestion = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const NesSearchAndReplaceSuggestion = Schema.Struct({
-  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId).annotate({
-    description: "Unique identifier for accept/reject tracking.",
-  }),
+  suggestionId: Schema.suspend((): Schema.Codec<NesSuggestionId> => NesSuggestionId),
   uri: Schema.String.annotate({ description: "The file URI to search within.", format: "uri" }),
-  search: Schema.String.annotate({ description: "The text or pattern to find." }),
-  replace: Schema.String.annotate({ description: "The replacement text." }),
+  search: Schema.String,
+  replace: Schema.String,
   isRegex: Schema.optionalKey(
     Schema.Union([
-      Schema.Boolean.annotate({
-        description: "Whether `search` is a regular expression. Defaults to `false`.",
-      }),
+      Schema.Boolean,
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "A search-and-replace suggestion." });
+});
 
 export type NumberPropertySchema = {
   readonly title?: string | null;
@@ -9173,19 +7281,13 @@ export type NumberPropertySchema = {
 export const NumberPropertySchema = Schema.Struct({
   title: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Optional title for the property.\n\nOptional. Omitted and `null` are equivalent and mean no title is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Human-readable description.\n\nOptional. Omitted and `null` are equivalent and mean no description is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
@@ -9221,15 +7323,10 @@ export const NumberPropertySchema = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description: "Schema for number (floating-point) properties in an elicitation form.",
 });
 
 export type PlanFile = {
@@ -9238,25 +7335,17 @@ export type PlanFile = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const PlanFile = Schema.Struct({
-  planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId).annotate({
-    description: "The plan ID to update.",
-  }),
+  planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId),
   uri: Schema.String.annotate({
     description: "The URI of the file containing the plan.",
     format: "uri",
   }),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nA plan represented by a file URI.",
 });
 
 export type PlanItems = {
@@ -9265,23 +7354,15 @@ export type PlanItems = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const PlanItems = Schema.Struct({
-  planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId).annotate({
-    description: "The plan ID to update.",
-  }),
-  entries: Schema.Array(PlanEntry).annotate({
-    description:
-      "The list of tasks to be accomplished.\n\nWhen updating an item-based plan, the agent must send a complete list of all entries\nwith their current status. The client replaces that plan with each update.",
-  }),
+  planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId),
+  entries: Schema.Array(PlanEntry),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "A plan represented as structured entries." });
+});
 
 export type PlanMarkdown = {
   readonly planId: PlanId;
@@ -9289,22 +7370,14 @@ export type PlanMarkdown = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const PlanMarkdown = Schema.Struct({
-  planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId).annotate({
-    description: "The plan ID to update.",
-  }),
-  content: Schema.String.annotate({ description: "Markdown content for the plan." }),
+  planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId),
+  content: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nA plan represented as raw markdown content.",
 });
 
 export type PlanRemoved = {
@@ -9312,21 +7385,13 @@ export type PlanRemoved = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const PlanRemoved = Schema.Struct({
-  planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId).annotate({
-    description: "The plan ID to remove.",
-  }),
+  planId: Schema.suspend((): Schema.Codec<PlanId> => PlanId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nRemoval notice for a plan identified by ID.",
 });
 
 export type PlanUpdate = {
@@ -9334,26 +7399,21 @@ export type PlanUpdate = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const PlanUpdate = Schema.Struct({
-  plan: Schema.suspend((): Schema.Codec<PlanUpdateContent> => PlanUpdateContent).annotate({
-    description: "The updated plan content.",
-  }),
+  plan: Schema.suspend((): Schema.Codec<PlanUpdateContent> => PlanUpdateContent),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "A content update for a plan identified by ID." });
+});
 
 export type ProtocolLevelNotification = {
   readonly method: string;
   readonly params?: CancelRequestNotification | null;
 };
 export const ProtocolLevelNotification = Schema.Struct({
-  method: Schema.String.annotate({ description: "The notification method name." }),
+  method: Schema.String,
   params: Schema.optionalKey(
     Schema.Union([
       Schema.Union([
@@ -9364,28 +7424,20 @@ export const ProtocolLevelNotification = Schema.Struct({
           description:
             "Cancels an ongoing request.\n\nThis is a notification sent by the side that sent a request to cancel that request.\n\nUpon receiving this notification, the receiver:\n\n1. MAY cancel the corresponding request activity and all nested activities\n2. MAY send any pending notifications.\n3. MUST send one of these responses for the original request:\n  - Valid response with appropriate data (partial results or cancellation marker)\n  - Error response with code `-32800` (Cancelled)\n\nSee protocol docs: [Cancellation](https://agentclientprotocol.com/protocol/v2/draft/cancellation)",
         }),
-      ]).annotate({
-        description:
-          "General protocol-level notifications that all sides are expected to\nimplement.\n\nNotifications whose methods start with '$/' are messages which\nare protocol implementation dependent and might not be implementable in all\nclients or agents. For example if the implementation uses a single threaded\nsynchronous programming language then there is little it can do to react to\na `$/cancel_request` notification. If an agent or client receives\nnotifications starting with '$/' it is free to ignore the notification.\n\nNotifications do not expect a response.",
-      }),
+      ]),
       Schema.Null,
-    ]).annotate({ description: "Method-specific notification parameters." }),
+    ]),
   ),
-}).annotate({ description: "A JSON-RPC notification object." });
+});
 
 export type ReplayFromStart = { readonly _meta?: { readonly [x: string]: Schema.Json } | null };
 export const ReplayFromStart = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description: "Inclusive replay cursor requesting replay from the start of the conversation.",
 });
 
 export type RequiresActionStateUpdate = {
@@ -9394,14 +7446,11 @@ export type RequiresActionStateUpdate = {
 export const RequiresActionStateUpdate = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Foreground work is blocked on user action." });
+});
 
 export type ResourceLink = {
   readonly name: string;
@@ -9415,39 +7464,31 @@ export type ResourceLink = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ResourceLink = Schema.Struct({
-  name: Schema.String.annotate({
-    description: "Human-readable name shown for this protocol object.",
-  }),
+  name: Schema.String,
   uri: Schema.String.annotate({
     description: "URI associated with this resource or media payload.",
     format: "uri",
   }),
   title: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({ description: "Optional display title for end-user UI." }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description: "Optional human-readable details shown with this protocol object.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   icons: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(Icon).annotate({
-        description: "Optional set of sized icons that the client can display in a user interface.",
-      }),
+      Schema.Array(Icon),
       Schema.Null,
     ]),
   ),
   mimeType: Schema.optionalKey(
-    Schema.Union([MediaType, Schema.Null]).annotate({
-      description: "MIME type describing the encoded media payload.",
-    }),
+    Schema.Union([MediaType, Schema.Null]),
   ),
   size: Schema.optionalKey(
     Schema.Union([
@@ -9459,63 +7500,44 @@ export const ResourceLink = Schema.Struct({
     ]),
   ),
   annotations: Schema.optionalKey(
-    Schema.Union([Annotations, Schema.Null]).annotate({
-      description:
-        "Optional annotations that help clients decide how to display or route this content.",
-    }),
+    Schema.Union([Annotations, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "A resource that the server is capable of reading, included in a prompt or tool call result.",
 });
 
 export type RunningStateUpdate = { readonly _meta?: { readonly [x: string]: Schema.Json } | null };
 export const RunningStateUpdate = Schema.Struct({
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Foreground work is in progress." });
+});
 
 export type SelectedPermissionOutcome = {
   readonly optionId: PermissionOptionId;
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const SelectedPermissionOutcome = Schema.Struct({
-  optionId: Schema.suspend((): Schema.Codec<PermissionOptionId> => PermissionOptionId).annotate({
-    description: "The ID of the option the user selected.",
-  }),
+  optionId: Schema.suspend((): Schema.Codec<PermissionOptionId> => PermissionOptionId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "The user selected one of the provided options." });
+});
 
 export type SessionConfigBoolean = { readonly currentValue: boolean };
 export const SessionConfigBoolean = Schema.Struct({
-  currentValue: Schema.Boolean.annotate({
-    description: "The current value of the boolean option.",
-  }),
-}).annotate({ description: "A boolean on/off toggle session configuration option payload." });
+  currentValue: Schema.Boolean,
+});
 
 export type SessionConfigSelect = {
   readonly currentValue: SessionConfigValueId;
@@ -9524,12 +7546,10 @@ export type SessionConfigSelect = {
 export const SessionConfigSelect = Schema.Struct({
   currentValue: Schema.suspend(
     (): Schema.Codec<SessionConfigValueId> => SessionConfigValueId,
-  ).annotate({ description: "The currently selected value." }),
+  ),
   options: Schema.suspend(
     (): Schema.Codec<SessionConfigSelectOptions> => SessionConfigSelectOptions,
-  ).annotate({ description: "The set of selectable options." }),
-}).annotate({
-  description: "A single-value selector (dropdown) session configuration option payload.",
+  ),
 });
 
 export type SessionInfoUpdate = {
@@ -9540,9 +7560,7 @@ export type SessionInfoUpdate = {
 export const SessionInfoUpdate = Schema.Struct({
   title: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description: "Human-readable title for the session. Set to null to clear.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
@@ -9557,16 +7575,10 @@ export const SessionInfoUpdate = Schema.Struct({
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Omitted means no metadata update; `null` is an\nexplicit clear signal. Implementations MUST NOT make assumptions about values at these keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "Update to session metadata. All fields are optional to support partial updates.\n\nAgents send this notification to update session information like title or custom metadata.\nThis allows clients to display dynamic session names and track session state changes.\n\nOmitted fields leave the existing session info unchanged. `null` clears the\ncorresponding value.",
 });
 
 export type StateUpdate =
@@ -9587,56 +7599,38 @@ export const StateUpdate = Schema.Union([
     state: Schema.Literal("running"),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Foreground work is in progress." }),
+  }),
   Schema.Struct({
     state: Schema.Literal("idle"),
     stopReason: Schema.optionalKey(
-      Schema.Union([StopReason, Schema.Null]).annotate({
-        description:
-          "Indicates why foreground work stopped.\n\nOptional. Omitted or `null` both mean the agent is not reporting a stop reason.\nAgents SHOULD include this when the idle transition ends foreground work.",
-      }),
+      Schema.Union([StopReason, Schema.Null]),
     ),
     usage: Schema.optionalKey(
-      Schema.Union([Usage, Schema.Null]).annotate({
-        description:
-          "**UNSTABLE**\n\nThis capability is not part of the spec yet, and may be removed or changed at any point.\n\nToken usage for completed foreground work.\n\nOptional. Omitted or `null` both mean the agent is not reporting token\nusage for this state update.",
-      }),
+      Schema.Union([Usage, Schema.Null]),
     ),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "The agent is ready to process a new prompt." }),
+  }),
   Schema.Struct({
     state: Schema.Literal("requires_action"),
     _meta: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-          description:
-            "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-        }),
+        Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
         Schema.Null,
       ]),
     ),
-  }).annotate({ description: "Foreground work is blocked on user action." }),
+  }),
   Schema.StructWithRest(
     Schema.Struct({
-      state: Schema.String.annotate({
-        description:
-          "Custom or future session state.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
-      }).check(
+      state: Schema.String.check(
         Schema.isPattern(
           new RegExp("^(?!(?:\\x72unning|\\x69dle|\\x72equires_action)$)[\\s\\S]*$"),
         ).annotate({
@@ -9651,10 +7645,7 @@ export const StateUpdate = Schema.Union([
     description:
       "Custom or future session state.\n\nValues beginning with `_` are reserved for implementation-specific\nextensions. Unknown values that do not begin with `_` are reserved for\nfuture ACP variants.",
   }),
-]).annotate({
-  description:
-    "The state of the agent's foreground work has changed.\n\nBackground activity can continue and emit other `session/update` notifications\nwhile `idle`. Those notifications do not change this state.",
-});
+]);
 
 export type StringMultiSelectItems = {
   readonly enum: ReadonlyArray<string>;
@@ -9662,18 +7653,15 @@ export type StringMultiSelectItems = {
 };
 export const StringMultiSelectItems = Schema.Struct({
   enum: Schema.Array(Schema.String)
-    .annotate({ description: "Allowed enum values. Must contain at least one value." })
+    
     .check(Schema.isMinLength(1).annotate({ expected: "a value with a length of at least 1" })),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "String item schema for multi-select enum properties." });
+});
 
 export type StringPropertySchema = {
   readonly title?: string | null;
@@ -9690,19 +7678,13 @@ export type StringPropertySchema = {
 export const StringPropertySchema = Schema.Struct({
   title: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Optional title for the property.\n\nOptional. Omitted and `null` are equivalent and mean no title is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   description: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Human-readable description.\n\nOptional. Omitted and `null` are equivalent and mean no description is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
@@ -9749,27 +7731,18 @@ export const StringPropertySchema = Schema.Struct({
     ]),
   ),
   format: Schema.optionalKey(
-    Schema.Union([StringFormat, Schema.Null]).annotate({
-      description:
-        "String format.\n\nOptional. Omitted and `null` are equivalent and mean there is no format constraint.",
-    }),
+    Schema.Union([StringFormat, Schema.Null]),
   ),
   default: Schema.optionalKey(
     Schema.Union([
-      Schema.String.annotate({
-        description:
-          "Default value.\n\nOptional. Omitted and `null` are equivalent and mean no default value is provided.",
-      }),
+      Schema.String,
       Schema.Null,
     ]),
   ),
   enum: Schema.optionalKey(
     Schema.Union([
       Schema.Array(Schema.String)
-        .annotate({
-          description:
-            "Enum values for untitled single-select enums.\nMust contain at least one value when present.\nOptional. Omitted and `null` are equivalent and mean no untitled single-select choices are\ndeclared by `enum`.",
-        })
+        
         .check(Schema.isMinLength(1).annotate({ expected: "a value with a length of at least 1" })),
       Schema.Null,
     ]),
@@ -9777,20 +7750,14 @@ export const StringPropertySchema = Schema.Struct({
   oneOf: Schema.optionalKey(
     Schema.Union([
       Schema.Array(EnumOption)
-        .annotate({
-          description:
-            "Titled enum options for titled single-select enums.\nMust contain at least one option when present.\nOptional. Omitted and `null` are equivalent and mean no titled single-select choices are\ndeclared by `oneOf`.",
-        })
+        
         .check(Schema.isMinLength(1).annotate({ expected: "a value with a length of at least 1" })),
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nOptional. Omitted and `null` are equivalent and mean no metadata.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
@@ -9804,21 +7771,13 @@ export type Terminal = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const Terminal = Schema.Struct({
-  terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId).annotate({
-    description: "The ID of the terminal to display.",
-  }),
+  terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This metadata is scoped to the content reference. Omitted\nand `null` are equivalent and mean no item metadata was provided.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "A display-only reference to an agent-owned terminal.\n\nTerminal state and output are delivered separately through\n[`TerminalUpdate`] and [`TerminalOutputChunk`].",
 });
 
 export type TerminalOutputChunk = {
@@ -9827,23 +7786,18 @@ export type TerminalOutputChunk = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const TerminalOutputChunk = Schema.Struct({
-  terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId).annotate({
-    description: "The terminal receiving these bytes.",
-  }),
+  terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId),
   data: Schema.String.annotate({
     description: "Independently base64-encoded terminal output bytes.",
     contentEncoding: "base64",
   }),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This field is chunk-scoped. Omitted and `null` are\nequivalent and mean no chunk metadata was provided.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "A chunk of bytes appended to an agent-owned terminal's output." });
+});
 
 export type TerminalUpdate = {
   readonly terminalId: TerminalId;
@@ -9854,39 +7808,25 @@ export type TerminalUpdate = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const TerminalUpdate = Schema.Struct({
-  terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId).annotate({
-    description: "Unique identifier for this terminal within the session.",
-  }),
+  terminalId: Schema.suspend((): Schema.Codec<TerminalId> => TerminalId),
   command: Schema.optionalKey(
-    Schema.Union([Schema.String.annotate({ description: "The command being run." }), Schema.Null]),
+    Schema.Union([Schema.String, Schema.Null]),
   ),
   cwd: Schema.optionalKey(
-    Schema.Union([AbsolutePath, Schema.Null]).annotate({
-      description: "The absolute working directory of the command.",
-    }),
+    Schema.Union([AbsolutePath, Schema.Null]),
   ),
   output: Schema.optionalKey(
-    Schema.Union([TerminalOutput, Schema.Null]).annotate({
-      description: "An authoritative replacement snapshot of terminal output bytes.",
-    }),
+    Schema.Union([TerminalOutput, Schema.Null]),
   ),
   exitStatus: Schema.optionalKey(
-    Schema.Union([TerminalExitStatus, Schema.Null]).annotate({
-      description: "Exit information. A concrete object marks the terminal as exited.",
-    }),
+    Schema.Union([TerminalExitStatus, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Omitted means no metadata update; `null` is an\nexplicit clear signal. Implementations MUST NOT make assumptions about values at these keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "An upsert for the stored state of an agent-owned terminal.\n\nOnly [`TerminalUpdate::terminal_id`] is required. Other fields have patch\nsemantics: omitted fields leave the stored value unchanged, `null` clears\nit, and concrete values replace it. When the terminal ID is new, omitted\nfields start unknown.",
 });
 
 export type TextCommandInput = {
@@ -9894,20 +7834,13 @@ export type TextCommandInput = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const TextCommandInput = Schema.Struct({
-  hint: Schema.String.annotate({
-    description: "A hint to display when the input hasn't been provided yet",
-  }),
+  hint: Schema.String,
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description: "All text that was typed after the command name is provided as input.",
 });
 
 export type TextContent = {
@@ -9916,23 +7849,17 @@ export type TextContent = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const TextContent = Schema.Struct({
-  text: Schema.String.annotate({ description: "Text payload carried by this content block." }),
+  text: Schema.String,
   annotations: Schema.optionalKey(
-    Schema.Union([Annotations, Schema.Null]).annotate({
-      description:
-        "Optional annotations that help clients decide how to display or route this content.",
-    }),
+    Schema.Union([Annotations, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Text provided to or from an LLM." });
+});
 
 export type ToolCallContentChunk = {
   readonly toolCallId: ToolCallId;
@@ -9940,32 +7867,20 @@ export type ToolCallContentChunk = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const ToolCallContentChunk = Schema.Struct({
-  toolCallId: Schema.suspend((): Schema.Codec<ToolCallId> => ToolCallId).annotate({
-    description: "The ID of the tool call this content belongs to.",
-  }),
-  content: Schema.suspend((): Schema.Codec<ToolCallContent> => ToolCallContent).annotate({
-    description: "A single item of content produced by the tool call.",
-  }),
+  toolCallId: Schema.suspend((): Schema.Codec<ToolCallId> => ToolCallId),
+  content: Schema.suspend((): Schema.Codec<ToolCallContent> => ToolCallContent),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. This field is chunk-scoped.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "A streamed item of tool-call content.\n\nTool-call content chunks append one [`ToolCallContent`] item to the current\ncontent for the matching [`ToolCallId`]. Agents can use\n[`ToolCallUpdate::content`] when they need to replace the whole content\ncollection instead.",
 });
 
 export type ToolCallPermissionSubject = { readonly toolCall: ToolCallUpdate };
 export const ToolCallPermissionSubject = Schema.Struct({
-  toolCall: Schema.suspend((): Schema.Codec<ToolCallUpdate> => ToolCallUpdate).annotate({
-    description: "Details about the tool call requiring permission.",
-  }),
-}).annotate({ description: "Permission request details for a tool call." });
+  toolCall: Schema.suspend((): Schema.Codec<ToolCallUpdate> => ToolCallUpdate),
+});
 
 export type UsageUpdate = {
   readonly used: number;
@@ -9988,20 +7903,15 @@ export const UsageUpdate = Schema.Struct({
       Schema.isGreaterThanOrEqualTo(0).annotate({ expected: "a value greater than or equal to 0" }),
     ),
   cost: Schema.optionalKey(
-    Schema.Union([Cost, Schema.Null]).annotate({
-      description: "Cumulative session cost (optional).",
-    }),
+    Schema.Union([Cost, Schema.Null]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({ description: "Context window and cost update for a session." });
+});
 
 export type UserMessage = {
   readonly messageId: MessageId;
@@ -10009,27 +7919,17 @@ export type UserMessage = {
   readonly _meta?: { readonly [x: string]: Schema.Json } | null;
 };
 export const UserMessage = Schema.Struct({
-  messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId).annotate({
-    description: "A unique identifier for the message.",
-  }),
+  messageId: Schema.suspend((): Schema.Codec<MessageId> => MessageId),
   content: Schema.optionalKey(
     Schema.Union([
-      Schema.Array(ContentBlock).annotate({
-        description: "Complete replacement content for this message.",
-      }),
+      Schema.Array(ContentBlock),
       Schema.Null,
     ]),
   ),
   _meta: Schema.optionalKey(
     Schema.Union([
-      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })).annotate({
-        description:
-          "The _meta property is reserved by ACP to allow clients and agents to attach additional\nmetadata to their interactions. Implementations MUST NOT make assumptions about values at\nthese keys. Omitted means no metadata update; `null` is an explicit clear signal.\n\nSee protocol docs: [Extensibility](https://agentclientprotocol.com/protocol/v2/draft/extensibility)",
-      }),
+      Schema.Record(Schema.String, Schema.Json.annotate({ expected: "JSON value" })),
       Schema.Null,
     ]),
   ),
-}).annotate({
-  description:
-    "A user message upsert.\n\nOnly [`UserMessage::message_id`] is required. `content` has patch semantics:\nan omitted field leaves existing message content unchanged, `null` clears the\nvalue, and a concrete array replaces the previous value. For a new\n`messageId`, omitted fields use client defaults. `content` is replaced as a\nwhole array; send `[]` or `null` to clear it.\n\nMessage updates and chunks are applied in the order they are received. When\na `user_message` update includes `content`, that array replaces any content\npreviously accumulated for the message, including content from earlier\nchunks. Later chunks with the same `messageId` append to the current\ncontent.",
 });

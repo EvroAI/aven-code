@@ -19,7 +19,8 @@ windows = { version = "0.62.2", features = [
 
 [profile.release]
 codegen-units = 1
-lto = "thin"
+lto = true
+opt-level = 3
 panic = "abort"
 strip = true
 

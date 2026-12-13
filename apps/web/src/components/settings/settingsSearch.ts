@@ -535,6 +535,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("usage quota rate limit reset wake recover continue")],
   },
   {
+    id: "auto-switch-account-on-limit",
+    title: msg("Auto-switch account on usage limit"),
+    to: "/settings/threads",
+    searchTerms: [msg("usage quota rate limit account switch failover fallback multi-account")],
+  },
+  {
     id: "auto-resume-limited-threads",
     title: msg("Resume after usage limits"),
     to: "/settings/threads",

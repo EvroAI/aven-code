@@ -8,7 +8,11 @@ import {
 } from "./chat/runtimeModeConfig";
 import { workspaceAreaProps } from "../lib/workspaceFocus";
 import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
+import {
+  findHealthySiblingAccount,
+  resolveNewThreadModelSelection,
+} from "@t3tools/shared/usageLimits";
+import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
 import { queuedRunEditBlockedReason } from "@t3tools/client-runtime/queued-run-edit";
 import { ScrollToEndButton, WorkspaceFileDropOverlay } from "./chat/TimelineOverlays";
 import { usePasteToFocusComposer } from "./chat/usePasteToFocusComposer";
@@ -2915,6 +2919,20 @@ export default function ChatView(props: ChatViewProps) {
     );
     return item ? [item] : [];
   });
+  const limitFallbackAccount =
+    limitRecoveryRun !== null &&
+    activeThreadShell !== null &&
+    supportsProviderSwitchingViaHandoff &&
+    activeThreadShell.modelSelection
+      ? findHealthySiblingAccount({
+          currentInstanceId: activeThreadShell.providerInstanceId,
+          model: activeThreadShell.modelSelection.model,
+          providers: providerStatuses,
+          now: Date.parse(`${nowMinute}:00Z`),
+          settings,
+          projectId: activeThreadShell.projectId,
+        })
+      : null;
   const limitRecoveryBanner = useUsageLimitRecoveryBannerItem(
     limitRecoveryRun !== null && activeThreadShell !== null
       ? {
@@ -2927,6 +2945,44 @@ export default function ChatView(props: ChatViewProps) {
           recovery: activeThreadShell.limitRecovery ?? null,
           snoozedUntil: activeThreadShell.snoozedUntil,
           timestampFormat,
+          fallbackAccount: limitFallbackAccount
+            ? {
+                displayName: resolveProviderInstanceDisplayName(limitFallbackAccount.provider),
+                remainingPercent: limitFallbackAccount.remainingPercent,
+              }
+            : null,
+          onSwitchAccount:
+            limitFallbackAccount && activeThreadShell.modelSelection
+              ? async () => {
+                  const nextSelection = {
+                    ...activeThreadShell.modelSelection,
+                    instanceId: limitFallbackAccount.provider.instanceId,
+                    model: limitFallbackAccount.model,
+                  };
+                  onProviderModelSelectStable(
+                    limitFallbackAccount.provider.instanceId,
+                    limitFallbackAccount.model,
+                  );
+                  const result = await startThreadTurn({
+                    environmentId,
+                    input: {
+                      threadId: activeThreadShell.id,
+                      message: {
+                        messageId: newMessageId(),
+                        role: "user",
+                        // oxlint-disable-next-line t3code/no-untranslated-copy -- agent prompt stays English per docs/internals/14_i18n.md
+                        text: "Continue where you left off.",
+                        attachments: [],
+                      },
+                      modelSelection: nextSelection,
+                      runtimeMode,
+                      interactionMode: activeThreadShell.interactionMode ?? DEFAULT_INTERACTION_MODE,
+                      dispatchMode: "start",
+                    },
+                  });
+                  if (result._tag === "Failure") throw squashAtomCommandFailure(result);
+                }
+              : undefined,
           onChange: async (limitRecovery) => {
             const result = await updateThreadMetadata({
               environmentId,

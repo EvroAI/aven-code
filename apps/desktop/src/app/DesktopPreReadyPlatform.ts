@@ -202,6 +202,27 @@ export const make = Effect.gen(function* () {
       }
     }
 
+    if (platform === "darwin") {
+      // Disable unused Chromium background services on macOS Apple Silicon (keep Graphite/Dawn Metal defaults).
+      const unusedFeatures = [
+        "MediaRouter",
+        "OptimizationGuideModelDownloading",
+        "OptimizationHintsFetching",
+        "OptimizationTargetPrediction",
+        "OptimizationHints",
+        "AutofillServerCommunication",
+        "Translate",
+      ];
+      const existingDisabled = readCommandLineSwitchValue(
+        Electron.app.commandLine,
+        "disable-features",
+      );
+      const mergedDisabled = existingDisabled
+        ? `${existingDisabled},${unusedFeatures.join(",")}`
+        : unusedFeatures.join(",");
+      Electron.app.commandLine.appendSwitch("disable-features", mergedDisabled);
+    }
+
     return { linux, linuxPasswordStoreCommandLine };
   });
 }).pipe(Effect.withSpan("desktop.electron.configureBeforeReady"));

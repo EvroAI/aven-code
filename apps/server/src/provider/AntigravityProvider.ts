@@ -344,6 +344,35 @@ export const makeAntigravityProvider = Effect.fn("makeAntigravityProvider")(func
     ? Effect.succeed(true)
     : (options.usageAccess ?? Effect.succeed(false));
   let lastUsageReadAt: number | undefined;
+  const runUsageProbeOnce = Effect.fn("AntigravityProvider.runUsageProbeOnce")(function* () {
+    if (!options.probeUsage) return;
+    const probed = yield* withUsageAccess(usageAccess, options.probeUsage);
+    // Only record lastUsageReadAt on success so transient failures can retry on next refresh.
+    if (!probed.unavailable && !probed.needsUsageAccess) {
+      lastUsageReadAt = yield* Clock.currentTimeMillis;
+    }
+    yield* SubscriptionRef.update(metadata, (state) => {
+      const nextLimits = resolveUsageLimitsAfterProbe({
+        published: state.draft.usageLimits,
+        probed,
+      });
+      return {
+        ...state,
+        draft: {
+          ...state.draft,
+          ...(nextLimits !== undefined ? { usageLimits: nextLimits } : {}),
+        },
+      };
+    });
+    // Fork republish in scope so a hung health check cannot deadlock the usage fiber.
+    yield* Deferred.await(republish).pipe(
+      Effect.flatten,
+      Effect.provideService(PublishingUsage, true),
+      Effect.ignoreCause({ log: true }),
+      Effect.forkIn(scope),
+    );
+  });
+
   const refreshUsage = Effect.fn("AntigravityProvider.refreshUsage")(function* (throttled = false) {
     if (!options.probeUsage || (yield* PublishingUsage)) return;
     if (!(yield* usageAccess)) return yield* denyUsage;
@@ -355,35 +384,11 @@ export const makeAntigravityProvider = Effect.fn("makeAntigravityProvider")(func
     ) {
       return;
     }
-    lastUsageReadAt = now;
-    yield* FiberHandle.run(
-      usageRead,
-      withUsageAccess(usageAccess, options.probeUsage).pipe(
-        Effect.flatMap((probed) =>
-          SubscriptionRef.update(metadata, (state) => ({
-            ...state,
-            draft: {
-              ...state.draft,
-              usageLimits: resolveUsageLimitsAfterProbe({
-                published: state.draft.usageLimits,
-                probed,
-              }),
-            },
-          })),
-        ),
-        // Enrichment cannot change published limits; a health check publishes them.
-        Effect.andThen(
-          Deferred.await(republish).pipe(
-            Effect.flatten,
-            Effect.provideService(PublishingUsage, true),
-            Effect.ignoreCause({ log: true }),
-            Effect.forkIn(scope),
-          ),
-        ),
-      ),
+    yield* FiberHandle.run(usageRead, runUsageProbeOnce(), {
       // Store the fiber before it runs, so a sign-out during the read can interrupt it.
-      { onlyIfMissing: true, startImmediately: false },
-    );
+      onlyIfMissing: true,
+      startImmediately: false,
+    });
   });
   const resetUsage = Effect.gen(function* () {
     lastUsageReadAt = undefined;
@@ -722,9 +727,10 @@ export const makeAntigravityProvider = Effect.fn("makeAntigravityProvider")(func
       refreshUsage: ({ fresh = false } = {}) =>
         usageAccess.pipe(
           Effect.flatMap((allowed) => {
-            if (!allowed && options.probeUsage && settings.enabled) return denyUsage;
+            if (!settings.enabled || !options.probeUsage) return Effect.void;
+            if (!allowed) return denyUsage;
             if (fresh) lastUsageReadAt = undefined;
-            return managed.refreshUsage?.() ?? Effect.void;
+            return refreshUsage(!fresh);
           }),
         ),
     } satisfies ManagedServerProvider,

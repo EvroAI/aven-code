@@ -223,17 +223,36 @@ function canRecompress(): boolean {
   );
 }
 
+const IMAGE_WORKER_IDLE_TTL_MS = 30_000;
 let imageWorker: Worker | null = null;
+let imageWorkerIdleTimer: ReturnType<typeof setTimeout> | null = null;
 let imageWorkerUnavailable = false;
 let nextImageWorkerId = 0;
 const pendingImageWorkerTasks = new Map<number, (response: ImageWorkerResponse | null) => void>();
 
+function scheduleImageWorkerIdleTermination() {
+  if (imageWorkerIdleTimer !== null) clearTimeout(imageWorkerIdleTimer);
+  if (pendingImageWorkerTasks.size > 0 || !imageWorker) return;
+  imageWorkerIdleTimer = setTimeout(() => {
+    imageWorkerIdleTimer = null;
+    if (pendingImageWorkerTasks.size === 0 && imageWorker) {
+      imageWorker.terminate();
+      imageWorker = null;
+    }
+  }, IMAGE_WORKER_IDLE_TTL_MS);
+}
+
 function settleImageWorkerTask(id: number, response: ImageWorkerResponse | null) {
   pendingImageWorkerTasks.get(id)?.(response);
   pendingImageWorkerTasks.delete(id);
+  scheduleImageWorkerIdleTermination();
 }
 
 function startImageWorker(): Worker | null {
+  if (imageWorkerIdleTimer !== null) {
+    clearTimeout(imageWorkerIdleTimer);
+    imageWorkerIdleTimer = null;
+  }
   if (imageWorker || imageWorkerUnavailable || typeof Worker !== "function") return imageWorker;
   try {
     imageWorker = new Worker(new URL("./imageCompression.worker.ts", import.meta.url), {

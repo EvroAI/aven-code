@@ -66,14 +66,15 @@ import { ProviderEnvironmentSection } from "./ProviderInstanceCard";
 import { useSecretSources } from "./SecretSourceInput";
 
 const INSTANCE_ID_PATTERN = /^[a-zA-Z][a-zA-Z0-9_-]*$/;
-const DEFAULT_DRIVER_KIND = ProviderDriverKind.make("codex");
+const DEFAULT_DRIVER_KIND = ProviderDriverKind.make("antigravity");
 const ACP_REGISTRY_DRIVER_KIND = ProviderDriverKind.make("acpRegistry");
-const DEFAULT_DRIVER_OPTION = providerClients.definitions[0]!;
-const DRIVER_OPTIONS = providerClients.definitions.filter(
-  (option) => option.driverKind !== ACP_REGISTRY_DRIVER_KIND,
+const ENABLED_DRIVER_KINDS = new Set<string>(["antigravity", "claudeAgent"]);
+const DRIVER_OPTIONS = providerClients.definitions.filter((option) =>
+  ENABLED_DRIVER_KINDS.has(option.driverKind),
 );
-const FEATURED_DRIVER_OPTIONS = DRIVER_OPTIONS.filter((option) => option.featured !== false);
-const MORE_DRIVER_OPTIONS = DRIVER_OPTIONS.filter((option) => option.featured === false);
+const DEFAULT_DRIVER_OPTION = DRIVER_OPTIONS[0] ?? providerClients.definitions[0]!;
+const FEATURED_DRIVER_OPTIONS = DRIVER_OPTIONS;
+const MORE_DRIVER_OPTIONS: typeof DRIVER_OPTIONS = [];
 const EMPTY_CONFIG_DRAFT: Record<string, unknown> = {};
 function validateInstanceId(
   id: string,

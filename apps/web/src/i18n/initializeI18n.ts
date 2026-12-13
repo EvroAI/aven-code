@@ -1,11 +1,17 @@
 import { initializeGT } from "gt-react";
 
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "./locales";
+import { DEFAULT_LOCALE } from "./locales";
 
-// English is the source text, so it never loads a chunk.
+// Lean Apple M4 build: keep only French + English (source text, no dead en.json chunk emitted).
+const CATALOG_LOADERS: Readonly<Record<string, () => Promise<{ readonly default: unknown }>>> = {
+  fr: () => import("./translations/fr.json"),
+};
+
 async function loadTranslations(locale: string): Promise<unknown> {
   if (locale === DEFAULT_LOCALE) return {};
-  const module: { default: unknown } = await import(`./translations/${locale}.json`);
+  const loader = CATALOG_LOADERS[locale];
+  if (!loader) return {};
+  const module = await loader();
   return module.default;
 }
 
@@ -13,7 +19,7 @@ async function loadTranslations(locale: string): Promise<unknown> {
 export function initializeI18n(): void {
   initializeGT({
     defaultLocale: DEFAULT_LOCALE,
-    locales: [...SUPPORTED_LOCALES],
+    locales: [DEFAULT_LOCALE, ...Object.keys(CATALOG_LOADERS)],
     loadTranslations,
   });
 }

@@ -758,6 +758,8 @@ export const make = Effect.fn("resourceTelemetry.nativeTelemetryClient.make")(fu
   );
 
   yield* Effect.gen(function* () {
+    // Defer sidecar spawn past initial server boot so cold startup hits ready without subprocess contention.
+    yield* Effect.sleep("4 seconds");
     let failures: ReadonlyArray<number> = [];
     let restartAttempt = 0;
 

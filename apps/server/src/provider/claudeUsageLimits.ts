@@ -22,8 +22,15 @@ const WEEK_MINS = 7 * 24 * 60;
 const WINDOWS: Readonly<
   Record<string, Pick<ServerProviderUsageWindow, "kind" | "label" | "windowDurationMins">>
 > = {
-  five_hour: { kind: "session", label: "Session", windowDurationMins: SESSION_MINS },
-  seven_day: { kind: "weekly", label: "Weekly", windowDurationMins: WEEK_MINS },
+  five_hour: { kind: "session", label: "Session (5h)", windowDurationMins: SESSION_MINS },
+  seven_day: { kind: "weekly", label: "Weekly (7d)", windowDurationMins: WEEK_MINS },
+  seven_day_opus: { kind: "weekly", label: "Weekly · Opus", windowDurationMins: WEEK_MINS },
+  seven_day_sonnet: { kind: "weekly", label: "Weekly · Sonnet", windowDurationMins: WEEK_MINS },
+  seven_day_oauth_apps: {
+    kind: "weekly",
+    label: "Weekly · OAuth apps",
+    windowDurationMins: WEEK_MINS,
+  },
 };
 
 /** Reuse probed display names for streamed bucket types so mid-turn updates target the same row. */
@@ -200,7 +207,11 @@ export function claudeUsageResponseToLimits(input: {
   }
   const windows: ServerProviderUsageWindow[] = [];
   for (const id of Object.keys(WINDOWS)) {
-    const window = response.rate_limits[id as "five_hour" | "seven_day"];
+    const window = (
+      response.rate_limits as Readonly<
+        Record<string, { readonly utilization?: number | null; readonly resets_at?: string | null } | null | undefined>
+      >
+    )[id];
     if (!window || typeof window.utilization !== "number") continue;
     windows.push(makeWindow(id, window.utilization, isoFromString(window.resets_at)));
   }

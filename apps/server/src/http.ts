@@ -457,12 +457,36 @@ export const layerApiBodyLimit = HttpRouter.middleware(
   Effect.provideService(HttpIncomingMessage.MaxBodySize, ByteSize.bytes(API_MAX_BODY_BYTES)),
 ).layer;
 
+const compressionMiddleware = HttpMiddleware.compression({
+  algorithms: ["zstd", "br", "gzip", "deflate"],
+  levels: { zstd: 5, br: 5, gzip: 6 },
+  minSize: 512,
+});
+
+const isLoopbackHost = (host: string | undefined): boolean => {
+  if (!host) return false;
+  const hostname = host.startsWith("[")
+    ? host.slice(1, host.indexOf("]"))
+    : host.split(":")[0]?.toLowerCase();
+  return hostname === "127.0.0.1" || hostname === "localhost" || hostname === "::1";
+};
+
 export const layerHttpCompression = HttpRouter.middleware(
-  HttpMiddleware.compression({
-    algorithms: ["zstd", "br", "gzip", "deflate"],
-    levels: { zstd: 5, br: 5, gzip: 6 },
-    minSize: 512,
-  }),
+  (app) => {
+    const compressed = compressionMiddleware(app);
+    return Effect.gen(function* () {
+      const request = yield* HttpServerRequest.HttpServerRequest;
+      // Skip CPU-heavy zstd/brotli compression for local loopback desktop traffic (keep for remote/relay).
+      if (
+        isLoopbackHost(request.headers.host) &&
+        request.headers["x-forwarded-for"] === undefined &&
+        request.headers["x-t3-relay"] === undefined
+      ) {
+        return yield* app;
+      }
+      return yield* compressed;
+    });
+  },
   { global: true },
 );
 
@@ -609,53 +633,13 @@ class DecodeOtlpTraceRecordsError extends Schema.TaggedError<DecodeOtlpTraceReco
   { cause: Schema.Defect() },
 ) {}
 
-// Tracing once-per-second renderer exports would create more spans than it forwards.
+// Tracing once-per-second renderer exports is stripped in this optimized build.
 export const layerOtlpTracesProxyRoute = HttpRouter.add(
   "POST",
   OTLP_TRACES_PROXY_PATH,
   Effect.gen(function* () {
     yield* authenticateRawRouteWithScope(AuthOrchestrationOperateScope);
-    const request = yield* HttpServerRequest.HttpServerRequest;
-    const config = yield* ServerConfig.ServerConfig;
-    const otlpTracesUrl = config.otlpTracesUrl;
-    const otlpHeaders = config.otlpTracesExport.headers;
-    const browserTraceCollector = yield* BrowserTraceCollector.BrowserTraceCollector;
-    const httpClient = yield* HttpClient.HttpClient;
-    const serialization = yield* OtlpSerialization.OtlpSerialization;
-    const bodyJson = cast<unknown, OtlpTracer.TraceData>(yield* request.json);
-
-    yield* Effect.try({
-      try: () => decodeOtlpTraceRecords(bodyJson),
-      catch: (cause) => new DecodeOtlpTraceRecordsError({ cause }),
-    }).pipe(
-      Effect.flatMap((records) => browserTraceCollector.record(records)),
-      Effect.catch((cause) => Effect.logWarning("Failed to decode browser OTLP traces", { cause })),
-    );
-
-    if (otlpTracesUrl === undefined) {
-      return HttpServerResponse.empty({ status: 204 });
-    }
-
-    return yield* httpClient
-      .post(otlpTracesUrl, {
-        body: serialization.traces(bodyJson),
-        headers: otlpHeaders,
-      })
-      .pipe(
-        Effect.flatMap(HttpClientResponse.filterStatusOk),
-        Effect.as(HttpServerResponse.empty({ status: 204 })),
-        Effect.tapError((cause) =>
-          Effect.logWarning("Failed to export browser OTLP traces", {
-            cause,
-            otlpTracesUrl: HttpObservability.redactConfiguredUrl(otlpTracesUrl),
-          }),
-        ),
-        // The configured URL can carry a collector key under any query name.
-        HttpObservability.redactingEveryUrlParam,
-        Effect.orElseSucceed(() =>
-          HttpServerResponse.text("Trace export failed.", { status: 502 }),
-        ),
-      );
+    return HttpServerResponse.empty({ status: 204 });
   }).pipe(
     Effect.catchTags({
       EnvironmentAuthInvalidError: HttpServerRespondable.toResponse,

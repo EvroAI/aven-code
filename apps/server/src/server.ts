@@ -23,6 +23,7 @@ import { EnvironmentHttpApi, type RepositoryIdentity } from "@t3tools/contracts"
 import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Cause from "effect/Cause";
+import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -80,15 +81,13 @@ import * as DelegatedTaskAnalytics from "./telemetry/DelegatedTaskAnalytics.ts";
 import * as ProviderUsageAnalytics from "./telemetry/ProviderUsageAnalytics.ts";
 import * as ModelManifest from "./provider/ModelManifest.ts";
 import * as ResetCreditCoordinator from "./provider/resetCreditCoordinator.ts";
-import * as EventNdjsonLogger from "./provider/EventNdjsonLogger.ts";
+import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRegistrySupport";
 import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
 import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as OpenCodeRuntime from "@t3tools/provider-opencode/server/OpenCodeRuntime";
-import * as OpenCodeServerLedger from "@t3tools/provider-opencode/server/OpenCodeServerLedger";
 import * as ProviderHostLive from "./provider/ProviderHostLive.ts";
 import * as ProviderMaintenanceRunner from "./provider/providerMaintenanceRunner.ts";
 import * as DocumentText from "./provider/DocumentText.ts";
-import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRegistrySupport";
 import * as CheckpointDiffQuery from "./checkpointing/CheckpointDiffQuery.ts";
 import * as NativeChildWorkQuery from "./orchestration-v2/NativeChildWorkQuery.ts";
 import * as CheckpointStore from "./checkpointing/CheckpointStore.ts";
@@ -191,7 +190,7 @@ import * as RemoteOpenTargets from "./environment/RemoteOpenTargets.ts";
 import * as AuthHttp from "./auth/http.ts";
 import * as ReplayMarkers from "./auth/replayMarkers.ts";
 import * as ServerSecretStore from "./auth/ServerSecretStore.ts";
-import * as CodexManagedTokenBroker from "./provider/CodexManagedTokenBroker.ts";
+// CodexManagedTokenBroker stripped in lean Claude + Antigravity build.
 import * as WebhookRoute from "./scheduledTasks/webhookRoute.ts";
 import * as RelayDeliveryProof from "./scheduledTasks/RelayDeliveryProof.ts";
 import * as HeldHooksWaker from "./relay/HeldHooksWaker.ts";
@@ -284,26 +283,10 @@ const layerApplicationObservability = EventLoopMonitor.layer.pipe(
   Layer.provideMerge(layerResourceAttribution),
 );
 
-// Share rotation state so driver loggers cannot race.
-const layerProviderEventLoggers = Layer.effect(
+// Opt-in only: avoids 512 MiB continuous NDJSON disk churn + 16-depth sanitization on every provider event.
+const layerProviderEventLoggers = Layer.succeed(
   ProviderEventLoggers.ProviderEventLoggers,
-  Effect.gen(function* () {
-    const { providerEventLogPath } = yield* ServerConfig.ServerConfig;
-    const attribution = yield* ResourceAttribution.ResourceAttribution;
-    const store = yield* EventNdjsonLogger.makeEventNdjsonLogStore(providerEventLogPath, {
-      attribution,
-    }).pipe(
-      Effect.catch((error) =>
-        Effect.logWarning(error.message, { error }).pipe(
-          Effect.annotateLogs({ scope: "provider-observability" }),
-          Effect.as(undefined),
-        ),
-      ),
-    );
-    if (!store) return ProviderEventLoggers.NoOpProviderEventLoggers;
-    yield* Effect.addFinalizer(() => store.close());
-    return { native: store.logger("native"), canonical: store.logger("canonical") };
-  }),
+  ProviderEventLoggers.NoOpProviderEventLoggers,
 );
 
 const layerPtyAdapter = NodePtyAdapter.layer;
@@ -421,11 +404,10 @@ const layerHttpServer = Layer.unwrap(
         host: bindHost,
         port: config.port,
         gracefulShutdownTimeout: HTTP_PREEMPTIVE_SHUTDOWN_GRACE_MS,
-        // Context takeover stays enabled (ws default) so the compression
-        // window is shared across frames — that also makes small frames cheap
-        // to compress, so no size threshold is set (ws only honors
-        // `threshold` when context takeover is disabled).
-        websocket: { perMessageDeflate: true },
+        // Disable perMessageDeflate on local loopback to avoid pointless zlib CPU + ~300 KiB/conn RAM.
+        websocket: {
+          perMessageDeflate: bindHost !== "127.0.0.1" && bindHost !== "::1",
+        },
       },
     ).pipe(Layer.merge(layerSpawner), Layer.merge(layerFileSystem));
   }),
@@ -459,6 +441,8 @@ const layerRepositoryIdentityResolver = Layer.effect(
     return yield* RepositoryIdentityResolver.make({
       refine: Effect.fn(function* (identity: RepositoryIdentity) {
         const claimed = identity.provider !== undefined && identity.provider !== "unknown";
+        // Skip driver fan-out for local repos with no remote URL.
+        if (!claimed && !identity.locator.remoteUrl) return identity;
         for (const { kind } of sourceControlDefinitions.definitions) {
           // A host refines only identities it claimed or no host did, so others stay unloaded.
           if (claimed && kind !== identity.provider) continue;
@@ -852,9 +836,47 @@ const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
   ),
 );
 
+const layerAcpRegistryCatalogDisabled = Layer.succeed(
+  AcpRegistrySupport.AcpRegistryCatalog,
+  AcpRegistrySupport.AcpRegistryCatalog.of({
+    search: Effect.fnUntraced(function* () {
+      return { agents: [], totalCount: 0, fetchedAt: DateTime.formatIso(yield* DateTime.now) };
+    }),
+    prepare: Effect.fnUntraced(function* () {
+      return yield* new AcpRegistrySupport.AcpRegistryError({
+        reason: "unsupported_platform",
+        detail: "ACP Registry is disabled in this optimized build.",
+      });
+    }),
+    refreshIndex: Effect.fnUntraced(function* () {
+      return false;
+    }),
+    invalidateIndex: Effect.fnUntraced(function* () {}),
+    inspect: Effect.fnUntraced(function* () {
+      return yield* new AcpRegistrySupport.AcpRegistryError({
+        reason: "unsupported_platform",
+        detail: "ACP Registry is disabled in this optimized build.",
+      });
+    }),
+    resolve: Effect.fnUntraced(function* () {
+      return yield* new AcpRegistrySupport.AcpRegistryError({
+        reason: "unsupported_platform",
+        detail: "ACP Registry is disabled in this optimized build.",
+      });
+    }),
+    uninstallManagedBinary: Effect.fnUntraced(function* () {
+      return yield* new AcpRegistrySupport.AcpRegistryError({
+        reason: "unsupported_platform",
+        detail: "ACP Registry is disabled in this optimized build.",
+      });
+    }),
+  }),
+);
+
 const layerRuntimeCoreDependencies = layerRuntimeCoreDependenciesBase.pipe(
+  Layer.provideMerge(AcpRegistryRuntimeCoordinator.layer),
+  Layer.provideMerge(layerAcpRegistryCatalogDisabled),
   Layer.provideMerge(layerPtyAdapter),
-  Layer.provideMerge(AcpRegistrySupport.layerFromHost.pipe(Layer.provide(ProviderHostLive.layer))),
   Layer.provideMerge(
     Layer.mergeAll(
       layerProviderEventLoggers,
@@ -864,23 +886,10 @@ const layerRuntimeCoreDependencies = layerRuntimeCoreDependenciesBase.pipe(
       McpProviderSessions.layer,
     ),
   ),
-  Layer.provideMerge(
-    OpenCodeRuntime.layer.pipe(
-      Layer.provide(
-        Layer.unwrap(
-          Effect.gen(function* () {
-            const config = yield* ServerConfig.ServerConfig;
-            return OpenCodeServerLedger.layer({ stateDir: config.stateDir });
-          }),
-        ),
-      ),
-    ),
-  ),
   Layer.provideMerge(layerWorkspace),
   Layer.provideMerge(ProjectEnrichmentService.layer),
   Layer.provideMerge(Layer.mergeAll(NativeAppIconResolver.layer, layerProjectFaviconResolver)),
   Layer.provideMerge(layerRepositoryIdentityResolver),
-  Layer.provideMerge(CodexManagedTokenBroker.layer),
   Layer.provideMerge(layerServerEnvironment),
   Layer.provideMerge(layerAuth),
   Layer.provideMerge(

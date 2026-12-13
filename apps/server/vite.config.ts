@@ -118,7 +118,8 @@ export default mergeConfig(
           ? ["src/binMain.ts"]
           : ["src/bin.ts", "src/claude-history-worker.ts"],
       outDir: packBootstrap ? "dist-exe" : packExecutable ? cliAssetDir : "dist",
-      sourcemap: !packExecutable,
+      // Hidden maps let build-desktop-artifact verify native loaders stay external; DESKTOP_FILE_EXCLUSIONS strips *.map from app.asar.
+      sourcemap: "hidden",
       // V8 keeps every loaded module's source resident.
       minify: true,
       clean: true,
@@ -158,6 +159,7 @@ export default mergeConfig(
         js: "#!/usr/bin/env node\n",
       },
       define: {
+        ...(process.platform === "darwin" ? { "process.platform": JSON.stringify("darwin") } : {}),
         __T3CODE_BUILD_CHANNEL__: JSON.stringify(cliBuildChannel),
         __T3CODE_TELEMETRY_CHANNEL__: JSON.stringify(telemetryChannel),
         __T3CODE_BUILD_RELAY_URL__: JSON.stringify(repoEnv.T3CODE_RELAY_URL?.trim() ?? ""),

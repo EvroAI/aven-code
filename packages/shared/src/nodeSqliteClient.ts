@@ -213,7 +213,7 @@ try {
     readOnly: workerData.readOnly,
     allowExtension: workerData.allowExtension,
   });
-  next.exec("PRAGMA busy_timeout = 5000;");
+  next.exec("PRAGMA busy_timeout = 5000; PRAGMA temp_store = MEMORY; PRAGMA mmap_size = 268435456; PRAGMA cache_size = -8000;");
   // Reads the header, so a file that is not a database fails here rather than on first use.
   const mode = String(next.prepare("PRAGMA journal_mode").get().journal_mode).toLowerCase();
   // Without WAL a reader's shared lock blocks the writer's commits, so refuse.
@@ -226,6 +226,7 @@ try {
   parentPort.postMessage({ type: "unavailable", ...describe(error) });
 }
 const statements = new Map();
+const statementHasRows = new WeakMap();
 const prepare = (sql, cached) => {
   if (!cached) return db.prepare(sql);
   let statement = statements.get(sql);
@@ -237,6 +238,14 @@ const prepare = (sql, cached) => {
   }
   statements.set(sql, statement);
   return statement;
+};
+const hasResultRows = (statement) => {
+  let cached = statementHasRows.get(statement);
+  if (cached === undefined) {
+    cached = statement.columns().length > 0;
+    statementHasRows.set(statement, cached);
+  }
+  return cached;
 };
 parentPort.on("message", (request) => {
   if (request.type === "close") {
@@ -258,7 +267,7 @@ parentPort.on("message", (request) => {
     const statement = prepare(sql, cached);
     operation = "execute";
     statement.setReadBigInts(safeIntegers);
-    if (statement.columns().length > 0) {
+    if (hasResultRows(statement)) {
       statement.setReturnArrays(values);
       let rows = [];
       let bytes = 0;
@@ -351,8 +360,8 @@ const failedWith = (
 // Read-transaction cleanup succeeds after worker exit because it can no longer change anything.
 const endsReadTransaction = (sql: string) => /^\s*ROLLBACK\b|^\s*COMMIT\b/i.test(sql);
 
-// WAL readers run concurrently; one worker serialized every read behind the slowest transaction.
-const READER_POOL_SIZE = 4;
+// 2 mmap-backed reader workers saturate Apple Silicon reads while saving ~40-60 MB RSS vs 4 isolates.
+const READER_POOL_SIZE = 2;
 const READER_STARTUP_TIMEOUT = Duration.seconds(10);
 const READER_RETRY_DELAY = Duration.seconds(1);
 const READER_RETRY_MAX_DELAY = Duration.minutes(1);
@@ -362,7 +371,7 @@ const makeWorkerConnection = Effect.fnUntraced(function* (options: {
   readonly filename: string;
   readonly role: "reader" | "writer";
   readonly readOnly: boolean;
-  readonly onReply?: () => void;
+  readonly onReply?: (sql: string) => void;
 }) {
   const label = options.role === "reader" ? "Database reader" : "Database writer";
   const readOnly = options.readOnly;
@@ -394,10 +403,13 @@ const makeWorkerConnection = Effect.fnUntraced(function* (options: {
     const started = new Promise<WorkerStartup>((resolve) => {
       announce = resolve;
     });
+    // Each worker is serialized by a 1-permit Semaphore, so one SharedArrayBuffer per worker avoids per-query allocation.
+    const sharedReceived = new Int32Array(new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT));
     let stoppedMessage: string | undefined;
     const pending = new Map<
       number,
       {
+        readonly sql: string;
         readonly endsTransaction: boolean;
         readonly received: Int32Array;
         readonly rows: Array<unknown>;
@@ -434,7 +446,7 @@ const makeWorkerConnection = Effect.fnUntraced(function* (options: {
       }
       pending.delete(reply.id);
       if (pending.size === 0) worker.unref();
-      options.onReply?.();
+      options.onReply?.(request.sql);
       if ("rows" in reply && request.rows.length > 0) {
         for (const row of reply.rows) request.rows.push(row);
         request.resume({ id: reply.id, rows: request.rows });
@@ -459,8 +471,9 @@ const makeWorkerConnection = Effect.fnUntraced(function* (options: {
         const safeIntegers = Boolean(Context.get(fiber.context, Client.SafeIntegers));
         const reply = Effect.callback<ReadonlyArray<any>, SqlError>((resume) => {
           const id = nextRequestId++;
-          const received = new Int32Array(new SharedArrayBuffer(Int32Array.BYTES_PER_ELEMENT));
+          const received = sharedReceived;
           pending.set(id, {
+            sql: input.sql,
             endsTransaction,
             received,
             rows: [],
@@ -669,9 +682,10 @@ const makeReader = Effect.fnUntraced(function* (filename: string, pool: { unavai
 // A checkpoint copies WAL pages into the database and syncs it. On the writer's thread every
 // write would wait for that sync, so a second connection checkpoints beside the writes.
 const CHECKPOINT_FRAMES = 1000;
-const CHECKPOINT_IDLE_MS = 100;
+const CHECKPOINT_IDLE_MS = 2_500;
 // If checkpoints fall behind constant writes, the writer checkpoints itself, delaying writes only.
 const WRITER_BACKSTOP_FRAMES = 10_000;
+const isNonMutatingSql = (sql: string) => /^\s*(?:SELECT|PRAGMA|EXPLAIN|BEGIN)\b/i.test(sql);
 
 const checkpointWorkerSource = `
 const { parentPort, workerData } = require("node:worker_threads");
@@ -934,7 +948,9 @@ const make = Effect.fn("makeWithDatabase")(function* (
         filename: options.filename,
         role: "writer",
         readOnly: options.readonly ?? false,
-        onReply: () => checkpointAfterWrite?.(),
+        onReply: (sql) => {
+          if (!isNonMutatingSql(sql)) checkpointAfterWrite?.();
+        },
       })
     : Effect.succeed(yield* makeConnection);
   // Opening now fails the layer for a file that is not a database, not its first query.

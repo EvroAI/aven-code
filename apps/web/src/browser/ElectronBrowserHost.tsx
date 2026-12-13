@@ -82,7 +82,16 @@ function startAnnotationThemeSync(preview: DesktopPreviewBridge): () => void {
     attributes: true,
     attributeFilter: ["class", "style"],
   });
-  const headObserver = new MutationObserver(syncTheme);
+  const headObserver = new MutationObserver((records) => {
+    // Ignore <title> text updates so switching threads or run status does not trigger getComputedStyle.
+    const affectsStyles = records.some((record) => {
+      const target = record.target;
+      if (target instanceof HTMLTitleElement) return false;
+      if (target instanceof Text && target.parentElement instanceof HTMLTitleElement) return false;
+      return true;
+    });
+    if (affectsStyles) syncTheme();
+  });
   headObserver.observe(document.head, {
     childList: true,
     subtree: true,

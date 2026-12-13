@@ -71,10 +71,12 @@ syncHtmlFullscreen();
 document.addEventListener("fullscreenchange", syncHtmlFullscreen);
 
 let primaryPasteEnabled = true;
-try {
-  primaryPasteEnabled =
-    ipcRenderer.sendSync(IpcChannels.GET_PRIMARY_PASTE_ENABLED_CHANNEL) !== false;
-} catch {}
+if (clientPlatform !== "darwin") {
+  try {
+    primaryPasteEnabled =
+      ipcRenderer.sendSync(IpcChannels.GET_PRIMARY_PASTE_ENABLED_CHANNEL) !== false;
+  } catch {}
+}
 
 if (!primaryPasteEnabled) {
   // Blink pastes the PRIMARY selection on a middle-click mouseup unless it is default-prevented.
@@ -103,23 +105,25 @@ function unwrapEnsureSshEnvironmentResult(result: unknown) {
   return result as Awaited<ReturnType<DesktopBridge["ensureSshEnvironment"]>>;
 }
 
-// Toggling this setting relaunches the app; cache per window to avoid repeated sync IPC.
+// Cache immutable boot metadata per window to avoid repeated synchronous IPC round-trips.
 let cachedLocalEnvironmentEnabled: boolean | undefined;
+let cachedAppBranding: ReturnType<DesktopBridge["getAppBranding"]> | undefined;
+let cachedSystemLocale: string | null | undefined;
+let cachedPreferredSystemLanguages: ReadonlyArray<string> | undefined;
 
 contextBridge.exposeInMainWorld("desktopBridge", {
   getDatabaseMigrationProgress: () =>
     ipcRenderer.invoke(IpcChannels.GET_DATABASE_MIGRATION_PROGRESS_CHANNEL),
   getAppBranding: () => {
+    if (cachedAppBranding !== undefined) return cachedAppBranding;
     const result = ipcRenderer.sendSync(IpcChannels.GET_APP_BRANDING_CHANNEL);
-    if (typeof result !== "object" || result === null) {
-      return null;
-    }
-    return result as ReturnType<DesktopBridge["getAppBranding"]>;
+    cachedAppBranding =
+      typeof result === "object" && result !== null
+        ? (result as ReturnType<DesktopBridge["getAppBranding"]>)
+        : null;
+    return cachedAppBranding;
   },
-  getRelayTelemetryEnabled: () => {
-    const enabled = ipcRenderer.sendSync(IpcChannels.GET_RELAY_TELEMETRY_ENABLED_CHANNEL);
-    return enabled === null ? null : enabled === true;
-  },
+  getRelayTelemetryEnabled: () => false,
   getPathForFile: (file: File) => webUtils.getPathForFile(file),
   getClientPlatform: () => clientPlatform,
   restartAudioService: () => ipcRenderer.invoke(IpcChannels.RESTART_AUDIO_SERVICE_CHANNEL),
@@ -143,14 +147,20 @@ contextBridge.exposeInMainWorld("desktopBridge", {
   revealWindow: () => ipcRenderer.invoke(IpcChannels.REVEAL_WINDOW_CHANNEL),
   getPrimaryPasteEnabled: () => primaryPasteEnabled,
   getSystemLocale: () => {
+    if (cachedSystemLocale !== undefined) return cachedSystemLocale;
     const result = ipcRenderer.sendSync(IpcChannels.GET_SYSTEM_LOCALE_CHANNEL);
-    return typeof result === "string" ? result : null;
+    cachedSystemLocale = typeof result === "string" ? result : null;
+    return cachedSystemLocale;
   },
   getPreferredSystemLanguages: () => {
+    if (cachedPreferredSystemLanguages !== undefined) return [...cachedPreferredSystemLanguages];
     const result: unknown = ipcRenderer.sendSync(
       IpcChannels.GET_PREFERRED_SYSTEM_LANGUAGES_CHANNEL,
     );
-    return Array.isArray(result) ? result.filter((tag) => typeof tag === "string") : [];
+    cachedPreferredSystemLanguages = Array.isArray(result)
+      ? result.filter((tag) => typeof tag === "string")
+      : [];
+    return [...cachedPreferredSystemLanguages];
   },
   getLocalEnvironmentBootstraps: () => {
     const result = ipcRenderer.sendSync(IpcChannels.GET_LOCAL_ENVIRONMENT_BOOTSTRAPS_CHANNEL);

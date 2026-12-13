@@ -39,7 +39,7 @@ describe("claudeUsageResponseToLimits", () => {
           {
             id: "five_hour",
             kind: "session",
-            label: "Session",
+            label: "Session (5h)",
             usedPercent: 54,
             windowDurationMins: 300,
             resetsAt: "2026-07-18T14:39:00.000Z",
@@ -47,7 +47,7 @@ describe("claudeUsageResponseToLimits", () => {
           {
             id: "seven_day",
             kind: "weekly",
-            label: "Weekly",
+            label: "Weekly (7d)",
             usedPercent: 18.4,
             windowDurationMins: 10080,
             resetsAt: "2026-07-24T08:59:00.000Z",
@@ -59,6 +59,13 @@ describe("claudeUsageResponseToLimits", () => {
             usedPercent: 73,
             windowDurationMins: 10080,
             resetsAt: "2026-07-24T08:59:00.000Z",
+          },
+          {
+            id: "seven_day_opus",
+            kind: "weekly",
+            label: "Weekly · Opus",
+            usedPercent: 3,
+            windowDurationMins: 10080,
           },
         ],
       },
@@ -116,7 +123,7 @@ describe("claudeUsageResponseToLimits", () => {
       {
         id: "five_hour",
         kind: "session",
-        label: "Session",
+        label: "Session (5h)",
         usedPercent: 12,
         windowDurationMins: 300,
       },
@@ -142,7 +149,7 @@ describe("claudeRateLimitEventToUpdate", () => {
         {
           id: "seven_day",
           kind: "weekly",
-          label: "Weekly",
+          label: "Weekly (7d)",
           usedPercent: 85,
           windowDurationMins: 10080,
           resetsAt: "2026-07-14T03:33:20.000Z",

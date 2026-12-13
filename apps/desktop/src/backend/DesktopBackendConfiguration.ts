@@ -22,7 +22,7 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as SynchronizedRef from "effect/SynchronizedRef";
 
-import serverPackageJson from "../../../server/package.json" with { type: "json" };
+const SERVER_NODE_ENGINE_RANGE = "^22.16 || ^23.11 || >=24.10";
 
 import * as DesktopBackendManager from "./DesktopBackendManager.ts";
 import * as DesktopCliShim from "../app/DesktopCliShim.ts";
@@ -383,7 +383,7 @@ const runWslPreflight = Effect.fn("desktop.backendConfiguration.wslPreflight")(f
 
   const nodePtyOptions = {
     allowBuild: input.allowBuild,
-    nodeEngineRange: serverPackageJson.engines.node,
+    nodeEngineRange: SERVER_NODE_ENGINE_RANGE,
   };
   const failedNodePty = (result: FailedNodePtyResult) =>
     ({
@@ -568,6 +568,9 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
       executablePath: process.execPath,
       // Packaged builds have a separate cache; --require prevents cache settings leaking to provider subprocesses.
       args: [
+        "--no-warnings",
+        "--max-semi-space-size=32",
+        "--max-old-space-size=1536",
         ...(environment.isPackaged ? ["--require", environment.compileCachePath] : []),
         environment.backendEntryPath,
         "--bootstrap-fd",

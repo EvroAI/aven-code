@@ -13,7 +13,7 @@ import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
 } from "@t3tools/shared/usageLimits";
-import { GaugeIcon } from "lucide-react";
+import { ArrowRightLeftIcon, GaugeIcon } from "lucide-react";
 import { useState } from "react";
 import { useDeadlinePassed } from "../../hooks/useDeadline";
 import { OpenAI } from "../Icons";
@@ -23,6 +23,11 @@ import { formatUpcomingTimestamp } from "../../timestampFormat";
 import { toastManager } from "../ui/toast";
 import type { ComposerBannerStackItem } from "./ComposerBannerStack";
 import { copyAdminRequest } from "./ThreadErrorBanner";
+
+type FallbackAccountOption = {
+  readonly displayName: string;
+  readonly remainingPercent: number | null;
+};
 
 type RecoveryProps = {
   runId: RunId;
@@ -36,6 +41,8 @@ type RecoveryProps = {
   timestampFormat: TimestampFormat;
   resetPassed?: boolean;
   displayPassed?: boolean;
+  fallbackAccount?: FallbackAccountOption | null | undefined;
+  onSwitchAccount?: (() => Promise<void>) | undefined;
   onChange: (recovery: OrchestrationV2LimitRecoveryUpdate) => Promise<void>;
 };
 
@@ -95,9 +102,26 @@ function usageLimitRecoveryBannerItem(
   const displayPassed = props.displayPassed ?? (displayAtMs !== null && displayAtMs <= Date.now());
   const workspaceLimit = errorCode === CHATGPT_WORKSPACE_USAGE_LIMIT_CODE;
   const chatGptLimit = workspaceLimit || errorCode === CHATGPT_USAGE_LIMIT_CODE;
+  const fallbackAccount = props.fallbackAccount ?? null;
+  const onSwitchAccount = props.onSwitchAccount;
+  const switchAccountAction =
+    !props.settled && !props.requestPending && fallbackAccount !== null && onSwitchAccount ? (
+      <SwitchAccountAction
+        key={`${runId}:switch:${fallbackAccount.displayName}`}
+        fallbackAccount={fallbackAccount}
+        onSwitchAccount={onSwitchAccount}
+      />
+    ) : null;
   const recoveryActions = canSchedule ? (
     <RecoveryActions key={`${runId}:${resetAt}`} {...props} />
   ) : null;
+  const combinedActions =
+    switchAccountAction || recoveryActions ? (
+      <>
+        {switchAccountAction}
+        {recoveryActions}
+      </>
+    ) : null;
   const resumesUpcoming = resumes && !displayPassed;
   const shownAt = resumesUpcoming ? displayAt : resetAt;
   const formattedTime = shownAt
@@ -119,7 +143,7 @@ function usageLimitRecoveryBannerItem(
       icon: <GaugeIcon />,
       title: resolve(msg("Usage limit reached")),
       description: resetDescription,
-      actions: recoveryActions,
+      actions: combinedActions,
     };
   }
   // OpenAI's partner guidelines specify this ChatGPT notice and its actions.
@@ -136,7 +160,7 @@ function usageLimitRecoveryBannerItem(
       : resetDescription,
     actions: (
       <>
-        {recoveryActions}
+        {combinedActions}
         {workspaceLimit ? (
           <Button size="xs" variant="ghost" onClick={copyAdminRequest}>
             <T>Copy request for admin</T>
@@ -147,6 +171,51 @@ function usageLimitRecoveryBannerItem(
       </>
     ),
   };
+}
+
+function SwitchAccountAction({
+  fallbackAccount,
+  onSwitchAccount,
+}: {
+  readonly fallbackAccount: FallbackAccountOption;
+  readonly onSwitchAccount: () => Promise<void>;
+}) {
+  const gt = useGT();
+  const [switching, setSwitching] = useState(false);
+
+  async function handleSwitch() {
+    if (switching) return;
+    setSwitching(true);
+    try {
+      await onSwitchAccount();
+    } catch (cause) {
+      toastManager.add({
+        type: "error",
+        title: m(msg("Could not switch account")),
+        description: thrownErrorMessage(cause, m) ?? m(msg("An error occurred.")),
+      });
+    } finally {
+      setSwitching(false);
+    }
+  }
+
+  return (
+    <Button
+      size="xs"
+      variant="outline"
+      disabled={switching}
+      onClick={() => void handleSwitch()}
+    >
+      <ArrowRightLeftIcon aria-hidden />
+      <span>
+        {switching
+          ? gt`Switching…`
+          : fallbackAccount.remainingPercent !== null
+            ? gt`Switch to ${{ account: fallbackAccount.displayName }} (${{ left: fallbackAccount.remainingPercent }}%)`
+            : gt`Switch to ${{ account: fallbackAccount.displayName }}`}
+      </span>
+    </Button>
+  );
 }
 
 function RecoveryActions({ runId, resetAt, recovery, snoozedUntil, onChange }: RecoveryProps) {

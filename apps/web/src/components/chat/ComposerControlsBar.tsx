@@ -5,6 +5,7 @@ import { type AppModelOption } from "../../modelSelection";
 import { useGT, useMessages } from "gt-react";
 import { CircleAlertIcon } from "lucide-react";
 import { CompactComposerControlsMenu } from "./CompactComposerControlsMenu";
+import { ComposerAccountSwitcher } from "./ComposerAccountSwitcher";
 import { ComposerControl } from "./ComposerControl";
 import {
   ComposerFooterModeControls,
@@ -266,6 +267,22 @@ export function ComposerControlsBar(props: {
   ) : (
     <>
       {composerModelPicker}
+      <ComposerAccountSwitcher
+        environmentId={environmentId}
+        selectedProvider={selectedProvider}
+        selectedInstanceId={
+          providerCatalogPending
+            ? (activeThreadModelSelection?.instanceId ?? selectedInstanceId)
+            : selectedInstanceId
+        }
+        selectedModel={selectedModel}
+        size={controlSize}
+        disabled={providerCatalogPending || isSendBusy}
+        onSelectAccount={(instanceId, model) => {
+          onMultipleModelSelectionsChange(null);
+          onProviderModelSelect(instanceId, model);
+        }}
+      />
 
       <>
         {restingBlockDefs.map((def, index) => {

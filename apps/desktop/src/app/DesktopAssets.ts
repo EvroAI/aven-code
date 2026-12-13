@@ -124,14 +124,20 @@ export const make = Effect.gen(function* () {
   const context = yield* Effect.context<
     FileSystem.FileSystem | DesktopEnvironment.DesktopEnvironment
   >();
-  const [ico, icns, png] = yield* Effect.all(
-    [resolveIconPath("ico"), resolveIconPath("icns"), resolveIconPath("png")] as const,
-    { concurrency: "unbounded" },
+  // Resolve icon files lazily on first use; packaged macOS never queries them at boot.
+  const iconPaths = yield* Effect.cached(
+    Effect.all(
+      [resolveIconPath("ico"), resolveIconPath("icns"), resolveIconPath("png")] as const,
+      { concurrency: "unbounded" },
+    ).pipe(
+      Effect.map(([ico, icns, png]): DesktopIconPaths => ({ ico, icns, png })),
+      Effect.provide(context),
+      Effect.orDie,
+    ),
   );
-  const iconPaths = { ico, icns, png } satisfies DesktopIconPaths;
 
   return DesktopAssets.of({
-    iconPaths: Effect.succeed(iconPaths),
+    iconPaths,
     resolveResourcePath: Effect.fn("desktop.assets.resolveResourcePath.scoped")(
       function* (fileName) {
         return yield* resolveResourcePath(fileName).pipe(Effect.provide(context));

@@ -610,6 +610,10 @@ function PoolWindowCard({
 }) {
   const m = useMessages();
   const nextRefill = pool.resets.find((reset) => reset.at > now && reset.restoresPercent > 0);
+  const singleWindow = pool.columns.length === 1 ? pool.columns[0]?.window : undefined;
+  const singleResetLabel = singleWindow ? formatResetsIn(singleWindow, now, m, "refill") : null;
+  const accountRows = pool.columns.length > 1 ? pool.columns : [];
+
   return (
     <div className="grid items-center gap-x-6 gap-y-3 rounded-lg border border-border/60 p-4 md:grid-cols-[11rem_minmax(0,1fr)]">
       <div className="flex flex-col gap-1">
@@ -636,9 +640,42 @@ function PoolWindowCard({
               in <Var>{formatDuration(nextRefill.at - now, m)}</Var>
             </T>
           </span>
+        ) : singleResetLabel ? (
+          <span className="text-xs text-muted-foreground tabular-nums">{singleResetLabel}</span>
         ) : null}
       </div>
       <PoolBar pool={pool} color={color} now={now} />
+      {accountRows.length > 0 ? (
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-border/40 pt-2.5 text-xs md:col-span-2">
+          {accountRows.map((member) => {
+            const memberWindow = member.window;
+            if (!memberWindow) return null;
+            const memberColor = normalizeProviderAccentColor(member.account.accentColor) ?? color;
+            const left = remainingPercent(memberWindow);
+            const used = Math.round(Math.max(0, Math.min(100, memberWindow.usedPercent)));
+            const reset = formatResetsIn(memberWindow, now, m, "refill");
+            return (
+              <div
+                key={member.account.key}
+                className="flex min-w-0 items-center gap-2 text-muted-foreground"
+              >
+                <span
+                  aria-hidden
+                  className="size-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: memberColor }}
+                />
+                <span className="max-w-48 truncate font-medium text-foreground">
+                  {member.account.displayName ?? member.account.email ?? member.account.key}
+                </span>
+                <span className="tabular-nums text-foreground/90">
+                  {left}% <T context="remaining usage percentage">left</T> ({used}%)
+                </span>
+                {reset ? <span className="tabular-nums text-muted-foreground">{reset}</span> : null}
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
       {description ? (
         <p className="text-xs text-muted-foreground md:col-span-2">{description}</p>
       ) : null}

@@ -205,7 +205,7 @@ const proxyRequest = Effect.fn("desktop.protocol.proxyRequest")(function* (
   return withContentSecurityPolicy(response, contentSecurityPolicy);
 });
 
-const serveDesktopAsset = Effect.fn("desktop.protocol.serveAsset")(function* (
+const serveDesktopAsset = Effect.fnUntraced(function* (
   request: Request,
   assetDirectory: string,
 ) {
@@ -238,9 +238,11 @@ const serveDesktopAsset = Effect.fn("desktop.protocol.serveAsset")(function* (
     contents.buffer instanceof ArrayBuffer
       ? new Uint8Array(contents.buffer, contents.byteOffset, contents.byteLength)
       : new Uint8Array(contents);
+  const isHashedAsset = pathname.startsWith("/assets/");
   return new Response(request.method === "HEAD" ? null : body, {
     headers: {
       "content-type": Option.getOrElse(Mime.getType(filePath), () => "application/octet-stream"),
+      "cache-control": isHashedAsset ? "public, max-age=31536000, immutable" : "no-cache",
     },
   });
 });
