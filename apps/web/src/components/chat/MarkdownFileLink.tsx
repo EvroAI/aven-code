@@ -339,12 +339,16 @@ export const MarkdownFileLink = memo(function MarkdownFileLink({
   const canOpenInEditor = onOpen !== undefined;
   const canOpenInBrowser = onOpenInBrowser !== undefined;
   const canOpenInPanel = threadRef !== undefined && Boolean(panelPath);
-  const hasPrimaryAction = hasMarkdownFilePrimaryAction({
-    canOpenInEditor,
-    canOpenInBrowser,
-    canOpenInPanel,
-    canOpenMedia: onOpenMedia !== undefined,
-  });
+  // Aven Code: a plain click reveals the file or folder in Finder; Option-click keeps the old action.
+  const revealsOnClick = onReveal !== undefined && revealLabel !== undefined;
+  const hasPrimaryAction =
+    revealsOnClick ||
+    hasMarkdownFilePrimaryAction({
+      canOpenInEditor,
+      canOpenInBrowser,
+      canOpenInPanel,
+      canOpenMedia: onOpenMedia !== undefined,
+    });
   const useBrowserPrimaryAction = shouldUseMarkdownFileBrowserPrimaryAction({
     canOpenInEditor,
     canOpenInBrowser,
@@ -356,6 +360,10 @@ export const MarkdownFileLink = memo(function MarkdownFileLink({
     event.stopPropagation();
     if (onOpen && shouldOpenMarkdownFileLinkInEditor(event)) {
       handleOpenInEditor();
+      return;
+    }
+    if (revealsOnClick && !event.altKey) {
+      handleRevealInFileManager();
       return;
     }
     if (useBrowserPrimaryAction) {

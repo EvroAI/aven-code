@@ -253,7 +253,9 @@ function sectionAtSidebarSlot(items: readonly SidebarListItem[], index: number):
   for (let i = 0; i < index && i < items.length; i += 1) {
     const item = items[i]!;
     if (item.kind !== "marker") continue;
-    if (item.marker === "pinned-divider") section = "active";
+    // Aven Code: Working lists first, so the pinned header ends it.
+    if (item.marker === "pinned-header") section = "pinned";
+    else if (item.marker === "pinned-divider") section = "active";
     else if (item.marker === "working-header") section = "working";
     else if (item.marker === "snoozed-header") section = "snoozed";
     else if (item.marker === "settled-header") section = "settled";
@@ -336,18 +338,20 @@ export function resolveSidebarDropTarget(
   const pinnedRows: string[] = [];
   const activeRows: string[] = [];
   let listsGroup = active.kind === "group" || active.group !== undefined;
-  let currentSection: SidebarSection = "pinned";
+  // Aven Code: Working lists above Pinned, so its rows are skipped until the pinned header.
+  let currentSection: SidebarSection = moved.some(
+    (item) => item.kind === "marker" && item.marker === "working-header",
+  )
+    ? "working"
+    : "pinned";
   for (const item of moved) {
     if (item.kind === "marker") {
-      if (item.marker === "pinned-divider") currentSection = "active";
-      else if (
-        item.marker === "working-header" ||
-        item.marker === "snoozed-header" ||
-        item.marker === "settled-header"
-      )
-        break;
+      if (item.marker === "pinned-header") currentSection = "pinned";
+      else if (item.marker === "pinned-divider") currentSection = "active";
+      else if (item.marker === "snoozed-header" || item.marker === "settled-header") break;
       continue;
     }
+    if (currentSection === "working") continue;
     (currentSection === "pinned" ? pinnedRows : activeRows).push(item.key);
     if (item.kind === "thread")
       (currentSection === "pinned" ? pinnedOrder : activeOrder).push(item.key);
@@ -388,9 +392,9 @@ export function resolveSidebarDropTarget(
     if (item.kind === "marker") {
       // The Pinned label and the placeholders sit inside a section, before its rows. A drop on
       // one still has the section's first row as its bound; without it the keys sort last.
-      return item.marker === "pinned-header" || item.marker.endsWith("-placeholder")
-        ? lead(index + step, step)
-        : null;
+      // Aven Code: above the Pinned label sits the Working shelf, which bounds nothing.
+      if (item.marker === "pinned-header") return step === 1 ? lead(index + step, step) : null;
+      return item.marker.endsWith("-placeholder") ? lead(index + step, step) : null;
     }
     // In Active, a unit is bounded only by units of its own kind.
     if (section === "active" && loose(item) === (group !== null)) return lead(index + step, step);

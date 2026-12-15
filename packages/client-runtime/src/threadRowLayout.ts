@@ -76,19 +76,22 @@ type DefaultStoredLayout = Readonly<Record<SidebarRowLine, ReadonlyArray<string>
 // Stored as "id" or "id:form". Spacers may repeat; every other item appears once.
 // The card as it looked before rows could be arranged, so nobody's sidebar changes until they edit
 // it. Running subagents is new; it only shows while a thread runs some.
+// Aven Code: two lines instead of three. The machine name is hidden and the badges join the top line.
 const DEFAULT_STORED_LAYOUT: DefaultStoredLayout = {
-  top: ["projectIcon", "projectName", "spacer", "time"],
-  middle: ["title"],
-  bottom: [
-    "environment:wide",
+  top: [
+    "projectIcon",
+    "projectName",
     "spacer",
     "terminals",
     "subagents",
     "pullRequest",
     "issues",
     "agents",
+    "time",
   ],
-  hidden: ["branch:wide"],
+  middle: ["title"],
+  bottom: [],
+  hidden: ["environment:wide", "branch:wide"],
 };
 
 const ITEM_IDS = new Set<string>(SIDEBAR_ROW_ITEMS.map((item) => item.id));
