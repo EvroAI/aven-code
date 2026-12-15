@@ -2872,3 +2872,78 @@ code {
 .messages-timeline-scroll:focus-visible {
   outline: none;
 }
+
+/* Aven Code: an iridescent ring turns around the send button. */
+@property --aven-send-ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.aven-send-ring {
+  position: relative;
+  border-radius: 9999px;
+}
+
+.aven-send-ring::before,
+.aven-send-ring::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--aven-send-ring-angle),
+    #ff375f,
+    #ff9f0a 8%,
+    #ffd60a 13%,
+    transparent 24%,
+    transparent 42%,
+    #64d2ff 52%,
+    #5e5ce6 60%,
+    #bf5af2 66%,
+    transparent 78%,
+    transparent 92%,
+    #ff375f
+  );
+  animation: aven-send-ring-spin 3.2s linear infinite;
+  transition: opacity 200ms;
+}
+
+/* The sharp ring, just outside the button. */
+.aven-send-ring::before {
+  inset: -3px;
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+}
+
+/* Its glow, a wider soft ring. */
+.aven-send-ring::after {
+  inset: -7px;
+  opacity: 0.55;
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 9px),
+    #000 calc(100% - 5px),
+    transparent 100%
+  );
+}
+
+.aven-send-ring:has(> button:disabled)::before {
+  opacity: 0.35;
+}
+
+.aven-send-ring:has(> button:disabled)::after {
+  opacity: 0.15;
+}
+
+@keyframes aven-send-ring-spin {
+  to {
+    --aven-send-ring-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .aven-send-ring::before,
+  .aven-send-ring::after {
+    animation: none;
+  }
+}

@@ -26,14 +26,15 @@ function compactWindowLabel(window: ServerProviderUsageWindow): string {
     suffix === "5-hour" ? "5h" : suffix === "Weekly" ? "7d" : suffix;
   if (trimmed === "Session (5h)" || trimmed === "5-hour") return "5h";
   if (trimmed === "Weekly (7d)" || trimmed === "7-day") return "7d";
-  if (trimmed.startsWith("Gemini Models · "))
-    // oxlint-disable-next-line t3code/no-untranslated-copy -- product names, the same in every language
-    return `Gemini · ${short(trimmed.slice("Gemini Models · ".length))}`;
-  if (trimmed.startsWith("Claude and GPT models · "))
-    // oxlint-disable-next-line t3code/no-untranslated-copy -- product names, the same in every language
-    return `Claude/GPT · ${short(trimmed.slice("Claude and GPT models · ".length))}`;
+  // The account heading already says Gemini.
+  if (trimmed.startsWith(GEMINI_PREFIX)) return short(trimmed.slice(GEMINI_PREFIX.length));
   return trimmed;
 }
+
+const GEMINI_PREFIX = "Gemini Models · ";
+// Antigravity also reports its Claude and GPT pools; Aven Code only uses it for Gemini.
+const isClaudeGptPool = (window: ServerProviderUsageWindow) =>
+  window.label.trim().startsWith("Claude and GPT models · ");
 
 function usedPercent(window: ServerProviderUsageWindow): number {
   return Number.isFinite(window.usedPercent)
@@ -96,7 +97,7 @@ export function ThreadDetailsQuotas({ environmentId }: { readonly environmentId:
         {accounts.map((provider) => {
           const displayName = resolveProviderInstanceDisplayName(provider);
           const limits = provider.usageLimits;
-          const windows = limits?.windows ?? [];
+          const windows = (limits?.windows ?? []).filter((window) => !isClaudeGptPool(window));
           const notice = limits ? limitsNotice(limits, m) : null;
           return (
             <Fragment key={provider.instanceId}>
