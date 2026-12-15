@@ -16,7 +16,8 @@ const CLI_RUNTIME_EXTERNAL_PREFIXES = [
   "utf-8-validate",
 ] as const;
 
-const CURSOR_RUNTIME_DEPENDENCIES = [] as const;
+// undici is not Cursor-only: outboundHttp.ts requires it from disk, so it must stay staged.
+const CURSOR_RUNTIME_DEPENDENCIES = ["undici"] as const;
 
 export function isRuntimeExternalCliDependency(id: string): boolean {
   return (
