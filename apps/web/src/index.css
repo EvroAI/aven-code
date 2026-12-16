@@ -2947,3 +2947,41 @@ code {
     animation: none;
   }
 }
+
+/* Aven Code: a photo behind the new-thread hero, with the composer as frosted glass over it. */
+.aven-hero-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("./assets/aven-wallpaper.jpg") center / cover no-repeat;
+  animation: aven-wallpaper-in 400ms ease-out;
+}
+.aven-hero-wallpaper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.3));
+}
+@keyframes aven-wallpaper-in {
+  from {
+    opacity: 0;
+  }
+}
+.aven-hero-text,
+.aven-hero-text * {
+  color: white !important;
+  border-color: rgb(255 255 255 / 0.5) !important;
+}
+.aven-hero-text {
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
+}
+[data-aven-wallpaper] [data-chat-composer-main-surface] {
+  background-color: color-mix(in oklab, var(--background) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+}
+@media (prefers-reduced-motion: reduce) {
+  .aven-hero-wallpaper {
+    animation: none;
+  }
+}
