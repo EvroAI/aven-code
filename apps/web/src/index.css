@@ -2948,7 +2948,7 @@ code {
   }
 }
 
-/* Aven Code: a photo behind the new-thread hero, with the composer as frosted glass over it. */
+/* Aven Code: a photo behind the new-thread hero, with the composer as liquid glass over it. */
 .aven-hero-wallpaper {
   position: absolute;
   inset: 0;
@@ -2956,29 +2956,47 @@ code {
   background: url("./assets/aven-wallpaper.jpg") center / cover no-repeat;
   animation: aven-wallpaper-in 400ms ease-out;
 }
-.aven-hero-wallpaper::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.3));
-}
 @keyframes aven-wallpaper-in {
   from {
     opacity: 0;
   }
 }
-.aven-hero-text,
-.aven-hero-text * {
-  color: white !important;
-  border-color: rgb(255 255 255 / 0.5) !important;
+/* !important: the composer sets these on its own elements, some under theme selectors. */
+[data-aven-wallpaper] [data-slot="composer-shell"] {
+  --glass-opacity: 42% !important;
+  --glass-blur: 26px !important;
+  --glass-saturation: 1.6 !important;
+  --chat-composer-glass-surface: rgb(255 255 255) !important;
+  --chat-composer-contrast-outline: rgb(255 255 255 / 0.65) !important;
+  --chat-composer-highlight: rgb(255 255 255 / 0.5) !important;
 }
-.aven-hero-text {
-  text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
+.dark [data-aven-wallpaper] [data-slot="composer-shell"] {
+  --glass-opacity: 14% !important;
+  --chat-composer-contrast-outline: rgb(255 255 255 / 0.28) !important;
+  --chat-composer-highlight: rgb(255 255 255 / 0.18) !important;
 }
-[data-aven-wallpaper] [data-chat-composer-main-surface] {
-  background-color: color-mix(in oklab, var(--background) 72%, transparent);
-  backdrop-filter: blur(20px) saturate(1.4);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+[data-aven-wallpaper]
+  :is(
+    [data-slot="composer-shell"],
+    [data-slot="composer-host"],
+    [data-chat-composer-main-surface],
+    [data-chat-composer-surface]
+  ),
+[data-aven-wallpaper] :is([data-slot="composer-shell"], [data-slot="composer-host"])::before {
+  border-radius: 1.5rem !important;
+}
+[data-aven-wallpaper] [data-slot="composer-host"] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 10px 40px rgb(0 0 0 / 0.22) !important;
+}
+/* The row under the card floats on the photo instead of a page-coloured band. */
+[data-aven-wallpaper] [data-slot="composer-context-strip"] {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: rgb(255 255 255 / 0.9);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.45);
 }
 @media (prefers-reduced-motion: reduce) {
   .aven-hero-wallpaper {
