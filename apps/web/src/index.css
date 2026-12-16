@@ -2980,7 +2980,7 @@ code {
 }
 /* !important: the composer sets these on its own elements, some under theme selectors. */
 [data-aven-wallpaper] [data-slot="composer-shell"] {
-  --glass-opacity: 66% !important;
+  --glass-opacity: 74% !important;
   --glass-blur: 40px !important;
   --glass-saturation: 1.3 !important;
   --chat-composer-glass-surface: rgb(250 250 250) !important;
@@ -3014,23 +3014,81 @@ code {
 }
 [data-aven-wallpaper] [data-slot="composer-host"] {
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 10px 40px rgb(0 0 0 / 0.22) !important;
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 18px 50px -12px rgb(0 0 0 / 0.35),
+    0 0 70px 6px rgb(255 255 255 / 0.16) !important;
+}
+.dark [data-aven-wallpaper] [data-slot="composer-host"] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 18px 50px -12px rgb(0 0 0 / 0.5),
+    0 0 70px 6px rgb(255 255 255 / 0.06) !important;
+}
+/* Paper-like grain on the glass so the card reads as a soft cloud rather than a flat tint. */
+[data-aven-wallpaper] :is([data-slot="composer-shell"], [data-slot="composer-host"])::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px;
+}
+.dark [data-aven-wallpaper] :is([data-slot="composer-shell"], [data-slot="composer-host"])::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 /* The row under the card floats on the photo instead of a page-coloured band. */
 [data-aven-wallpaper] [data-slot="composer-context-strip"] {
   background: transparent !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  --contrast-foreground: #fff;
-  --contrast-muted-foreground: rgb(255 255 255 / 0.92);
-  --contrast-placeholder: rgb(255 255 255 / 0.8);
-  --contrast-icon-muted: rgb(255 255 255 / 0.92);
-  color: rgb(255 255 255 / 0.92);
-  font-weight: 500;
-  text-shadow:
-    0 1px 2px rgb(0 0 0 / 0.6),
-    0 0 12px rgb(0 0 0 / 0.45);
+}
+/* Each control in that row is its own small frosted pill, so its text never sits on the bare photo. */
+[data-aven-wallpaper] [data-composer-context-control]:not([data-slot="separator"]) {
+  --contrast-foreground: #18181b;
+  --contrast-muted-foreground: #3f3f46;
+  --contrast-icon-muted: #3f3f46;
+  color: #27272a !important;
+  background: rgb(250 250 250 / 0.72)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+    0 0 / 160px !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgb(255 255 255 / 0.7) !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 4px 14px rgb(0 0 0 / 0.18);
+}
+[data-aven-wallpaper]
+  [data-composer-context-control]:not([data-slot="separator"]):is(
+    :hover,
+    [data-popup-open],
+    [data-pressed]
+  ) {
+  color: #09090b !important;
+  background-color: rgb(255 255 255 / 0.9) !important;
+}
+.dark [data-aven-wallpaper] [data-composer-context-control]:not([data-slot="separator"]) {
+  --contrast-foreground: #fafafa;
+  --contrast-muted-foreground: #d4d4d8;
+  --contrast-icon-muted: #d4d4d8;
+  color: #e4e4e7 !important;
+  background: rgb(24 24 27 / 0.62)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+    0 0 / 160px !important;
+  border-color: rgb(255 255 255 / 0.18) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 4px 14px rgb(0 0 0 / 0.3);
+}
+.dark
+  [data-aven-wallpaper]
+  [data-composer-context-control]:not([data-slot="separator"]):is(
+    :hover,
+    [data-popup-open],
+    [data-pressed]
+  ) {
+  color: #fff !important;
+  background-color: rgb(39 39 42 / 0.82) !important;
+}
+[data-aven-wallpaper] [data-composer-context-control][data-slot="separator"] {
+  opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .aven-hero-wallpaper {
